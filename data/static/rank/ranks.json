@@ -1,0 +1,11 @@
+{
+  "_note": "Rank settings. Change the numbers here, restart the server. 5 divisions (V..I) per rank, pointsPerDivision points each.",
+  "ranks": ["Bronze", "Silver", "Gold", "Platinum", "Diamond"],
+  "divisionsPerRank": 5,
+  "pointsPerDivision": 100,
+  "topRank": { "name": "Master", "tier": 1 },
+  "modes": ["warden", "visitor", "4v4"],
+  "pointsForResult": { "win": 25, "lose": -15, "draw": 0 },
+  "minSecondsBetweenReports": 30,
+  "leaderboardSize": 100
+}
