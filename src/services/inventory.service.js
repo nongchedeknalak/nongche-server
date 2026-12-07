@@ -363,11 +363,24 @@ class InventoryService {
   // - everything is checked against what the player owns before anything is written
   // - only characterSlot (and role) is written, never the whole player document
   async updateCharacterSlot(player, slotData = {}, role) {
-    const sent = this.sanitizeCharacterSlots(player, slotData);
-    const validationErrors = this.validateCharacterSlot(player, sent);
+    let sent = this.sanitizeCharacterSlots(player, slotData);
+    const rejected = [];
 
-    if (validationErrors.length > 0) {
-      throw new Error(validationErrors.join(', '));
+    if (process.env.STRICT_SLOT_OWNERSHIP === 'true') {
+      // strict: one item the player does not own refuses the whole save
+      const validationErrors = this.validateCharacterSlot(player, sent);
+
+      if (validationErrors.length > 0) {
+        throw new Error(validationErrors.join(', '));
+      }
+    } else {
+      // default: only the items the player does not own are skipped (their saved value stays),
+      // everything else in the same request is saved
+      sent = this.dropUnownedFields(player, sent, rejected);
+
+      if (rejected.length > 0) {
+        console.warn(`characterslot/edit ${player.steamId}: skipped (not owned): ${rejected.join(', ')}`);
+      }
     }
 
     const saved = isPlainObject(player.characterSlot) ? player.characterSlot : {};
@@ -414,7 +427,56 @@ class InventoryService {
     return {
       slots: this.getCharacterSlotData(player),
       role: player.role,
+      ...(rejected.length > 0 ? { rejected } : {}),
     };
+  }
+
+  // Removes (from a copy) every cosmetic / perk / character the player does not own.
+  dropUnownedFields(player, slotData, rejected) {
+    const cosmeticFields = {
+      hunterSlot: ['cosmetic_hat', 'cosmetic_cloth', 'cosmetic_back', 'cosmetic_acc1', 'cosmetic_acc2', 'cosmetic_acc3'],
+      survivorSlot: ['cosmetic_hat', 'cosmetic_cloth', 'cosmetic_back'],
+    };
+    const result = { ...slotData };
+
+    for (const key of ['hunterSlot', 'survivorSlot']) {
+      if (!Array.isArray(slotData[key])) {
+        continue;
+      }
+
+      result[key] = slotData[key].map((slot) => {
+        const clean = { ...slot };
+
+        for (const field of cosmeticFields[key]) {
+          if (clean[field] && clean[field] !== 'None' && !this.playerOwnsItem(player, clean[field])) {
+            rejected.push(clean[field]);
+            delete clean[field];
+          }
+        }
+
+        if (Array.isArray(clean.perkPassive)) {
+          clean.perkPassive = clean.perkPassive.map((perk) => {
+            if (perk && perk !== 'None' && !this.playerOwnsItem(player, perk)) {
+              rejected.push(perk);
+              return 'None';
+            }
+
+            return perk;
+          });
+        }
+
+        return clean;
+      });
+    }
+
+    for (const key of ['characterhunteritem', 'characteritem']) {
+      if (result[key] && !this.playerOwnsItem(player, result[key])) {
+        rejected.push(result[key]);
+        delete result[key];
+      }
+    }
+
+    return result;
   }
 
   resolveInventoryCategory(itemId) {

@@ -1,6 +1,7 @@
 const config = require('@config');
 const gameService = require('@services/game.service');
 const rankService = require('@services/rank.service');
+const curseRelicService = require('@services/curserelic.service');
 const Player = require('@models/player.model');
 const staticJson = require('@utils/static-json.util');
 
@@ -348,7 +349,7 @@ class PlayerDataService {
       player.playerRecordHunter || response.data.player.playerRecordHunter;
     response.data.player.playerRecordSurvivor =
       player.playerRecordSurvivor || response.data.player.playerRecordSurvivor;
-    response.data.player.curseRelic = player.curseRelic || response.data.player.curseRelic;
+    response.data.player.curseRelic = await curseRelicService.getRelics(player);
     response.data.player.auth[0].authAt = new Date().toISOString();
     response.data.player.auth[0].extId = steamId;
     response.data.player.isOnline = true;
