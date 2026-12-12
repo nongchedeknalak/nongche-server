@@ -1,5 +1,6 @@
 const authService = require('@services/auth.service');
 const playerDataService = require('@services/player-data.service');
+const Player = require('@models/player.model');
 const { sendError } = require('@utils/response.util');
 
 class AuthController {
@@ -20,6 +21,10 @@ class AuthController {
       }
 
       const steamId = verification.steamId;
+      const whitelistPlayer = await Player.findOne({ steamId });
+      if (!whitelistPlayer || whitelistPlayer.status !== 'approved') {
+        return sendError(res, 403, whitelistPlayer?.status === 'banned' ? 'Your account has been banned' : 'Your whitelist is not approved');
+      }
       const steamName = await authService.getSteamPlayerName(steamId);
       const player = await playerDataService.getOrCreatePlayerData(steamId, steamName);
       const banCheck = playerDataService.checkBanStatus(player);
@@ -30,8 +35,6 @@ class AuthController {
 
       const sessionToken = authService.generateJWT(steamId);
       await playerDataService.updatePlayerSession(player, steamId, sessionToken);
-      await playerDataService.grantStarterWalletOnce(steamId);
-      await playerDataService.applyDeveloperFlag(steamId);
 
       console.log(`Auth successful for ${steamName} (${steamId})`);
       return res.status(200).json(
@@ -41,15 +44,6 @@ class AuthController {
       console.error('Auth endpoint error:', error);
       return sendError(res, 500, 'Internal server error');
     }
-  }
-
-  // Use after verifySession: only accounts listed in DEVELOPERS may continue
-  requireDeveloper(req, res, next) {
-    if (!playerDataService.isDeveloper(req.player?.steamId)) {
-      return sendError(res, 403, 'Developer account required');
-    }
-
-    return next();
   }
 
   async verifySession(req, res, next) {
@@ -64,6 +58,13 @@ class AuthController {
 
       if (!player) {
         return sendError(res, 401, 'Invalid token');
+      }
+
+      if (player.status === 'banned') {
+        return sendError(res, 403, 'Your account has been banned');
+      }
+      if (player.status !== 'approved') {
+        return sendError(res, 403, 'Your whitelist is not approved');
       }
 
       const banCheck = playerDataService.checkBanStatus(player);
@@ -85,6 +86,4 @@ class AuthController {
   }
 }
 
-const controller = new AuthController();
-controller.requireDeveloper = controller.requireDeveloper.bind(controller);
-module.exports = controller;
+module.exports = new AuthController();

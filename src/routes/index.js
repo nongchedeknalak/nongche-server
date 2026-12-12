@@ -8,8 +8,6 @@ const inventoryRoutes = require('./inventory.routes');
 const immortalRoutes = require('./Immortal.routes');
 const gameRoutes = require('./game.routes');
 const gachaRoutes = require('./gacha.routes');
-const rankRoutes = require('./rank.routes');
-const curseRelicRoutes = require('./curserelic.routes');
 
 const router = express.Router();
 
@@ -18,25 +16,15 @@ const LOOT_BOX_FILE_MAP = {
   Bullet_Gacha: 'static/pots/bullet.json',
 };
 
-// DEBUG_REQUESTS=true: prints every /live request with its answer status (to find endpoint names the game uses)
-if (process.env.DEBUG_REQUESTS === 'true') {
-  router.use('/live', (req, res, next) => {
-    const body = JSON.stringify(req.body || {}).slice(0, 600);
-    res.on('finish', () => console.log(`[REQ] ${req.method} ${req.originalUrl} -> ${res.statusCode} body=${body}`));
-    next();
-  });
-}
-
 router.use('/live/player', playerRoutes);
 router.use('/live/player', inventoryRoutes);
-router.use('/live/player', rankRoutes);
 router.use('/live', gameRoutes);
 router.use('/live', storeRoutes);
 router.use('/live', immortalRoutes);
 router.use('/live/lootboxgo', gachaRoutes);
 
 router.use('/live/immortal/get', staticJson.serve('static/player/immortal.json'));
-router.use('/live/player/curserelic', curseRelicRoutes);
+router.use('/live/player/curserelic/get', staticJson.serve('static/player/curserelic.json'));
 
 router.get('/live/lootboxgo/api/items', (req, res) => {
   const file = LOOT_BOX_FILE_MAP[req.query.loot_box_short_code];

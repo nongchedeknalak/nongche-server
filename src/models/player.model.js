@@ -64,15 +64,6 @@ const playerSchema = new mongoose.Schema(
       type: [immortalDataSchema],
       default: [],
     },
-    // ---- Rank / stats (without these fields Mongoose drops them) ----
-    playerStat: { type: mongoose.Schema.Types.Mixed },
-    rankData: { type: mongoose.Schema.Types.Mixed },
-    returnPlayerStatus: { type: mongoose.Schema.Types.Mixed },
-    playerRecordHunter: { type: mongoose.Schema.Types.Mixed },
-    playerRecordSurvivor: { type: mongoose.Schema.Types.Mixed },
-    curseRelic: { type: mongoose.Schema.Types.Mixed },
-    starterWalletGranted: { type: Boolean, default: false },
-
     isOnline: { type: Boolean, default: false },
     lastOnline: { type: Date, default: Date.now },
   },

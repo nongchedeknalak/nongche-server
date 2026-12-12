@@ -111,61 +111,6 @@ const COSTUME_KEYWORDS = [
   '_Mic_',
 ];
 
-const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-
-function isPlainObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
-
-// Copies "patch" on top of "base". Objects are merged field by field, everything else
-// (strings, numbers, arrays) is replaced. Fields the game did not send are kept as they were.
-function deepMerge(base, patch) {
-  if (!isPlainObject(base) || !isPlainObject(patch)) {
-    return patch === undefined ? base : patch;
-  }
-
-  const result = { ...base };
-
-  for (const key of Object.keys(patch)) {
-    if (BLOCKED_KEYS.has(key)) {
-      continue;
-    }
-
-    result[key] =
-      isPlainObject(patch[key]) && isPlainObject(base[key])
-        ? deepMerge(base[key], patch[key])
-        : patch[key];
-  }
-
-  return result;
-}
-
-// Merge the slots the game sent into the slots we saved, matched by "character".
-// A slot the game did not send stays untouched (this is what used to be lost).
-function mergeSlots(savedSlots, sentSlots) {
-  const result = (Array.isArray(savedSlots) ? savedSlots : []).map((slot) => ({ ...slot }));
-
-  if (!Array.isArray(sentSlots)) {
-    return result;
-  }
-
-  for (const sent of sentSlots) {
-    if (!isPlainObject(sent) || !sent.character) {
-      continue;
-    }
-
-    const index = result.findIndex((slot) => slot.character === sent.character);
-
-    if (index >= 0) {
-      result[index] = deepMerge(result[index], sent);
-    } else {
-      result.push(deepMerge({}, sent));
-    }
-  }
-
-  return result;
-}
-
 class InventoryService {
   getInventoryState(player) {
     return {
@@ -202,6 +147,8 @@ class InventoryService {
 
     player.profile.display = profileId;
     player.profile.updatedAt = new Date();
+    player.save_source = 'game';
+    player._saveDataWrite = true;
     await player.save();
 
     return {
@@ -251,12 +198,10 @@ class InventoryService {
       }
     }
 
-    player.stickerSlot = {
-      ...(player.stickerSlot || {}),
-      stickerpreset: stickerInfo.stickerpreset,
-      stickerSet: stickerInfo.stickerSet,
-    };
-    player.markModified('stickerSlot');
+    player.stickerSlot.stickerpreset = stickerInfo.stickerpreset;
+    player.stickerSlot.stickerSet = stickerInfo.stickerSet;
+    player.save_source = 'game';
+    player._saveDataWrite = true;
     await player.save();
 
     return {
@@ -269,21 +214,9 @@ class InventoryService {
     if (!player.characterSlot) {
       return null;
     }
-
-    const ownedCharacters = player.inventory?.characters || [];
-    const sanitizeSlots = (slots = []) =>
-      slots.filter((slot) => slot.character === 'None' || ownedCharacters.includes(slot.character));
-
-    return {
-      hunterSlot: sanitizeSlots(player.characterSlot.hunterSlot),
-      survivorSlot: sanitizeSlots(player.characterSlot.survivorSlot),
-      characterhunteritem: ownedCharacters.includes(player.characterSlot.characterhunteritem)
-        ? player.characterSlot.characterhunteritem
-        : 'Hunter_Belle',
-      characteritem: ownedCharacters.includes(player.characterSlot.characteritem)
-        ? player.characterSlot.characteritem
-        : 'Survivor_Tim',
-    };
+    // A saved loadout is player state, not an inventory grant. Returning only
+    // inventory-owned cosmetics here made valid saved outfits revert to defaults.
+    return structuredClone(player.characterSlot);
   }
 
   collectSlotValidationErrors(player, slots = [], slotLabel, cosmeticFields) {
@@ -313,170 +246,106 @@ class InventoryService {
   }
 
   validateCharacterSlot(player, slotData) {
-    const errors = [
-      ...this.collectSlotValidationErrors(player, slotData.hunterSlot, 'Hunter', [
-        'cosmetic_hat',
-        'cosmetic_cloth',
-        'cosmetic_back',
-        'cosmetic_acc1',
-        'cosmetic_acc2',
-        'cosmetic_acc3',
-      ]),
-      ...this.collectSlotValidationErrors(player, slotData.survivorSlot, 'Survivor', [
-        'cosmetic_hat',
-        'cosmetic_cloth',
-        'cosmetic_back',
-      ]),
-    ];
-
-    if (
-      slotData.characterhunteritem &&
-      !this.playerOwnsItem(player, slotData.characterhunteritem)
-    ) {
-      errors.push(`Hunter character not owned: ${slotData.characterhunteritem}`);
+    const errors = [];
+    for (const key of ['hunterSlot', 'survivorSlot']) {
+      if (slotData[key] !== undefined && !Array.isArray(slotData[key])) errors.push(`${key} must be an array`);
+      if (Array.isArray(slotData[key]) && (slotData[key].length > 32 || slotData[key].some(slot => !slot || typeof slot !== 'object' || Array.isArray(slot)))) {
+        errors.push(`${key} contains invalid slot data`);
+      }
     }
-
-    if (slotData.characteritem && !this.playerOwnsItem(player, slotData.characteritem)) {
-      errors.push(`Survivor character not owned: ${slotData.characteritem}`);
+    for (const key of ['characterhunteritem', 'characteritem']) {
+      if (slotData[key] !== undefined && typeof slotData[key] !== 'string') errors.push(`${key} must be a string`);
     }
-
+    if (Buffer.byteLength(JSON.stringify(slotData), 'utf8') > 200 * 1024) errors.push('Character slot data is too large');
     return errors;
   }
 
   sanitizeCharacterSlots(player, slotData) {
-    const ownedCharacters = player.inventory?.characters || [];
-    const sanitize = (slots) =>
-      Array.isArray(slots)
-        ? slots.filter((slot) => slot.character === 'None' || ownedCharacters.includes(slot.character))
-        : slots;
-
-    return {
-      ...slotData,
-      hunterSlot: sanitize(slotData.hunterSlot),
-      survivorSlot: sanitize(slotData.survivorSlot),
-    };
+    // Keep the complete loadout sent by the authenticated game client. Do not
+    // change the inventory/ownership lists as a side effect of saving it.
+    return structuredClone(slotData);
   }
 
-  // Saves the character slots the game sends (/live/player/characterslot/edit).
-  // - only the characters that were sent are changed, the others stay as they were
-  // - fields that were not sent keep their saved value
-  // - everything is checked against what the player owns before anything is written
-  // - only characterSlot (and role) is written, never the whole player document
-  async updateCharacterSlot(player, slotData = {}, role) {
-    let sent = this.sanitizeCharacterSlots(player, slotData);
-    const rejected = [];
+  mergeLoadoutValue(previous, incoming) {
+    if (Array.isArray(incoming)) return structuredClone(incoming);
+    if (!incoming || typeof incoming !== 'object') return incoming;
+    const result = previous && typeof previous === 'object' && !Array.isArray(previous)
+      ? structuredClone(previous) : {};
+    for (const [key, value] of Object.entries(incoming)) {
+      result[key] = value && typeof value === 'object' && !Array.isArray(value)
+        ? this.mergeLoadoutValue(result[key], value)
+        : structuredClone(value);
+    }
+    return result;
+  }
 
-    if (process.env.STRICT_SLOT_OWNERSHIP === 'true') {
-      // strict: one item the player does not own refuses the whole save
-      const validationErrors = this.validateCharacterSlot(player, sent);
-
-      if (validationErrors.length > 0) {
-        throw new Error(validationErrors.join(', '));
-      }
-    } else {
-      // default: only the items the player does not own are skipped (their saved value stays),
-      // everything else in the same request is saved
-      sent = this.dropUnownedFields(player, sent, rejected);
-
-      if (rejected.length > 0) {
-        console.warn(`characterslot/edit ${player.steamId}: skipped (not owned): ${rejected.join(', ')}`);
+  mergeCharacterLoadouts(previous = [], incoming = []) {
+    // An explicitly submitted empty array means the game cleared this list.
+    // Do not silently resurrect the old outfits in that case.
+    if (Array.isArray(incoming) && incoming.length === 0) return [];
+    if (!Array.isArray(previous) || !previous.length) return structuredClone(incoming);
+    if (!Array.isArray(incoming) || !incoming.length) return structuredClone(previous);
+    const identity = (slot, index) => String(
+      slot.character ?? slot.characterId ?? slot.slotId ?? slot.id ?? `index:${index}`
+    );
+    const oldById = new Map(previous.map((slot, index) => [identity(slot, index), slot]));
+    const merged = incoming.map((slot, index) => {
+      const key = identity(slot, index);
+      const oldSlot = oldById.get(key);
+      oldById.delete(key);
+      return oldSlot ? this.mergeLoadoutValue(oldSlot, slot) : structuredClone(slot);
+    });
+    // A partial update can contain only the currently selected character.
+    // Keep the other characters' saved outfits instead of replacing the list.
+    for (const slot of previous) {
+      if (oldById.size === 0) break;
+      const key = identity(slot, previous.indexOf(slot));
+      if (oldById.has(key)) {
+        merged.push(structuredClone(slot));
+        oldById.delete(key);
       }
     }
+    return merged;
+  }
 
-    const saved = isPlainObject(player.characterSlot) ? player.characterSlot : {};
-    const next = { ...saved };
+  async updateCharacterSlot(player, slotData, role) {
+    const sanitizedSlotData = this.sanitizeCharacterSlots(player, slotData);
+    const validationErrors = this.validateCharacterSlot(player, sanitizedSlotData);
+
+    if (validationErrors.length > 0) {
+      throw new Error(validationErrors.join(', '));
+    }
+
     let hasChanges = false;
-
-    for (const key of ['hunterSlot', 'survivorSlot']) {
-      if (Array.isArray(sent[key])) {
-        next[key] = mergeSlots(saved[key], sent[key]);
-        hasChanges = true;
+    const current = player.characterSlot && typeof player.characterSlot === 'object'
+      ? player.characterSlot : {};
+    const merged = structuredClone(current);
+    for (const [key, value] of Object.entries(sanitizedSlotData)) {
+      if (key === 'hunterSlot' || key === 'survivorSlot') {
+        merged[key] = this.mergeCharacterLoadouts(current[key] || [], value);
+      } else {
+        merged[key] = this.mergeLoadoutValue(current[key], value);
       }
     }
-
-    for (const key of ['characterhunteritem', 'characteritem']) {
-      if (sent[key] !== undefined) {
-        next[key] = sent[key];
-        hasChanges = true;
-      }
-    }
-
-    const changes = {};
-
-    if (hasChanges) {
-      next.updatedAt = new Date();
-      changes.characterSlot = next;
-    }
+    player.characterSlot = merged;
+    hasChanges = Object.keys(sanitizedSlotData).length > 0;
 
     if (role !== undefined && ['hunter', 'survivor'].includes(role)) {
-      changes.role = role;
+      player.role = role;
+      hasChanges = true;
     }
 
-    if (Object.keys(changes).length > 0) {
-      for (const [key, value] of Object.entries(changes)) {
-        player.set(key, value);
-      }
-
-      if (changes.characterSlot) {
-        player.markModified('characterSlot');
-      }
-
+    if (hasChanges) {
+      player.markModified('characterSlot');
+      player.save_source = 'game';
+      player._saveDataWrite = true;
       await player.save();
     }
 
     return {
       slots: this.getCharacterSlotData(player),
       role: player.role,
-      ...(rejected.length > 0 ? { rejected } : {}),
     };
-  }
-
-  // Removes (from a copy) every cosmetic / perk / character the player does not own.
-  dropUnownedFields(player, slotData, rejected) {
-    const cosmeticFields = {
-      hunterSlot: ['cosmetic_hat', 'cosmetic_cloth', 'cosmetic_back', 'cosmetic_acc1', 'cosmetic_acc2', 'cosmetic_acc3'],
-      survivorSlot: ['cosmetic_hat', 'cosmetic_cloth', 'cosmetic_back'],
-    };
-    const result = { ...slotData };
-
-    for (const key of ['hunterSlot', 'survivorSlot']) {
-      if (!Array.isArray(slotData[key])) {
-        continue;
-      }
-
-      result[key] = slotData[key].map((slot) => {
-        const clean = { ...slot };
-
-        for (const field of cosmeticFields[key]) {
-          if (clean[field] && clean[field] !== 'None' && !this.playerOwnsItem(player, clean[field])) {
-            rejected.push(clean[field]);
-            delete clean[field];
-          }
-        }
-
-        if (Array.isArray(clean.perkPassive)) {
-          clean.perkPassive = clean.perkPassive.map((perk) => {
-            if (perk && perk !== 'None' && !this.playerOwnsItem(player, perk)) {
-              rejected.push(perk);
-              return 'None';
-            }
-
-            return perk;
-          });
-        }
-
-        return clean;
-      });
-    }
-
-    for (const key of ['characterhunteritem', 'characteritem']) {
-      if (result[key] && !this.playerOwnsItem(player, result[key])) {
-        rejected.push(result[key]);
-        delete result[key];
-      }
-    }
-
-    return result;
   }
 
   resolveInventoryCategory(itemId) {

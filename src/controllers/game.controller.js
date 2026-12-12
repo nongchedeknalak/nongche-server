@@ -81,18 +81,14 @@ exports.getBan = async (req, res) => {
   }
 };
 
-exports.getPlayerStat = async (req, res) => {
+exports.getPlayerStats = async (req, res) => {
   try {
-    const rankService = require('@services/rank.service');
-    const Player = require('@models/player.model');
-    const player = (await Player.findOne({ steamId: req.player.steamId })) || req.player;
-    const stats = gameService.getPlayerStats(player);
-    stats.rankData = await rankService.buildRankData(player);
-
-    // stats are sent under their own names (playerStat, rankData, ...) and playerStat's fields are repeated at the top
-    return sendSuccess(res, { ...stats.playerStat, ...stats });
+    // Always use the account resolved from the signed session token. Never
+    // select a player from a client-supplied Steam ID for this private data.
+    if (!req.player) return sendError(res, 401, 'Unauthorized - Invalid session');
+    return sendSuccess(res, gameService.getPlayerStats(req.player));
   } catch (error) {
-    console.error('Get player stat error:', error);
+    console.error('Get player stats error:', error);
     return sendError(res, 500, 'Internal server error');
   }
 };

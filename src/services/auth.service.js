@@ -1,135 +1,59 @@
-const jwt = require('jsonwebtoken');
-const axios = require('axios');
+'use strict';
+
+const crypto = require('node:crypto');
 const config = require('@config');
 const Player = require('@models/player.model');
 
+const b64 = value => Buffer.from(value).toString('base64url');
+function sign(unsigned) { return crypto.createHmac('sha256', config.jwt.secret).update(unsigned).digest('base64url'); }
+
 class AuthService {
   generateJWT(steamId) {
-    return jwt.sign(
-      {
-        steamId,
-        type: 'session',
-        iat: Math.floor(Date.now() / 1000)
-      },
-      config.jwt.secret,
-      { expiresIn: '24h' }
-    );
+    if (!config.jwt.secret) throw new Error('GAME_SESSION_SECRET is not configured');
+    const now = Math.floor(Date.now() / 1000);
+    const unsigned = `${b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${b64(JSON.stringify({ steamId, type: 'session', iat: now, exp: now + config.jwt.sessionExpiry }))}`;
+    return `${unsigned}.${sign(unsigned)}`;
   }
 
   async verifyToken(token) {
-    try {
-      const decoded = jwt.verify(token, config.jwt.secret);
-
-      const player = await Player.findOne({ steamId: decoded.steamId });
-
-      if (!player) {
-        return null;
-      }
-
-      if (player.session_token !== token) {
-        console.warn(`Token mismatch for ${decoded.steamId} - user logged in elsewhere`);
-        return null;
-      }
-
-      return player;
-    } catch (error) {
-      throw error;
-    }
-  }
-
-  parseSteamTicket(ticketHex) {
-    try {
-      const buffer = Buffer.from(ticketHex, 'hex');
-      if (buffer.length < 20) return null;
-
-      for (let i = 0; i < buffer.length - 8; i++) {
-        try {
-          const testId = buffer.readBigUInt64LE(i).toString();
-          if (testId.length === 17 && testId.startsWith('765')) {
-            return testId;
-          }
-        } catch {}
-      }
-      return null;
-    } catch (error) {
-      console.error('Error parsing ticket:', error);
-      return null;
-    }
+    if (!config.jwt.secret || typeof token !== 'string') return null;
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    const unsigned = `${parts[0]}.${parts[1]}`;
+    const actual = Buffer.from(parts[2]);
+    const expected = Buffer.from(sign(unsigned));
+    if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) return null;
+    let claims;
+    try { claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')); } catch { return null; }
+    if (claims.type !== 'session' || !/^\d{17}$/.test(String(claims.steamId || '')) || Number(claims.exp) <= Math.floor(Date.now() / 1000)) return null;
+    const player = await Player.findOne({ steamId: claims.steamId });
+    return player?.session_token === token ? player : null;
   }
 
   async verifySteamTicket(ticket) {
-    const parsedId = this.parseSteamTicket(ticket);
-    if (parsedId) {
-      return { success: true, steamId: parsedId };
-    }
-
-    if (!config.steam.apiKey || !config.steam.appId) {
-      return { success: false, error: 'Could not verify Steam ticket' };
-    }
-
+    if (!/^(?:[a-f0-9]{2}){20,8192}$/i.test(String(ticket || ''))) return { success: false, error: 'Invalid Steam session ticket' };
+    if (!config.steam.apiKey || !/^\d+$/.test(String(config.steam.appId))) return { success: false, error: 'Steam ticket validation is not configured' };
     try {
-      const { data } = await axios.get(
-        'https://partner.steam-api.com/ISteamUserAuth/AuthenticateUserTicket/v1/',
-        {
-          params: {
-            key: config.steam.apiKey,
-            appid: config.steam.appId,
-            ticket,
-          },
-          timeout: 10000,
-        }
-      );
-
-      const steamId = data?.response?.params?.steamid || data?.response?.params?.ownersteamid;
-
-      if (steamId) {
-        return { success: true, steamId };
-      }
-
-      const error = data?.response?.error?.errordesc || 'Steam authentication failed';
-      return { success: false, error };
+      const host = ['api.steampowered.com', 'partner.steam-api.com'].includes(String(config.steam.apiHost).toLowerCase()) ? String(config.steam.apiHost).toLowerCase() : 'api.steampowered.com';
+      const url = new URL(`https://${host}/ISteamUserAuth/AuthenticateUserTicket/v1/`);
+      url.searchParams.set('key', config.steam.apiKey);
+      url.searchParams.set('appid', config.steam.appId);
+      url.searchParams.set('ticket', ticket);
+      const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+      const text = await response.text();
+      if (!response.ok) return { success: false, error: `Steam returned HTTP ${response.status}` };
+      let body;
+      try { body = JSON.parse(text); } catch { return { success: false, error: 'Steam returned an invalid response' }; }
+      const steamId = String(body?.response?.params?.steamid || '');
+      return /^\d{17}$/.test(steamId) ? { success: true, steamId } : { success: false, error: 'Steam rejected the session ticket' };
     } catch (error) {
-      console.error('Steam API verification error:', error.message);
-
-      if (parsedId) {
-        return { success: true, steamId: parsedId };
-      }
-
+      console.error('[Steam Auth]', error.message);
       return { success: false, error: 'Could not verify Steam ticket' };
     }
   }
 
-  async getSteamPlayerName(steamId) {
-    if (!config.steam.apiKey) {
-      return `Player_${steamId.slice(-6)}`;
-    }
-
-    try {
-      const { data } = await axios.get(
-        'https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/',
-        {
-          params: {
-            key: config.steam.apiKey,
-            steamids: steamId,
-          },
-          timeout: 10000,
-        }
-      );
-
-      return data?.response?.players?.[0]?.personaname || `Player_${steamId.slice(-6)}`;
-    } catch (error) {
-      console.error('Error fetching Steam player name:', error.message);
-      return `Player_${steamId.slice(-6)}`;
-    }
-  }
-
-  extractToken(req) {
-    return (
-      req.headers['authorization']?.replace(/^Bearer\s+/i, '') ||
-      req.body?.session_token ||
-      req.headers['x-access-token']
-    );
-  }
+  async getSteamPlayerName(steamId) { return `Player_${String(steamId).slice(-6)}`; }
+  extractToken(req) { return req.headers.authorization?.replace(/^Bearer\s+/i, '') || req.body?.session_token || req.headers['x-access-token']; }
 }
 
 module.exports = new AuthService();
