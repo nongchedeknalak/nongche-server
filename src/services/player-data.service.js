@@ -37,7 +37,6 @@ const DEFAULT_SKINS = {
   Survivor_Aisha: 'Skin_Aisha_D_Default',
   Survivor_Stephen: 'Skin_Stephen_D_Default',
   Survivor_Gwyneth: 'Skin_Gwyneth_D_Default',
-  Survivor_Lawa: 'Skin_Lawa_D_Default',
 };
 
 const DEFAULT_PLAYER_CURRENCIES = {
