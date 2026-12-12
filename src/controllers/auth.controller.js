@@ -1,5 +1,6 @@
 const authService = require('@services/auth.service');
 const playerDataService = require('@services/player-data.service');
+const Player = require('@models/player.model');
 const { sendError } = require('@utils/response.util');
 
 class AuthController {
@@ -8,7 +9,6 @@ class AuthController {
       const { authType, ticket, clientversion } = req.body;
 
       console.log(`Auth request - Type: ${authType}, Version: ${clientversion}`);
-      res.once('finish', () => console.log(`Auth response - HTTP ${res.statusCode} (${authType}, ${clientversion})`));
 
       if (authType !== 'steam') {
         return sendError(res, 400, 'Only Steam authentication is supported');
@@ -21,6 +21,10 @@ class AuthController {
       }
 
       const steamId = verification.steamId;
+      const whitelistPlayer = await Player.findOne({ steamId });
+      if (whitelistPlayer?.status === 'banned') {
+        return sendError(res, 403, 'Your account has been banned');
+      }
       const steamName = await authService.getSteamPlayerName(steamId);
       const player = await playerDataService.getOrCreatePlayerData(steamId, steamName);
       const banCheck = playerDataService.checkBanStatus(player);
@@ -56,6 +60,10 @@ class AuthController {
         return sendError(res, 401, 'Invalid token');
       }
 
+      if (player.status === 'banned') {
+        return sendError(res, 403, 'Your account has been banned');
+      }
+
       const banCheck = playerDataService.checkBanStatus(player);
 
       if (banCheck.banned) {
@@ -74,14 +82,5 @@ class AuthController {
     }
   }
 }
-
-// Used by admin-only routes (e.g. /rank/set). Put the SteamIDs of admins in
-// DEVELOPER_STEAM_IDS (comma separated). Empty = nobody can use those routes.
-AuthController.prototype.requireDeveloper = function requireDeveloper(req, res, next) {
-  const ids = String(process.env.DEVELOPER_STEAM_IDS || '')
-    .split(',').map((x) => x.trim()).filter(Boolean);
-  if (req.player && ids.includes(String(req.player.steamId))) return next();
-  return sendError(res, 403, 'Developer only');
-};
 
 module.exports = new AuthController();

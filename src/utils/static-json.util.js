@@ -1,58 +1,22 @@
-const fs = require('fs').promises;
-const path = require('path');
+'use strict';
 
-class StaticJsonUtil {
-  constructor() {
-    this.cache = new Map();
-    this.cacheEnabled = process.env.NODE_ENV === 'production';
-  }
+const { createGameDataService } = require('../services/game-data.service');
+let gameDataService = null;
 
+function configure(supabase) { gameDataService = createGameDataService(supabase); }
+
+module.exports = {
+  configure,
+  async load(jsonPath) {
+    if (!gameDataService) throw new Error('Supabase game data service is not configured');
+    const item = await gameDataService.get(jsonPath.startsWith('static/') ? jsonPath : `static/${jsonPath}`);
+    if (!item) throw new Error(`Game data file has not been synced to Supabase: ${jsonPath}`);
+    return item.data;
+  },
   serve(jsonPath) {
-    return async (req, res) => {
-      try {
-        const data = await this.load(jsonPath);
-        res.json(data);
-      } catch (error) {
-        console.error(`Error serving ${jsonPath}:`, error);
-        res.status(500).json({
-          status: 0,
-          data: null,
-          error: 'Failed to load data'
-        });
-      }
+    return async (_req, res) => {
+      try { return res.json(await module.exports.load(jsonPath)); }
+      catch (error) { console.error('[Game Data]', error.message); return res.status(503).json({ status: 0, data: null, error: 'Game data is not available from Supabase' }); }
     };
   }
-
-  async load(jsonPath) {
-    if (this.cacheEnabled && this.cache.has(jsonPath)) {
-      return this.cache.get(jsonPath);
-    }
-
-    const fullPath = path.join(__dirname, '../../data', jsonPath);
-    const fileContent = await fs.readFile(fullPath, 'utf8');
-    const data = JSON.parse(fileContent);
-
-    if (this.cacheEnabled) {
-      this.cache.set(jsonPath, data);
-    }
-
-    return data;
-  }
-
-  clearCache(jsonPath) {
-    if (jsonPath) {
-      this.cache.delete(jsonPath);
-      console.log(`Cache cleared for: ${jsonPath}`);
-    } else {
-      this.cache.clear();
-      console.log('All cache cleared');
-    }
-  }
-
-  async reload(jsonPath) {
-    this.cache.delete(jsonPath);
-    return await this.load(jsonPath);
-  }
-}
-
-module.exports = new StaticJsonUtil();
+};

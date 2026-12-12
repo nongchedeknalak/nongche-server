@@ -2,7 +2,7 @@
   "data": {
     "next": {},
     "previous": {},
-    "totalDocument": 2439,
+    "totalDocument": 2451,
     "items": [
       {
         "_id": "63185e2903c94e418910a13b",
@@ -724,7 +724,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -2632,7 +2632,8 @@
         "tags": [
           "item",
           "offering",
-          "survivor"
+          "survivor",
+          "lootDrop"
         ],
         "isActive": false,
         "thumbnailPath": "",
@@ -3011,14 +3012,14 @@
       },
       {
         "_id": "63185e2903c94e418910a131",
-        "title": "Jean A Testing Skin",
-        "description": "Jean A Testing Skin",
+        "title": "Brown Tank Top",
+        "description": "Brown Tank Top",
         "shortCode": "Skin_Jane_BrownTankTop",
         "tags": [
           "skin",
           "survivor",
           "lootDrop",
-          "jean"
+          "jane"
         ],
         "isActive": true,
         "thumbnailPath": "",
@@ -3518,7 +3519,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -3584,7 +3585,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -3599,7 +3600,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -3615,7 +3616,7 @@
           "levelcap_10",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -3960,7 +3961,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -4552,22 +4553,6 @@
           "survivor",
           "lootDrop",
           "jane"
-        ],
-        "isActive": true,
-        "thumbnailPath": "",
-        "createdAt": "2022-07-04T11:56:04+00:00",
-        "itemType": 2
-      },
-      {
-        "_id": "63185e2903c94e418910a2fa",
-        "title": "Jean Testing",
-        "description": "Jean Testing",
-        "shortCode": "Skin_Jean_A_Testing",
-        "tags": [
-          "skin",
-          "survivor",
-          "lootDrop",
-          "jean"
         ],
         "isActive": true,
         "thumbnailPath": "",
@@ -5338,7 +5323,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -5352,7 +5337,8 @@
         "tags": [
           "item",
           "offering",
-          "survivor"
+          "survivor",
+          "lootDrop"
         ],
         "isActive": false,
         "thumbnailPath": "",
@@ -5369,7 +5355,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -5502,7 +5488,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -5968,7 +5954,7 @@
         "itemType": 2
       },
       {
-        "_id": "63185e2903c94e418910a1be",
+        "_id": "63185e2903c9asdasgewq3238",
         "title": "Jean",
         "description": "Let's fight ghost",
         "shortCode": "Survivor_Jean",
@@ -7425,7 +7411,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -7618,7 +7604,7 @@
           "levelcap_1",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -8323,7 +8309,7 @@
           "skin",
           "survivor",
           "lootDrop",
-          "jane"
+          "jean"
         ],
         "isActive": true,
         "thumbnailPath": "",
@@ -8845,7 +8831,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -10459,7 +10445,7 @@
           "levelcap_1",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -11477,7 +11463,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -12172,6 +12158,22 @@
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": 2,
         "currencyCostMap": null
+      },
+      {
+        "_id": "SKINJEANDEFAULT",
+        "title": "Skin Jean D Default",
+        "description": "Skin Jean D Default",
+        "shortCode": "Skin_Jean_D_Default",
+        "tags": [
+          "skin",
+          "survivor",
+          "jean",
+          "default"
+        ],
+        "isActive": true,
+        "thumbnailPath": "",
+        "createdAt": "2022-07-04T11:56:04+00:00",
+        "itemType": 2
       },
       {
         "_id": "63185e2a03c94e418910a503",
@@ -14521,7 +14523,8 @@
         "tags": [
           "survivor",
           "lootDrop",
-          "head"
+          "head",
+          "limited"
         ],
         "isActive": false,
         "thumbnailPath": "",
@@ -15478,7 +15481,7 @@
           "levelcap_1",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -16255,6 +16258,25 @@
         "updatedAt": "2022-09-21T05:43:12+00:00"
       },
       {
+        "_id": "1b1d42c785d556a7a96399710305b7e3",
+        "title": "Shining Pink",
+        "description": "Shining Pink",
+        "shortCode": "Skin_Jessi_Shining",
+        "tags": [
+          "skin",
+          "survivor",
+          "lootDrop",
+          "jessi"
+        ],
+        "isActive": true,
+        "thumbnailPath": "",
+        "currencyCostMap": {
+          "Gem": 450
+        },
+        "createdAt": "2022-07-04T11:56:04+00:00",
+        "itemType": 2
+      },
+      {
         "_id": "632c41da028bb0eea78bbc2f",
         "title": "Feuer",
         "description": "Feuer",
@@ -16326,7 +16348,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -16747,7 +16769,7 @@
         "_id": "63185e2a03c94e418910a6a7",
         "title": "Sticker Street TouristJap CoverMe",
         "description": "Sticker Street TouristJap Set",
-        "shortCode": "Sticker_Street_TouristJap_CoverMe",
+        "shortCode": "Sticker Street TouristJap CoverMe",
         "tags": [
           "sticker",
           "lootDrop"
@@ -17303,7 +17325,7 @@
           "levelcap_1",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -17768,7 +17790,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -19483,7 +19505,7 @@
           "levelcap_1",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -20658,7 +20680,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -20673,7 +20695,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null
@@ -20687,7 +20709,7 @@
           "perk",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -21419,7 +21441,7 @@
           "default",
           "perkhunter"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -21748,7 +21770,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -21763,7 +21785,7 @@
           "perk",
           "perksurvivor"
         ],
-        "isActive": true,
+        "isActive": false,
         "thumbnailPath": "",
         "createdAt": "2022-07-04T11:56:04+00:00",
         "itemType": null,
@@ -24076,7 +24098,8 @@
         "tags": [
           "item",
           "offering",
-          "survivor"
+          "survivor",
+          "lootDrop"
         ],
         "thumbnailPath": "",
         "isActive": true,
@@ -25761,7 +25784,12 @@
         "_id": "646c3624a9e2ff003f74ddd7",
         "shortCode": "Pose_Pang3P_Default",
         "itemType": 2,
-        "tags": ["pose", "survivor", "pang3P", "default"],
+        "tags": [
+          "pose",
+          "survivor",
+          "pang3P",
+          "default"
+        ],
         "thumbnailPath": "",
         "isActive": true,
         "title": "Default",
@@ -25936,39 +25964,6 @@
         "description": "SideComic Prisoner",
         "createdAt": "2023-05-30T16:34:43+07:00",
         "updatedAt": "2023-05-30T16:34:43+07:00"
-      },
-      {
-        "_id": "6476c84aa9e2ff003f74de10d",
-        "shortCode": "Skin_Jean_D_Default",
-        "itemType": 2,
-        "tags": [
-          "skin",
-          "survivor",
-          "jean",
-          "default"
-        ],
-        "thumbnailPath": "",
-        "isActive": true,
-        "title": "Default",
-        "description": "Default",
-        "createdAt": "2023-05-31T11:08:42+07:00",
-        "updatedAt": "2023-05-31T11:08:42+07:00"
-      },
-      {
-        "_id": "6476c84aa9e2ff003f74de10de",
-        "shortCode": "Skin_Jean_A_Testing",
-        "itemType": 2,
-        "tags": [
-          "skin",
-          "survivor",
-          "jean"
-        ],
-        "thumbnailPath": "",
-        "isActive": true,
-        "title": "Testing Skin",
-        "description": "Testing Skin",
-        "createdAt": "2023-05-31T11:08:42+07:00",
-        "updatedAt": "2023-05-31T11:08:42+07:00"
       },
       {
         "_id": "6476c84aa9e2ff003f74de10",
@@ -26691,22 +26686,6 @@
         "updatedAt": "2023-06-07T11:47:49+07:00"
       },
       {
-        "_id": "64800bf5a9e2ff003f74sdde57",
-        "shortCode": "Item_EnergyDrink_BubbleTea",
-        "itemType": 99,
-        "tags": [
-          "cosmeticconsume",
-          "energywater",
-          "limited"
-        ],
-        "thumbnailPath": "",
-        "isActive": true,
-        "title": "Bubble Tea",
-        "description": "Bubble Tea",
-        "createdAt": "2025-03-20T10:29:04+07:00",
-        "updatedAt": "2025-03-15T18:18:05+07:00"
-      },
-      {
         "_id": "64883f0ca9e2ff003f74de63",
         "shortCode": "Item_ScrollBlackViper",
         "itemType": 99,
@@ -26733,21 +26712,6 @@
         "isActive": true,
         "title": "GrimFamily",
         "description": "GrimFamily",
-        "createdAt": "2023-06-16T15:56:05+07:00",
-        "updatedAt": "2023-12-14T10:19:38+07:00"
-      },
-      {
-        "_id": "648c23a5a9e2ff003f74de64",
-        "shortCode": "Hunter_MrGreen",
-        "itemType": 7,
-        "tags": [
-          "character",
-          "hunter"
-        ],
-        "thumbnailPath": "",
-        "isActive": true,
-        "title": "MrGreen",
-        "description": "MrGreen",
         "createdAt": "2023-06-16T15:56:05+07:00",
         "updatedAt": "2023-12-14T10:19:38+07:00"
       },
@@ -38857,9 +38821,143 @@
         "description": "Bundle_Rattan_Amethyst",
         "createdAt": "2024-10-02T23:05:17+07:00",
         "updatedAt": "2024-10-02T23:05:17+07:00"
+      },
+      {
+        "_id": "64800bf5a9e2ff003f74de42",
+        "shortCode": "Item_EnergyDrink_BubbleTea",
+        "itemType": 99,
+        "tags": [
+          "cosmeticconsume",
+          "energywater"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "Bubble Tea",
+        "description": "Bubble Tea",
+        "createdAt": "2025-03-20T10:29:04+07:00",
+        "updatedAt": "2025-03-15T18:18:05+07:00"
+      },
+      {
+        "_id": "6f3c4f2e-6e3e-5b6b-9c2c-1a9a4c7d8e01",
+        "shortCode": "Stickers_SD_zBing_Decoy",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing Decoy",
+        "description": "zBing Decoy",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
+      },
+      {
+        "_id": "a1c8b0c4-8c61-5c7e-8c45-2c3a6f9a1d02",
+        "shortCode": "Stickers_SD_zBing_Fight",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing Fight",
+        "description": "zBing Fight",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
+      },
+      {
+        "_id": "c9e2a91d-5b73-56c4-9c4a-3f7e2a0b3d03",
+        "shortCode": "Stickers_SD_zBing_Gotcha",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing Gotcha",
+        "description": "zBing Gotcha",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
+      },
+      {
+        "_id": "e2f7d4b3-1c8a-5f2d-8b71-4a6d9c2e5f04",
+        "shortCode": "Stickers_SD_zBing_Help",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing Help",
+        "description": "zBing Help",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
+      },
+      {
+        "_id": "f4a6e19c-9d2b-58c1-a3f2-5c8e1b7d9a05",
+        "shortCode": "Stickers_SD_zBing_No",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing No",
+        "description": "zBing No",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
+      },
+      {
+        "_id": "1b7d3e8a-4f2c-5a9e-b6c1-6d2f8a9c0b06",
+        "shortCode": "Stickers_SD_zBing_OK",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing OK",
+        "description": "zBing OK",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
+      },
+      {
+        "_id": "3c0a9f7e-6d5b-57c4-9e2a-7b1d4c8f2a07",
+        "shortCode": "Stickers_SD_zBing_Run",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing Run",
+        "description": "zBing Run",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
+      },
+      {
+        "_id": "5d8c2a1f-7e9b-5b0c-a4d3-8f6e2c9a1b08",
+        "shortCode": "Sticker_SD_zBing_CoverMe",
+        "itemType": 6,
+        "tags": [
+          "sticker",
+          "lootDrop"
+        ],
+        "thumbnailPath": "",
+        "isActive": true,
+        "title": "zBing Cover Me",
+        "description": "zBing Cover Me",
+        "createdAt": "2023-09-14T11:03:05+07:00",
+        "updatedAt": "2023-09-14T11:03:05+07:00"
       }
     ]
   },
-  "status": 200,
-  "mime": "application/json"
+  "status": true
 }

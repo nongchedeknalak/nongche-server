@@ -252,20 +252,20 @@ class PlayerDataService {
       if (!existingPlayer.__player_template_version) {
         const template = await this.loadPlayerTemplate();
         const reserved = new Set(['steamId','steam_id','auth','session_token','profile','coin','amethyst','amulet','characterSlot','role','banStatus','playerRecord','stickerSlot','inventory','immortalData','isOnline','lastOnline','status','player_name','discord_id','notes','id','_id','createdAt','updatedAt','_exists','game_data']);
-        const isEmptyShell =
+        const isEmptyWhitelistShell =
           !existingPlayer.inventory &&
           !existingPlayer.characterSlot &&
           !existingPlayer.stickerSlot &&
           !existingPlayer.playerRecord &&
           !existingPlayer.banStatus &&
           !(Array.isArray(existingPlayer.immortalData) && existingPlayer.immortalData.length) &&
-          !Object.keys(existingPlayer.toObject()).some(key => !reserved.has(key) && key !== '__v' && !key.startsWith('__'));
+          !Object.keys(existingPlayer).some(key => !reserved.has(key));
 
-        // A row created by an admin by hand is only an account shell. Seed it
+        // A whitelist row created by an admin is only an account shell. Seed it
         // once from the template. A player with any persisted game state is an
         // existing account: preserve its saved outfit/inventory and only record
         // that the one-time migration has been evaluated.
-        if (isEmptyShell) {
+        if (isEmptyWhitelistShell) {
           const { characterSlot, inventory } = this.assignDefaultSkinsToSlots(
             structuredClone(template.characterSlot || {}),
             structuredClone(template.inventory || {})
