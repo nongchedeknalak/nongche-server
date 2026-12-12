@@ -43,6 +43,13 @@ const playerSchema = new mongoose.Schema(
       unique: true,
       index: true,
     },
+    player_name: { type: String },
+    discord_id: { type: String },
+    notes: { type: String },
+    // Markers written by player-data.service. They were missing from the schema,
+    // so Mongoose silently dropped them and the "once only" seeding ran every login.
+    __player_template_version: { type: Number, default: 0 },
+    __currency_seed_version: { type: Number, default: 0 },
     auth: [authSchema],
     session_token: { type: String, default: null },
     profile: {
