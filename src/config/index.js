@@ -19,7 +19,7 @@ module.exports = {
 
   steam: {
     apiKey: process.env.STEAM_API_KEY,
-    appId: process.env.STEAM_APP_ID || 2334220,
+    appId: process.env.STEAM_APP_ID || 480,
     // api.steampowered.com (normal key) or partner.steam-api.com (publisher key)
     apiHost: process.env.STEAM_API_HOST || 'api.steampowered.com',
     // true = if Steam's server cannot confirm the ticket, trust the SteamID that is
