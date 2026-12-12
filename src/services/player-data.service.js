@@ -1,6 +1,5 @@
 const Player = require('@models/player.model');
 const staticJson = require('@utils/static-json.util');
-const inventoryService = require('@services/inventory.service');
 
 const DEFAULT_SKINS = {
   Hunter_Pray: 'Skin_Nymph_D_Default',
@@ -40,47 +39,15 @@ const DEFAULT_SKINS = {
 };
 
 const DEFAULT_PLAYER_CURRENCIES = {
-  coin: 6000,
-  amethyst: 6000,
-  amulet: 6000,
-};
-
-const CURRENCY_SEED_VERSION = 1;
-
-const INVENTORY_CATALOGS = {
-  Characters: 'characters',
-  Skins: 'skins',
-  Perks: 'perks',
-  Profile: 'profiles',
-  Stickers: 'stickers',
-  Heads: 'heads',
-  Backs: 'backs',
-  Bundles: 'bundles',
-  Poses: 'poses',
-  SummonEffect: 'effects',
-  Rituals: 'rituals',
+  coin: 250000,
+  amethyst: 0,
+  amulet: 0,
 };
 
 class PlayerDataService {
   constructor() {
     this.nameCooldown = 12 * 60 * 60 * 1000;
     this.basePlayerData = null;
-    this.allItemsInventory = null;
-  }
-
-  seedInitialCurrencies(player) {
-    if (Number(player?.__currency_seed_version || 0) >= CURRENCY_SEED_VERSION) {
-      return false;
-    }
-
-    for (const [key, value] of Object.entries(DEFAULT_PLAYER_CURRENCIES)) {
-      if (!Number.isFinite(Number(player[key])) || Number(player[key]) === 0) {
-        player[key] = value;
-      }
-    }
-
-    player.__currency_seed_version = CURRENCY_SEED_VERSION;
-    return true;
   }
 
   async loadBasePlayerData() {
@@ -94,179 +61,6 @@ class PlayerDataService {
   async loadPlayerTemplate() {
     const template = await staticJson.load('static/player/PlayerTemplate.json');
     return this.parseDates(template);
-  }
-
-  async loadAllItemsInventory() {
-    if (this.allItemsInventory) {
-      return structuredClone(this.allItemsInventory);
-    }
-
-    const inventory = {
-      devAccount: false,
-      characters: [],
-      items: [],
-      itemCounts: [],
-      skins: [],
-      perks: [],
-      profiles: [],
-      stickers: [],
-      heads: [],
-      backs: [],
-      costumes: [],
-      rituals: [],
-      cosmeticconsume: [],
-      bundles: [],
-      poses: [],
-      effects: [],
-      lootBoxAmount: 50,
-      bulletAmount: 50,
-    };
-
-    for (const [catalogName, category] of Object.entries(INVENTORY_CATALOGS)) {
-      const catalog = await staticJson.load(
-        `static/inventory/${catalogName}.json`
-      );
-
-      for (const itemId of Object.keys(catalog || {})) {
-        if (!inventory[category].includes(itemId)) {
-          inventory[category].push(itemId);
-        }
-      }
-    }
-
-    for (const catalogName of ['Items', 'K_Cosmetic', 'S_Cosmetic']) {
-      const catalog = await staticJson.load(
-        `static/inventory/${catalogName}.json`
-      );
-
-      for (const itemId of Object.keys(catalog || {})) {
-        const category = catalogName === 'Items'
-          ? 'items'
-          : inventoryService.resolveInventoryCategory(itemId);
-
-        if (category === 'items') {
-          if (!inventory.items.includes(itemId)) {
-            inventory.items.push(itemId);
-            inventory.itemCounts.push(1);
-          }
-        } else if (
-          Array.isArray(inventory[category]) &&
-          !inventory[category].includes(itemId)
-        ) {
-          inventory[category].push(itemId);
-        }
-      }
-    }
-
-    this.allItemsInventory = inventory;
-
-    return structuredClone(inventory);
-  }
-
-  async grantAllItemsAndSetCurrency(player) {
-    const allItems = await this.loadAllItemsInventory();
-
-    const inventory = player.inventory &&
-      typeof player.inventory === 'object'
-      ? player.inventory
-      : {};
-
-    for (const [key, value] of Object.entries(allItems)) {
-      if (key === 'items' || key === 'itemCounts') continue;
-
-      if (Array.isArray(value)) {
-        const current = Array.isArray(inventory[key])
-          ? inventory[key]
-          : [];
-
-        inventory[key] = [...new Set([...current, ...value])];
-      } else if (inventory[key] === undefined) {
-        inventory[key] = value;
-      }
-    }
-
-    inventory.items = Array.isArray(inventory.items)
-      ? inventory.items
-      : [];
-
-    inventory.itemCounts = Array.isArray(inventory.itemCounts)
-      ? inventory.itemCounts
-      : [];
-
-    while (inventory.itemCounts.length < inventory.items.length) {
-      inventory.itemCounts.push(1);
-    }
-
-    inventory.itemCounts.length = inventory.items.length;
-
-    for (const itemId of allItems.items) {
-      const index = inventory.items.indexOf(itemId);
-
-      if (index < 0) {
-        inventory.items.push(itemId);
-        inventory.itemCounts.push(1);
-      } else if (
-        !Number.isFinite(Number(inventory.itemCounts[index])) ||
-        Number(inventory.itemCounts[index]) < 1
-      ) {
-        inventory.itemCounts[index] = 1;
-      }
-    }
-
-    player.inventory = inventory;
-
-    Object.assign(player, DEFAULT_PLAYER_CURRENCIES);
-  }
-
-  // -------------------------------------------------------------------------
-  // PLAYER SAVE DATA
-  // -------------------------------------------------------------------------
-
-  async savePlayerSaveData(playerOrSteamId, save) {
-    const steamId = typeof playerOrSteamId === 'object'
-      ? playerOrSteamId?.steamId
-      : playerOrSteamId;
-
-    if (!steamId) {
-      throw new Error('A SteamID is required to save player data');
-    }
-
-    const player = typeof playerOrSteamId === 'object'
-      ? playerOrSteamId
-      : await Player.findOne({ steamId });
-
-    if (!player) {
-      throw new Error('Player not found');
-    }
-
-    const snapshot = save &&
-      typeof save === 'object' &&
-      !Array.isArray(save)
-      ? save
-      : Player.toGameData(player);
-
-    await Player.writeSaveData(steamId, snapshot);
-
-    player.save_data = snapshot;
-    player.save_updated_at = new Date().toISOString();
-    player.save_source = 'game';
-
-    for (const [key, value] of Object.entries(snapshot)) {
-      if (
-        ![
-          'steamId',
-          'steam_id',
-          'auth',
-          'session_token',
-          'isOnline',
-          'lastOnline',
-        ].includes(key)
-      ) {
-        player[key] = value;
-      }
-    }
-
-    return player;
   }
 
   parseDates(value) {
@@ -287,10 +81,7 @@ class PlayerDataService {
     }
 
     return Object.fromEntries(
-      Object.entries(value).map(([key, entry]) => [
-        key,
-        this.parseDates(entry),
-      ])
+      Object.entries(value).map(([key, entry]) => [key, this.parseDates(entry)])
     );
   }
 
@@ -313,9 +104,7 @@ class PlayerDataService {
       }
     }
 
-    inventory.skins = Array.isArray(inventory.skins)
-      ? inventory.skins
-      : [];
+    inventory.skins = Array.isArray(inventory.skins) ? inventory.skins : [];
 
     for (const skin of requiredSkins) {
       if (!inventory.skins.includes(skin)) {
@@ -323,16 +112,11 @@ class PlayerDataService {
       }
     }
 
-    return {
-      characterSlot,
-      inventory,
-    };
+    return { characterSlot, inventory };
   }
 
   ensureDefaultSkinsInInventory(inventory = {}) {
-    inventory.skins = Array.isArray(inventory.skins)
-      ? inventory.skins
-      : [];
+    inventory.skins = Array.isArray(inventory.skins) ? inventory.skins : [];
 
     for (const character of inventory.characters || []) {
       const defaultSkin = DEFAULT_SKINS[character];
@@ -350,8 +134,7 @@ class PlayerDataService {
       return true;
     }
 
-    return Date.now() - new Date(lastNameUpdate).getTime()
-      >= this.nameCooldown;
+    return Date.now() - new Date(lastNameUpdate).getTime() >= this.nameCooldown;
   }
 
   getTimeUntilNextUpdate(lastNameUpdate) {
@@ -359,9 +142,7 @@ class PlayerDataService {
       return 0;
     }
 
-    const remainingMs = this.nameCooldown -
-      (Date.now() - new Date(lastNameUpdate).getTime());
-
+    const remainingMs = this.nameCooldown - (Date.now() - new Date(lastNameUpdate).getTime());
     return Math.max(0, Math.ceil(remainingMs / 1000));
   }
 
@@ -369,136 +150,20 @@ class PlayerDataService {
     const existingPlayer = await Player.findOne({ steamId });
 
     if (existingPlayer) {
-      if (this.seedInitialCurrencies(existingPlayer)) {
-        await existingPlayer.save();
-      }
-
-      if (!existingPlayer.__player_template_version) {
-        const template = await this.loadPlayerTemplate();
-
-        const reserved = new Set([
-          'steamId',
-          'steam_id',
-          'auth',
-          'session_token',
-          'profile',
-          'coin',
-          'amethyst',
-          'amulet',
-          'characterSlot',
-          'role',
-          'banStatus',
-          'playerRecord',
-          'stickerSlot',
-          'inventory',
-          'immortalData',
-          'isOnline',
-          'lastOnline',
-          'status',
-          'player_name',
-          'discord_id',
-          'notes',
-          'id',
-          '_id',
-          'createdAt',
-          'updatedAt',
-          '_exists',
-          'game_data',
-        ]);
-
-        const isEmptyWhitelistShell =
-          !existingPlayer.inventory &&
-          !existingPlayer.characterSlot &&
-          !existingPlayer.stickerSlot &&
-          !existingPlayer.playerRecord &&
-          !existingPlayer.banStatus &&
-          !(
-            Array.isArray(existingPlayer.immortalData) &&
-            existingPlayer.immortalData.length
-          ) &&
-          !Object.keys(existingPlayer).some(
-            key => !reserved.has(key)
-          );
-
-        if (isEmptyWhitelistShell) {
-          const { characterSlot, inventory } =
-            this.assignDefaultSkinsToSlots(
-              structuredClone(template.characterSlot || {}),
-              structuredClone(template.inventory || {})
-            );
-
-          this.ensureDefaultSkinsInInventory(inventory);
-
-          for (const [key, value] of Object.entries(template)) {
-            if (!reserved.has(key)) {
-              existingPlayer[key] = structuredClone(value);
-            }
-          }
-
-          existingPlayer.characterSlot = characterSlot;
-          existingPlayer.inventory = inventory;
-
-          existingPlayer.profile = {
-            ...structuredClone(template.profile || {}),
-            ...(existingPlayer.profile || {}),
-            displayName:
-              existingPlayer.profile?.displayName || steamName,
-            lastNameUpdate:
-              existingPlayer.profile?.lastNameUpdate || new Date(),
-          };
-
-          Object.assign(
-            existingPlayer,
-            DEFAULT_PLAYER_CURRENCIES
-          );
-
-          existingPlayer.__currency_seed_version =
-            CURRENCY_SEED_VERSION;
-
-          existingPlayer.role =
-            template.role || existingPlayer.role || 'survivor';
-
-          existingPlayer.banStatus =
-            existingPlayer.banStatus || template.banStatus;
-
-          existingPlayer.playerRecord =
-            existingPlayer.playerRecord || template.playerRecord;
-
-          existingPlayer.stickerSlot =
-            existingPlayer.stickerSlot || template.stickerSlot;
-
-          existingPlayer.immortalData =
-            existingPlayer.immortalData?.length
-              ? existingPlayer.immortalData
-              : (template.immortalData || []);
-        }
-
-        existingPlayer.__player_template_version = 1;
-
-        await existingPlayer.save();
-      }
-
-      return this.syncPlayerDisplayName(
-        existingPlayer,
-        steamName
-      );
+      return this.syncPlayerDisplayName(existingPlayer, steamName);
     }
 
     const template = await this.loadPlayerTemplate();
-
-    const { characterSlot, inventory } =
-      this.assignDefaultSkinsToSlots(
-        template.characterSlot,
-        template.inventory
-      );
+    const { characterSlot, inventory } = this.assignDefaultSkinsToSlots(
+      template.characterSlot,
+      template.inventory
+    );
 
     this.ensureDefaultSkinsInInventory(inventory);
 
     const newPlayer = new Player({
       steamId,
       ...template,
-      __player_template_version: 1,
-      __currency_seed_version: CURRENCY_SEED_VERSION,
       characterSlot,
       inventory,
       profile: {
@@ -511,23 +176,18 @@ class PlayerDataService {
       lastOnline: new Date(),
     });
 
-    await this.grantAllItemsAndSetCurrency(newPlayer);
-
     await newPlayer.save();
-
     return newPlayer;
   }
 
   async syncPlayerDisplayName(player, steamName) {
     if (
-      (player.profile || {}).displayName !== steamName &&
-      this.canUpdateName(player.profile?.lastNameUpdate)
+      player.profile.displayName !== steamName &&
+      this.canUpdateName(player.profile.lastNameUpdate)
     ) {
-      player.profile = player.profile || {};
       player.profile.displayName = steamName;
       player.profile.lastNameUpdate = new Date();
       player.profile.updatedAt = new Date();
-
       await player.save();
     }
 
@@ -545,9 +205,7 @@ class PlayerDataService {
   }
 
   convertInventoryToLegacyFormat(inventory) {
-    const legacyInventory = {
-      inventory: {},
-    };
+    const legacyInventory = { inventory: {} };
 
     if (!inventory) {
       return legacyInventory;
@@ -581,13 +239,9 @@ class PlayerDataService {
       inventory.effects,
     ].forEach((items) => copyEntries(items));
 
-    if (
-      Array.isArray(inventory.items) &&
-      Array.isArray(inventory.itemCounts)
-    ) {
+    if (Array.isArray(inventory.items) && Array.isArray(inventory.itemCounts)) {
       inventory.items.forEach((item, index) => {
-        legacyInventory.inventory[item] =
-          inventory.itemCounts[index] || 1;
+        legacyInventory.inventory[item] = inventory.itemCounts[index] || 1;
       });
     }
 
@@ -595,32 +249,24 @@ class PlayerDataService {
   }
 
   buildCharacterSlotResponse(player) {
-    const saved = player.characterSlot &&
-      typeof player.characterSlot === 'object'
-      ? structuredClone(player.characterSlot)
-      : {};
-
-    const hunterSlots = Array.isArray(saved.hunterSlot)
-      ? saved.hunterSlot
-      : [];
-
-    const survivorSlots = Array.isArray(saved.survivorSlot)
-      ? saved.survivorSlot
-      : [];
+    const ownedCharacters = player.inventory?.characters || [];
+    const hunterSlots = (player.characterSlot?.hunterSlot || []).filter(
+      (slot) => slot.character === 'None' || ownedCharacters.includes(slot.character)
+    );
+    const survivorSlots = (player.characterSlot?.survivorSlot || []).filter(
+      (slot) => slot.character === 'None' || ownedCharacters.includes(slot.character)
+    );
 
     return {
-      ...saved,
       hunterSlot: hunterSlots,
       survivorSlot: survivorSlots,
-      characterhunteritem:
-        saved.characterhunteritem ||
-        hunterSlots[0]?.character ||
-        'Hunter_Belle',
-      characteritem:
-        saved.characteritem ||
-        survivorSlots[0]?.character ||
-        'Survivor_Tim',
-      updatedAt: saved.updatedAt || new Date().toISOString(),
+      characterhunteritem: ownedCharacters.includes(player.characterSlot?.characterhunteritem)
+        ? player.characterSlot.characterhunteritem
+        : hunterSlots[0]?.character || 'Hunter_Belle',
+      characteritem: ownedCharacters.includes(player.characterSlot?.characteritem)
+        ? player.characterSlot.characteritem
+        : survivorSlots[0]?.character || 'Survivor_Tim',
+      updatedAt: (player.characterSlot?.updatedAt || new Date()).toISOString(),
     };
   }
 
@@ -631,111 +277,31 @@ class PlayerDataService {
       throw new Error('Player not found');
     }
 
-    const response = structuredClone(
-      await this.loadBasePlayerData()
-    );
+    const response = structuredClone(await this.loadBasePlayerData());
 
-    response.data.player.characterSlot =
-      this.buildCharacterSlotResponse(player);
-
+    response.data.player.characterSlot = this.buildCharacterSlotResponse(player);
     response.data.player.role = player.role || 'survivor';
     response.data.player.session_token = sessionToken;
     response.data.session_token = sessionToken;
-
     response.data.player.profile = {
       display: player.profile?.display || 'Profile_Default',
       displayName,
-      lastNameUpdate:
-        (player.profile?.lastNameUpdate || new Date()).toISOString(),
+      lastNameUpdate: (player.profile?.lastNameUpdate || new Date()).toISOString(),
       updatedAt: new Date().toISOString(),
     };
-
-    response.data.player.inventory =
-      this.convertInventoryToLegacyFormat(player.inventory);
-
-    response.data.player.stickerSlot =
-      player.stickerSlot || response.data.player.stickerSlot;
-
-    // Restore the complete Player.Save.Data payload.
-    const savedData = player.save_data &&
-      typeof player.save_data === 'object' &&
-      !Array.isArray(player.save_data)
-      ? player.save_data
-      : {};
-
-    const protectedSaveKeys = new Set([
-      'steamId',
-      'steam_id',
-      'auth',
-      'session_token',
-      'isOnline',
-      'lastOnline',
-      'save_data',
-      'save_updated_at',
-      'save_source',
-      'updated_at',
-      'file',
-    ]);
-
-    for (const [key, value] of Object.entries(savedData)) {
-      if (!protectedSaveKeys.has(key) && value !== undefined) {
-        response.data.player[key] = structuredClone(value);
-      }
-    }
-
-    const compatibilityKeys = [
-      'PlayerSaveGame',
-      'loadout',
-      'equippedSkins',
-      'selectedCharacter',
-      'DefaultCharacter',
-      'CharacterItem',
-      'CharacterHunterItem',
-      'StickerPreset',
-      'SurvivorSlots',
-      'HunterSlots',
-      'StickerAssets',
-      'FrameImage',
-      'PlayerCharacterInfo',
-      'CurseSlots',
-      'RelicSlots',
-    ];
-
-    for (const key of compatibilityKeys) {
-      if (player[key] !== undefined && player[key] !== null) {
-        response.data.player[key] = structuredClone(player[key]);
-      }
-    }
-
-    response.data.player.coin =
-      player.coin ?? DEFAULT_PLAYER_CURRENCIES.coin;
-
-    response.data.player.amethyst =
-      player.amethyst ?? DEFAULT_PLAYER_CURRENCIES.amethyst;
-
-    response.data.player.amulet =
-      player.amulet ?? DEFAULT_PLAYER_CURRENCIES.amulet;
-
-    response.data.player.banStatus =
-      player.banStatus || response.data.player.banStatus;
-
-    response.data.player.playerRecord =
-      player.playerRecord || response.data.player.playerRecord;
-
+    response.data.player.inventory = this.convertInventoryToLegacyFormat(player.inventory);
+    response.data.player.stickerSlot = player.stickerSlot || response.data.player.stickerSlot;
+    response.data.player.coin = player.coin ?? DEFAULT_PLAYER_CURRENCIES.coin;
+    response.data.player.amethyst = player.amethyst ?? DEFAULT_PLAYER_CURRENCIES.amethyst;
+    response.data.player.amulet = player.amulet ?? DEFAULT_PLAYER_CURRENCIES.amulet;
+    response.data.player.banStatus = player.banStatus || response.data.player.banStatus;
+    response.data.player.playerRecord = player.playerRecord || response.data.player.playerRecord;
     response.data.player.playerRecordHunter =
-      player.playerRecordHunter ||
-      response.data.player.playerRecordHunter;
-
+      player.playerRecordHunter || response.data.player.playerRecordHunter;
     response.data.player.playerRecordSurvivor =
-      player.playerRecordSurvivor ||
-      response.data.player.playerRecordSurvivor;
-
-    response.data.player.curseRelic =
-      player.curseRelic || response.data.player.curseRelic;
-
-    response.data.player.auth[0].authAt =
-      new Date().toISOString();
-
+      player.playerRecordSurvivor || response.data.player.playerRecordSurvivor;
+    response.data.player.curseRelic = player.curseRelic || response.data.player.curseRelic;
+    response.data.player.auth[0].authAt = new Date().toISOString();
     response.data.player.auth[0].extId = steamId;
     response.data.player.isOnline = true;
     response.data.player.lastOnline = new Date().toISOString();
@@ -763,14 +329,11 @@ class PlayerDataService {
       };
     }
 
-    return {
-      banned: false,
-    };
+    return { banned: false };
   }
 
   async updatePlayerSession(player, steamId, sessionToken) {
     player.session_token = sessionToken;
-
     player.auth = [
       {
         authType: 'STEAM',
@@ -786,12 +349,10 @@ class PlayerDataService {
         authAt: new Date(),
       },
     ];
-
     player.isOnline = true;
     player.lastOnline = new Date();
 
     await player.save();
-
     return player;
   }
 }
