@@ -50,7 +50,11 @@ const INVENTORY_DEFAULTS = {
 };
 
 const ITEM_CATEGORY_RULES = [
-  { matches: (itemId) => itemId.startsWith('Hunter_') || itemId.startsWith('Survivor_'), category: 'characters' },
+  {
+    matches: (itemId) =>
+      itemId.startsWith('Hunter_') || itemId.startsWith('Survivor_'),
+    category: 'characters',
+  },
   { matches: (itemId) => itemId.startsWith('Skin_'), category: 'skins' },
   { matches: (itemId) => itemId.startsWith('PP_'), category: 'perks' },
   { matches: (itemId) => itemId.startsWith('Profile_'), category: 'profiles' },
@@ -59,7 +63,10 @@ const ITEM_CATEGORY_RULES = [
   { matches: (itemId) => itemId.startsWith('Back_'), category: 'backs' },
   { matches: (itemId) => itemId.startsWith('Pose_'), category: 'poses' },
   { matches: (itemId) => itemId.startsWith('Bundle_'), category: 'bundles' },
-  { matches: (itemId) => itemId.startsWith('FX_Warden_Transform_'), category: 'effects' },
+  {
+    matches: (itemId) => itemId.startsWith('FX_Warden_Transform_'),
+    category: 'effects',
+  },
   {
     matches: (itemId) =>
       itemId.startsWith('Item_Ritual') ||
@@ -167,14 +174,19 @@ class InventoryService {
       errors.push('Invalid sticker preset (must be 0, 1, or 2)');
     }
 
-    if (!Array.isArray(stickerInfo.stickerSet) || stickerInfo.stickerSet.length !== 3) {
+    if (
+      !Array.isArray(stickerInfo.stickerSet) ||
+      stickerInfo.stickerSet.length !== 3
+    ) {
       errors.push('Sticker set must contain exactly 3 presets');
       return errors;
     }
 
     stickerInfo.stickerSet.forEach((preset, index) => {
       if (!Array.isArray(preset) || preset.length !== 8) {
-        errors.push(`Sticker preset ${index} must contain exactly 8 stickers`);
+        errors.push(
+          `Sticker preset ${index} must contain exactly 8 stickers`
+        );
       }
     });
 
@@ -196,8 +208,11 @@ class InventoryService {
       }
     }
 
+    player.stickerSlot = player.stickerSlot || {};
     player.stickerSlot.stickerpreset = stickerInfo.stickerpreset;
     player.stickerSlot.stickerSet = stickerInfo.stickerSet;
+
+    player.markModified('stickerSlot');
     await player.save();
 
     return {
@@ -212,17 +227,25 @@ class InventoryService {
     }
 
     const ownedCharacters = player.inventory?.characters || [];
-    const sanitizeSlots = (slots = []) =>
-      slots.filter((slot) => slot.character === 'None' || ownedCharacters.includes(slot.character));
 
-    // Persist the exact sanitized character-slot state returned to the game.
+    const sanitizeSlots = (slots = []) =>
+      slots.filter(
+        (slot) =>
+          slot.character === 'None' ||
+          ownedCharacters.includes(slot.character)
+      );
+
     const responseSlots = {
       hunterSlot: sanitizeSlots(player.characterSlot.hunterSlot || []),
       survivorSlot: sanitizeSlots(player.characterSlot.survivorSlot || []),
-      characterhunteritem: ownedCharacters.includes(player.characterSlot.characterhunteritem)
+      characterhunteritem: ownedCharacters.includes(
+        player.characterSlot.characterhunteritem
+      )
         ? player.characterSlot.characterhunteritem
         : 'Hunter_Belle',
-      characteritem: ownedCharacters.includes(player.characterSlot.characteritem)
+      characteritem: ownedCharacters.includes(
+        player.characterSlot.characteritem
+      )
         ? player.characterSlot.characteritem
         : 'Survivor_Tim',
     };
@@ -231,37 +254,51 @@ class InventoryService {
       ? player.characterSlot.toObject()
       : player.characterSlot;
 
-    const nextCharacterSlot = {
+    player.characterSlot = {
       ...currentSlots,
       ...responseSlots,
       updatedAt: new Date(),
     };
 
-    player.characterSlot = nextCharacterSlot;
     player.markModified('characterSlot');
     await player.save();
 
     return responseSlots;
   }
 
-  collectSlotValidationErrors(player, slots = [], slotLabel, cosmeticFields) {
+  collectSlotValidationErrors(
+    player,
+    slots = [],
+    slotLabel,
+    cosmeticFields
+  ) {
     const errors = [];
 
     for (const slot of slots) {
       if (slot.character && !this.playerOwnsItem(player, slot.character)) {
-        errors.push(`${slotLabel} character not owned: ${slot.character}`);
+        errors.push(
+          `${slotLabel} character not owned: ${slot.character}`
+        );
       }
 
       for (const cosmeticField of cosmeticFields) {
         const cosmetic = slot[cosmeticField];
 
-        if (cosmetic && cosmetic !== 'None' && !this.playerOwnsItem(player, cosmetic)) {
+        if (
+          cosmetic &&
+          cosmetic !== 'None' &&
+          !this.playerOwnsItem(player, cosmetic)
+        ) {
           errors.push(`Cosmetic not owned: ${cosmetic}`);
         }
       }
 
       for (const perk of slot.perkPassive || []) {
-        if (perk && perk !== 'None' && !this.playerOwnsItem(player, perk)) {
+        if (
+          perk &&
+          perk !== 'None' &&
+          !this.playerOwnsItem(player, perk)
+        ) {
           errors.push(`Perk not owned: ${perk}`);
         }
       }
@@ -272,30 +309,43 @@ class InventoryService {
 
   validateCharacterSlot(player, slotData) {
     const errors = [
-      ...this.collectSlotValidationErrors(player, slotData.hunterSlot, 'Hunter', [
-        'cosmetic_hat',
-        'cosmetic_cloth',
-        'cosmetic_back',
-        'cosmetic_acc1',
-        'cosmetic_acc2',
-        'cosmetic_acc3',
-      ]),
-      ...this.collectSlotValidationErrors(player, slotData.survivorSlot, 'Survivor', [
-        'cosmetic_hat',
-        'cosmetic_cloth',
-        'cosmetic_back',
-      ]),
+      ...this.collectSlotValidationErrors(
+        player,
+        slotData.hunterSlot,
+        'Hunter',
+        [
+          'cosmetic_hat',
+          'cosmetic_cloth',
+          'cosmetic_back',
+          'cosmetic_acc1',
+          'cosmetic_acc2',
+          'cosmetic_acc3',
+        ]
+      ),
+      ...this.collectSlotValidationErrors(
+        player,
+        slotData.survivorSlot,
+        'Survivor',
+        ['cosmetic_hat', 'cosmetic_cloth', 'cosmetic_back']
+      ),
     ];
 
     if (
       slotData.characterhunteritem &&
       !this.playerOwnsItem(player, slotData.characterhunteritem)
     ) {
-      errors.push(`Hunter character not owned: ${slotData.characterhunteritem}`);
+      errors.push(
+        `Hunter character not owned: ${slotData.characterhunteritem}`
+      );
     }
 
-    if (slotData.characteritem && !this.playerOwnsItem(player, slotData.characteritem)) {
-      errors.push(`Survivor character not owned: ${slotData.characteritem}`);
+    if (
+      slotData.characteritem &&
+      !this.playerOwnsItem(player, slotData.characteritem)
+    ) {
+      errors.push(
+        `Survivor character not owned: ${slotData.characteritem}`
+      );
     }
 
     return errors;
@@ -303,9 +353,14 @@ class InventoryService {
 
   sanitizeCharacterSlots(player, slotData) {
     const ownedCharacters = player.inventory?.characters || [];
+
     const sanitize = (slots) =>
       Array.isArray(slots)
-        ? slots.filter((slot) => slot.character === 'None' || ownedCharacters.includes(slot.character))
+        ? slots.filter(
+            (slot) =>
+              slot.character === 'None' ||
+              ownedCharacters.includes(slot.character)
+          )
         : slots;
 
     return {
@@ -316,8 +371,17 @@ class InventoryService {
   }
 
   async updateCharacterSlot(player, slotData, role) {
-    const sanitizedSlotData = this.sanitizeCharacterSlots(player, slotData);
-    const validationErrors = this.validateCharacterSlot(player, sanitizedSlotData);
+    player.characterSlot = player.characterSlot || {};
+
+    const sanitizedSlotData = this.sanitizeCharacterSlots(
+      player,
+      slotData
+    );
+
+    const validationErrors = this.validateCharacterSlot(
+      player,
+      sanitizedSlotData
+    );
 
     if (validationErrors.length > 0) {
       throw new Error(validationErrors.join(', '));
@@ -325,7 +389,12 @@ class InventoryService {
 
     let hasChanges = false;
 
-    ['hunterSlot', 'survivorSlot', 'characterhunteritem', 'characteritem'].forEach((key) => {
+    [
+      'hunterSlot',
+      'survivorSlot',
+      'characterhunteritem',
+      'characteritem',
+    ].forEach((key) => {
       if (sanitizedSlotData[key] !== undefined) {
         player.characterSlot[key] = sanitizedSlotData[key];
         hasChanges = true;
@@ -349,13 +418,21 @@ class InventoryService {
   }
 
   resolveInventoryCategory(itemId) {
-    const directRule = ITEM_CATEGORY_RULES.find((rule) => rule.matches(itemId));
+    if (typeof itemId !== 'string' || !itemId) {
+      throw new Error('Invalid itemId');
+    }
+
+    const directRule = ITEM_CATEGORY_RULES.find((rule) =>
+      rule.matches(itemId)
+    );
 
     if (directRule) {
       return directRule.category;
     }
 
-    if (COSTUME_KEYWORDS.some((keyword) => itemId.includes(keyword))) {
+    if (
+      COSTUME_KEYWORDS.some((keyword) => itemId.includes(keyword))
+    ) {
       return 'costumes';
     }
 
@@ -371,6 +448,21 @@ class InventoryService {
   }
 
   async addItemToInventory(player, itemId, quantity = 1) {
+    if (!player) {
+      throw new Error('Player not found');
+    }
+
+    if (typeof itemId !== 'string' || !itemId) {
+      throw new Error('Invalid itemId');
+    }
+
+    if (!Number.isFinite(quantity) || quantity <= 0) {
+      throw new Error('Invalid item quantity');
+    }
+
+    // สร้าง inventory หากยังไม่มี
+    player.inventory = player.inventory || {};
+
     const inventory = player.inventory;
     this.ensureInventoryArrays(inventory);
 
@@ -380,29 +472,46 @@ class InventoryService {
       const existingIndex = inventory.items.indexOf(itemId);
 
       if (existingIndex > -1) {
-        inventory.itemCounts[existingIndex] = (inventory.itemCounts[existingIndex] || 0) + quantity;
+        inventory.itemCounts[existingIndex] =
+          (inventory.itemCounts[existingIndex] || 0) + quantity;
       } else {
         inventory.items.push(itemId);
         inventory.itemCounts.push(quantity);
       }
-    } else if (!inventory[category].includes(itemId)) {
-      inventory[category].push(itemId);
+    } else {
+      // Skin และ Perk จะถูกเก็บแยกหมวดหมู่
+      if (!inventory[category].includes(itemId)) {
+        inventory[category].push(itemId);
+      }
     }
 
     player.markModified('inventory');
     await player.save();
 
-    return { success: true, itemId, quantity };
+    return {
+      success: true,
+      itemId,
+      category,
+      quantity,
+    };
   }
 
   async removeItemFromInventory(player, itemId) {
+    if (!player) {
+      throw new Error('Player not found');
+    }
+
+    player.inventory = player.inventory || {};
+
     const inventory = player.inventory;
+    this.ensureInventoryArrays(inventory);
+
     let removed = false;
 
     for (const category of OWNERSHIP_CATEGORIES) {
-      const index = inventory[category]?.indexOf(itemId);
+      const index = inventory[category].indexOf(itemId);
 
-      if (index === undefined || index < 0) {
+      if (index < 0) {
         continue;
       }
 
@@ -420,7 +529,10 @@ class InventoryService {
       await player.save();
     }
 
-    return { success: removed, itemId };
+    return {
+      success: removed,
+      itemId,
+    };
   }
 }
 
