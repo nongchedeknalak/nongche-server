@@ -16,7 +16,7 @@ module.exports = {
   },
 
   jwt: {
-    secret: process.env.JWT_SECRET || "c6fcbf11479b44007e6129b",
+    secret: process.env.JWT_SECRET || "",
     sessionExpiry: 24 * 60 * 60 * 1000,
   },
 
