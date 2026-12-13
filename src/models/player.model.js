@@ -1,4 +1,27 @@
+'use strict';
+
 const mongoose = require('mongoose');
+
+const INVENTORY_DEFAULTS = {
+  devAccount: false,
+  characters: [],
+  items: [],
+  itemCounts: [],
+  skins: [],
+  perks: [],
+  profiles: [],
+  stickers: [],
+  heads: [],
+  backs: [],
+  costumes: [],
+  rituals: [],
+  cosmeticconsume: [],
+  bundles: [],
+  poses: [],
+  effects: [],
+  lootBoxAmount: 50,
+  bulletAmount: 50,
+};
 
 const authSchema = new mongoose.Schema(
   {
@@ -30,7 +53,10 @@ const immortalDataSchema = new mongoose.Schema(
   {
     skin_shortcode: { type: String, required: true },
     isActive: { type: Boolean, default: true },
-    activity: [immortalActivitySchema],
+    activity: {
+      type: [immortalActivitySchema],
+      default: [],
+    },
   },
   { _id: false }
 );
@@ -43,29 +69,116 @@ const playerSchema = new mongoose.Schema(
       unique: true,
       index: true,
     },
-    auth: [authSchema],
-    session_token: { type: String, default: null },
-    profile: {
-      display: { type: String, default: 'Profile_Default' },
-      displayName: { type: String, default: '' },
-      lastNameUpdate: { type: Date, default: null },
-      updatedAt: { type: Date, default: Date.now },
+
+    auth: {
+      type: [authSchema],
+      default: [],
     },
-    coin: { type: Number, default: 0 },
-    amethyst: { type: Number, default: 0 },
-    amulet: { type: Number, default: 0 },
-    characterSlot: { type: mongoose.Schema.Types.Mixed },
-    role: { type: String, default: 'survivor' },
-    banStatus: { type: mongoose.Schema.Types.Mixed },
-    playerRecord: { type: mongoose.Schema.Types.Mixed },
-    stickerSlot: { type: mongoose.Schema.Types.Mixed },
-    inventory: { type: mongoose.Schema.Types.Mixed },
+
+    session_token: {
+      type: String,
+      default: null,
+    },
+
+    profile: {
+      display: {
+        type: String,
+        default: 'Profile_Default',
+      },
+      displayName: {
+        type: String,
+        default: '',
+      },
+      lastNameUpdate: {
+        type: Date,
+        default: null,
+      },
+      updatedAt: {
+        type: Date,
+        default: Date.now,
+      },
+    },
+
+    coin: {
+      type: Number,
+      default: 0,
+    },
+
+    amethyst: {
+      type: Number,
+      default: 0,
+    },
+
+    amulet: {
+      type: Number,
+      default: 0,
+    },
+
+    characterSlot: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
+
+    role: {
+      type: String,
+      default: 'survivor',
+    },
+
+    banStatus: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
+
+    playerRecord: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
+
+    stickerSlot: {
+      type: mongoose.Schema.Types.Mixed,
+      default: () => ({
+        stickerpreset: 0,
+        stickerSet: [[], [], []],
+      }),
+    },
+
+    // Mixed ต้อง markModified('inventory') ก่อน save ทุกครั้งที่แก้ข้อมูลภายใน
+    inventory: {
+      type: mongoose.Schema.Types.Mixed,
+      default: () => ({
+        ...INVENTORY_DEFAULTS,
+        characters: [],
+        items: [],
+        itemCounts: [],
+        skins: [],
+        perks: [],
+        profiles: [],
+        stickers: [],
+        heads: [],
+        backs: [],
+        costumes: [],
+        rituals: [],
+        cosmeticconsume: [],
+        bundles: [],
+        poses: [],
+        effects: [],
+      }),
+    },
+
     immortalData: {
       type: [immortalDataSchema],
       default: [],
     },
-    isOnline: { type: Boolean, default: false },
-    lastOnline: { type: Date, default: Date.now },
+
+    isOnline: {
+      type: Boolean,
+      default: false,
+    },
+
+    lastOnline: {
+      type: Date,
+      default: Date.now,
+    },
   },
   {
     timestamps: true,
@@ -74,7 +187,7 @@ const playerSchema = new mongoose.Schema(
 
 playerSchema.index({ 'auth.extId': 1 });
 
-playerSchema.methods.updateImmortalProgress = function updateImmortalProgress(
+playerSchema.methods.updateImmortalProgress = function (
   skinShortcode,
   activityType
 ) {
@@ -97,17 +210,13 @@ playerSchema.methods.updateImmortalProgress = function updateImmortalProgress(
   return this.save();
 };
 
-playerSchema.methods.getImmortalProgress = function getImmortalProgress(
-  skinShortcode
-) {
+playerSchema.methods.getImmortalProgress = function (skinShortcode) {
   return this.immortalData.find(
     (entry) => entry.skin_shortcode === skinShortcode
   );
 };
 
-playerSchema.methods.isImmortalComplete = function isImmortalComplete(
-  skinShortcode
-) {
+playerSchema.methods.isImmortalComplete = function (skinShortcode) {
   const immortal = this.immortalData.find(
     (entry) => entry.skin_shortcode === skinShortcode
   );
