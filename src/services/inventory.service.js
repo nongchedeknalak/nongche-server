@@ -1,3 +1,5 @@
+'use strict';
+
 const OWNERSHIP_CATEGORIES = [
   'characters',
   'skins',
@@ -51,39 +53,39 @@ const INVENTORY_DEFAULTS = {
 
 const ITEM_CATEGORY_RULES = [
   {
-    matches: (itemId) =>
-      itemId.startsWith('Hunter_') || itemId.startsWith('Survivor_'),
+    matches: (id) =>
+      id.startsWith('Hunter_') || id.startsWith('Survivor_'),
     category: 'characters',
   },
-  { matches: (itemId) => itemId.startsWith('Skin_'), category: 'skins' },
-  { matches: (itemId) => itemId.startsWith('PP_'), category: 'perks' },
-  { matches: (itemId) => itemId.startsWith('Profile_'), category: 'profiles' },
-  { matches: (itemId) => itemId.startsWith('Sticker_'), category: 'stickers' },
-  { matches: (itemId) => itemId.startsWith('Head_'), category: 'heads' },
-  { matches: (itemId) => itemId.startsWith('Back_'), category: 'backs' },
-  { matches: (itemId) => itemId.startsWith('Pose_'), category: 'poses' },
-  { matches: (itemId) => itemId.startsWith('Bundle_'), category: 'bundles' },
+  { matches: (id) => id.startsWith('Skin_'), category: 'skins' },
+  { matches: (id) => id.startsWith('PP_'), category: 'perks' },
+  { matches: (id) => id.startsWith('Profile_'), category: 'profiles' },
+  { matches: (id) => id.startsWith('Sticker_'), category: 'stickers' },
+  { matches: (id) => id.startsWith('Head_'), category: 'heads' },
+  { matches: (id) => id.startsWith('Back_'), category: 'backs' },
+  { matches: (id) => id.startsWith('Pose_'), category: 'poses' },
+  { matches: (id) => id.startsWith('Bundle_'), category: 'bundles' },
   {
-    matches: (itemId) => itemId.startsWith('FX_Warden_Transform_'),
+    matches: (id) => id.startsWith('FX_Warden_Transform_'),
     category: 'effects',
   },
   {
-    matches: (itemId) =>
-      itemId.startsWith('Item_Ritual') ||
-      itemId.startsWith('Ritual_') ||
-      itemId.startsWith('Item_Sacrifice'),
+    matches: (id) =>
+      id.startsWith('Item_Ritual') ||
+      id.startsWith('Ritual_') ||
+      id.startsWith('Item_Sacrifice'),
     category: 'rituals',
   },
   {
-    matches: (itemId) =>
-      itemId.startsWith('Item_') ||
-      itemId.startsWith('HolyRice_') ||
-      itemId.startsWith('HolyWater_') ||
-      itemId.startsWith('Holywater_') ||
-      itemId.startsWith('EnergyDrink_') ||
-      itemId.startsWith('SacredThread_') ||
-      itemId.startsWith('Syringe_') ||
-      itemId.startsWith('Error_'),
+    matches: (id) =>
+      id.startsWith('Item_') ||
+      id.startsWith('HolyRice_') ||
+      id.startsWith('HolyWater_') ||
+      id.startsWith('Holywater_') ||
+      id.startsWith('EnergyDrink_') ||
+      id.startsWith('SacredThread_') ||
+      id.startsWith('Syringe_') ||
+      id.startsWith('Error_'),
     category: 'cosmeticconsume',
   },
 ];
@@ -120,18 +122,20 @@ const COSTUME_KEYWORDS = [
 
 class InventoryService {
   getInventoryState(player) {
+    const inventory = this.ensureInventoryArrays(player?.inventory);
+
     return {
       ...INVENTORY_DEFAULTS,
-      ...(player.inventory || {}),
-      coin: player.coin || 0,
-      amethyst: player.amethyst || 0,
-      amulet: player.amulet || 0,
+      ...inventory,
+      coin: player?.coin || 0,
+      amethyst: player?.amethyst || 0,
+      amulet: player?.amulet || 0,
     };
   }
 
   getOwnedAliases(itemId) {
     const mappedItemId = CHARACTER_SKIN_MAP[itemId] || itemId;
-    return [itemId, mappedItemId].filter(Boolean);
+    return [...new Set([itemId, mappedItemId].filter(Boolean))];
   }
 
   playerOwnsItem(player, itemId) {
@@ -140,20 +144,26 @@ class InventoryService {
     }
 
     const inventory = this.getInventoryState(player);
-    const ownedAliases = this.getOwnedAliases(itemId);
+    const aliases = this.getOwnedAliases(itemId);
 
     return OWNERSHIP_CATEGORIES.some((category) =>
-      ownedAliases.some((alias) => inventory[category]?.includes(alias))
+      aliases.some((alias) => inventory[category]?.includes(alias))
     );
   }
 
   async updatePlayerProfile(player, profileId) {
-    if (!this.playerOwnsItem(player, profileId)) {
+    if (!playerOwnsItemSafe(this, player, profileId)) {
       throw new Error('Profile not owned by player');
+    }
+
+    if (!player.profile) {
+      player.profile = {};
     }
 
     player.profile.display = profileId;
     player.profile.updatedAt = new Date();
+
+    player.markModified('profile');
     await player.save();
 
     return {
@@ -167,7 +177,7 @@ class InventoryService {
     const errors = [];
 
     if (
-      stickerInfo.stickerpreset === undefined ||
+      !Number.isInteger(stickerInfo?.stickerpreset) ||
       stickerInfo.stickerpreset < 0 ||
       stickerInfo.stickerpreset > 2
     ) {
@@ -175,7 +185,7 @@ class InventoryService {
     }
 
     if (
-      !Array.isArray(stickerInfo.stickerSet) ||
+      !Array.isArray(stickerInfo?.stickerSet) ||
       stickerInfo.stickerSet.length !== 3
     ) {
       errors.push('Sticker set must contain exactly 3 presets');
@@ -208,9 +218,14 @@ class InventoryService {
       }
     }
 
-    player.stickerSlot = player.stickerSlot || {};
+    if (!player.stickerSlot || typeof player.stickerSlot !== 'object') {
+      player.stickerSlot = {};
+    }
+
     player.stickerSlot.stickerpreset = stickerInfo.stickerpreset;
-    player.stickerSlot.stickerSet = stickerInfo.stickerSet;
+    player.stickerSlot.stickerSet = structuredClone(
+      stickerInfo.stickerSet
+    );
 
     player.markModified('stickerSlot');
     await player.save();
@@ -221,68 +236,43 @@ class InventoryService {
     };
   }
 
-  async getCharacterSlotData(player) {
+  getCharacterSlotData(player) {
     if (!player.characterSlot) {
       return null;
     }
 
-    const ownedCharacters = player.inventory?.characters || [];
-
-    const sanitizeSlots = (slots = []) =>
-      slots.filter(
-        (slot) =>
-          slot.character === 'None' ||
-          ownedCharacters.includes(slot.character)
-      );
-
-    const responseSlots = {
-      hunterSlot: sanitizeSlots(player.characterSlot.hunterSlot || []),
-      survivorSlot: sanitizeSlots(player.characterSlot.survivorSlot || []),
-      characterhunteritem: ownedCharacters.includes(
-        player.characterSlot.characterhunteritem
-      )
-        ? player.characterSlot.characterhunteritem
-        : 'Hunter_Belle',
-      characteritem: ownedCharacters.includes(
-        player.characterSlot.characteritem
-      )
-        ? player.characterSlot.characteritem
-        : 'Survivor_Tim',
-    };
-
-    const currentSlots = player.characterSlot.toObject
-      ? player.characterSlot.toObject()
-      : player.characterSlot;
-
-    player.characterSlot = {
-      ...currentSlots,
-      ...responseSlots,
-      updatedAt: new Date(),
-    };
-
-    player.markModified('characterSlot');
-    await player.save();
-
-    return responseSlots;
+    return structuredClone(
+      typeof player.characterSlot.toObject === 'function'
+        ? player.characterSlot.toObject()
+        : player.characterSlot
+    );
   }
 
   collectSlotValidationErrors(
     player,
     slots = [],
     slotLabel,
-    cosmeticFields
+    cosmeticFields = []
   ) {
     const errors = [];
 
     for (const slot of slots) {
-      if (slot.character && !this.playerOwnsItem(player, slot.character)) {
+      if (!slot || typeof slot !== 'object') {
+        errors.push(`${slotLabel} contains an invalid slot`);
+        continue;
+      }
+
+      if (
+        slot.character &&
+        !this.playerOwnsItem(player, slot.character)
+      ) {
         errors.push(
           `${slotLabel} character not owned: ${slot.character}`
         );
       }
 
-      for (const cosmeticField of cosmeticFields) {
-        const cosmetic = slot[cosmeticField];
+      for (const field of cosmeticFields) {
+        const cosmetic = slot[field];
 
         if (
           cosmetic &&
@@ -308,10 +298,45 @@ class InventoryService {
   }
 
   validateCharacterSlot(player, slotData) {
-    const errors = [
+    const errors = [];
+
+    for (const key of ['hunterSlot', 'survivorSlot']) {
+      if (
+        slotData[key] !== undefined &&
+        !Array.isArray(slotData[key])
+      ) {
+        errors.push(`${key} must be an array`);
+      }
+
+      if (
+        Array.isArray(slotData[key]) &&
+        (
+          slotData[key].length > 32 ||
+          slotData[key].some(
+            (slot) =>
+              !slot ||
+              typeof slot !== 'object' ||
+              Array.isArray(slot)
+          )
+        )
+      ) {
+        errors.push(`${key} contains invalid slot data`);
+      }
+    }
+
+    for (const key of ['characterhunteritem', 'characteritem']) {
+      if (
+        slotData[key] !== undefined &&
+        typeof slotData[key] !== 'string'
+      ) {
+        errors.push(`${key} must be a string`);
+      }
+    }
+
+    errors.push(
       ...this.collectSlotValidationErrors(
         player,
-        slotData.hunterSlot,
+        slotData.hunterSlot || [],
         'Hunter',
         [
           'cosmetic_hat',
@@ -321,57 +346,113 @@ class InventoryService {
           'cosmetic_acc2',
           'cosmetic_acc3',
         ]
-      ),
+      )
+    );
+
+    errors.push(
       ...this.collectSlotValidationErrors(
         player,
-        slotData.survivorSlot,
+        slotData.survivorSlot || [],
         'Survivor',
-        ['cosmetic_hat', 'cosmetic_cloth', 'cosmetic_back']
-      ),
-    ];
+        [
+          'cosmetic_hat',
+          'cosmetic_cloth',
+          'cosmetic_back',
+        ]
+      )
+    );
 
     if (
-      slotData.characterhunteritem &&
-      !this.playerOwnsItem(player, slotData.characterhunteritem)
+      Buffer.byteLength(JSON.stringify(slotData), 'utf8') >
+      200 * 1024
     ) {
-      errors.push(
-        `Hunter character not owned: ${slotData.characterhunteritem}`
-      );
-    }
-
-    if (
-      slotData.characteritem &&
-      !this.playerOwnsItem(player, slotData.characteritem)
-    ) {
-      errors.push(
-        `Survivor character not owned: ${slotData.characteritem}`
-      );
+      errors.push('Character slot data is too large');
     }
 
     return errors;
   }
 
   sanitizeCharacterSlots(player, slotData) {
-    const ownedCharacters = player.inventory?.characters || [];
+    return structuredClone(slotData);
+  }
 
-    const sanitize = (slots) =>
-      Array.isArray(slots)
-        ? slots.filter(
-            (slot) =>
-              slot.character === 'None' ||
-              ownedCharacters.includes(slot.character)
-          )
-        : slots;
+  mergeLoadoutValue(previous, incoming) {
+    if (Array.isArray(incoming)) {
+      return structuredClone(incoming);
+    }
 
-    return {
-      ...slotData,
-      hunterSlot: sanitize(slotData.hunterSlot),
-      survivorSlot: sanitize(slotData.survivorSlot),
-    };
+    if (!incoming || typeof incoming !== 'object') {
+      return incoming;
+    }
+
+    const result =
+      previous &&
+      typeof previous === 'object' &&
+      !Array.isArray(previous)
+        ? structuredClone(previous)
+        : {};
+
+    for (const [key, value] of Object.entries(incoming)) {
+      result[key] =
+        value && typeof value === 'object' && !Array.isArray(value)
+          ? this.mergeLoadoutValue(result[key], value)
+          : structuredClone(value);
+    }
+
+    return result;
+  }
+
+  mergeCharacterLoadouts(previous = [], incoming = []) {
+    if (Array.isArray(incoming) && incoming.length === 0) {
+      return [];
+    }
+
+    if (!Array.isArray(previous) || previous.length === 0) {
+      return structuredClone(incoming);
+    }
+
+    if (!Array.isArray(incoming) || incoming.length === 0) {
+      return structuredClone(previous);
+    }
+
+    const identity = (slot, index) =>
+      String(
+        slot.character ??
+        slot.characterId ??
+        slot.slotId ??
+        slot.id ??
+        `index:${index}`
+      );
+
+    const oldById = new Map(
+      previous.map((slot, index) => [
+        identity(slot, index),
+        slot,
+      ])
+    );
+
+    const merged = incoming.map((slot, index) => {
+      const key = identity(slot, index);
+      const oldSlot = oldById.get(key);
+
+      oldById.delete(key);
+
+      return oldSlot
+        ? this.mergeLoadoutValue(oldSlot, slot)
+        : structuredClone(slot);
+    });
+
+    for (const [key, slot] of oldById.entries()) {
+      merged.push(structuredClone(slot));
+    }
+
+    return merged;
   }
 
   async updateCharacterSlot(player, slotData, role) {
-    player.characterSlot = player.characterSlot || {};
+    if (!slotData || typeof slotData !== 'object') {
+      throw new Error('Invalid character slot data');
+    }
 
     const sanitizedSlotData = this.sanitizeCharacterSlots(
       player,
@@ -387,19 +468,35 @@ class InventoryService {
       throw new Error(validationErrors.join(', '));
     }
 
-    let hasChanges = false;
+    const current =
+      player.characterSlot &&
+      typeof player.characterSlot === 'object'
+        ? player.characterSlot
+        : {};
 
-    [
-      'hunterSlot',
-      'survivorSlot',
-      'characterhunteritem',
-      'characteritem',
-    ].forEach((key) => {
-      if (sanitizedSlotData[key] !== undefined) {
-        player.characterSlot[key] = sanitizedSlotData[key];
-        hasChanges = true;
+    const merged = structuredClone(
+      typeof current.toObject === 'function'
+        ? current.toObject()
+        : current
+    );
+
+    for (const [key, value] of Object.entries(sanitizedSlotData)) {
+      if (key === 'hunterSlot' || key === 'survivorSlot') {
+        merged[key] = this.mergeCharacterLoadouts(
+          current[key] || [],
+          value
+        );
+      } else {
+        merged[key] = this.mergeLoadoutValue(
+          current[key],
+          value
+        );
       }
-    });
+    }
+
+    player.characterSlot = merged;
+
+    let hasChanges = Object.keys(sanitizedSlotData).length > 0;
 
     if (role !== undefined && ['hunter', 'survivor'].includes(role)) {
       player.role = role;
@@ -412,13 +509,13 @@ class InventoryService {
     }
 
     return {
-      slots: await this.getCharacterSlotData(player),
+      slots: this.getCharacterSlotData(player),
       role: player.role,
     };
   }
 
   resolveInventoryCategory(itemId) {
-    if (typeof itemId !== 'string' || !itemId) {
+    if (typeof itemId !== 'string' || !itemId.trim()) {
       throw new Error('Invalid itemId');
     }
 
@@ -431,7 +528,9 @@ class InventoryService {
     }
 
     if (
-      COSTUME_KEYWORDS.some((keyword) => itemId.includes(keyword))
+      COSTUME_KEYWORDS.some((keyword) =>
+        itemId.includes(keyword)
+      )
     ) {
       return 'costumes';
     }
@@ -440,49 +539,78 @@ class InventoryService {
   }
 
   ensureInventoryArrays(inventory) {
-    Object.entries(INVENTORY_DEFAULTS).forEach(([key, value]) => {
-      if (Array.isArray(value) && !Array.isArray(inventory[key])) {
-        inventory[key] = [];
+    if (
+      !inventory ||
+      typeof inventory !== 'object' ||
+      Array.isArray(inventory)
+    ) {
+      inventory = {};
+    }
+
+    for (const [key, value] of Object.entries(INVENTORY_DEFAULTS)) {
+      if (Array.isArray(value)) {
+        if (!Array.isArray(inventory[key])) {
+          inventory[key] = [];
+        }
+      } else if (inventory[key] === undefined) {
+        inventory[key] = value;
       }
-    });
+    }
+
+    if (inventory.itemCounts.length < inventory.items.length) {
+      while (inventory.itemCounts.length < inventory.items.length) {
+        inventory.itemCounts.push(1);
+      }
+    }
+
+    return inventory;
   }
 
   async addItemToInventory(player, itemId, quantity = 1) {
     if (!player) {
-      throw new Error('Player not found');
+      throw new Error('Player is required');
     }
 
-    if (typeof itemId !== 'string' || !itemId) {
+    if (typeof itemId !== 'string' || !itemId.trim()) {
       throw new Error('Invalid itemId');
     }
 
-    if (!Number.isFinite(quantity) || quantity <= 0) {
-      throw new Error('Invalid item quantity');
+    const normalizedItemId = itemId.trim();
+    const normalizedQuantity = Number(quantity);
+
+    if (
+      !Number.isFinite(normalizedQuantity) ||
+      normalizedQuantity <= 0
+    ) {
+      throw new Error('Quantity must be a positive number');
     }
 
-    // สร้าง inventory หากยังไม่มี
-    player.inventory = player.inventory || {};
+    // ต้องกำหนดกลับเข้า Mongoose document ก่อนแก้ไข
+    player.inventory = this.ensureInventoryArrays(
+      player.inventory
+    );
 
     const inventory = player.inventory;
-    this.ensureInventoryArrays(inventory);
-
-    const category = this.resolveInventoryCategory(itemId);
+    const category = this.resolveInventoryCategory(
+      normalizedItemId
+    );
 
     if (category === 'items') {
-      const existingIndex = inventory.items.indexOf(itemId);
+      const existingIndex = inventory.items.indexOf(
+        normalizedItemId
+      );
 
       if (existingIndex > -1) {
         inventory.itemCounts[existingIndex] =
-          (inventory.itemCounts[existingIndex] || 0) + quantity;
+          Number(inventory.itemCounts[existingIndex] || 0) +
+          normalizedQuantity;
       } else {
-        inventory.items.push(itemId);
-        inventory.itemCounts.push(quantity);
+        inventory.items.push(normalizedItemId);
+        inventory.itemCounts.push(normalizedQuantity);
       }
-    } else {
-      // Skin และ Perk จะถูกเก็บแยกหมวดหมู่
-      if (!inventory[category].includes(itemId)) {
-        inventory[category].push(itemId);
-      }
+    } else if (!inventory[category].includes(normalizedItemId)) {
+      // Skin และ Perk เก็บเป็นรายการ unique ไม่ซ้อนจำนวน
+      inventory[category].push(normalizedItemId);
     }
 
     player.markModified('inventory');
@@ -490,32 +618,41 @@ class InventoryService {
 
     return {
       success: true,
-      itemId,
+      itemId: normalizedItemId,
       category,
-      quantity,
+      quantity: normalizedQuantity,
     };
   }
 
   async removeItemFromInventory(player, itemId) {
-    if (!player) {
-      throw new Error('Player not found');
+    if (!player || !itemId) {
+      return {
+        success: false,
+        itemId,
+      };
     }
 
-    player.inventory = player.inventory || {};
+    player.inventory = this.ensureInventoryArrays(
+      player.inventory
+    );
 
     const inventory = player.inventory;
-    this.ensureInventoryArrays(inventory);
-
     let removed = false;
 
     for (const category of OWNERSHIP_CATEGORIES) {
-      const index = inventory[category].indexOf(itemId);
+      const list = inventory[category];
+
+      if (!Array.isArray(list)) {
+        continue;
+      }
+
+      const index = list.indexOf(itemId);
 
       if (index < 0) {
         continue;
       }
 
-      inventory[category].splice(index, 1);
+      list.splice(index, 1);
 
       if (category === 'items') {
         inventory.itemCounts.splice(index, 1);
@@ -534,6 +671,10 @@ class InventoryService {
       itemId,
     };
   }
+}
+
+function playerOwnsItemSafe(service, player, itemId) {
+  return service.playerOwnsItem(player, itemId);
 }
 
 module.exports = new InventoryService();
