@@ -8,6 +8,7 @@ const inventoryRoutes = require('./inventory.routes');
 const immortalRoutes = require('./Immortal.routes');
 const gameRoutes = require('./game.routes');
 const gachaRoutes = require('./gacha.routes');
+const spiritEventRoutes = require('./spirit-event.routes');
 
 const router = express.Router();
 
@@ -18,6 +19,7 @@ const LOOT_BOX_FILE_MAP = {
 
 router.use('/live/player', playerRoutes);
 router.use('/live/player', inventoryRoutes);
+router.use('/live/event', spiritEventRoutes);
 router.use('/live', gameRoutes);
 router.use('/live', storeRoutes);
 router.use('/live', immortalRoutes);
