@@ -1,5 +1,6 @@
 const authService = require('@services/auth.service');
 const playerDataService = require('@services/player-data.service');
+const config = require('@config');
 const { sendError } = require('@utils/response.util');
 
 class AuthController {
@@ -20,6 +21,8 @@ class AuthController {
       }
 
       const steamId = verification.steamId;
+      // No whitelist: any player with a valid Steam ticket gets in. An account is
+      // created on first login (getOrCreatePlayerData). Only bans are checked.
       const steamName = await authService.getSteamPlayerName(steamId);
       const player = await playerDataService.getOrCreatePlayerData(steamId, steamName);
       const banCheck = playerDataService.checkBanStatus(player);
@@ -39,6 +42,15 @@ class AuthController {
       console.error('Auth endpoint error:', error);
       return sendError(res, 500, 'Internal server error');
     }
+  }
+
+  // Use after verifySession: only SteamIDs listed in the DEVELOPERS variable may pass.
+  requireDeveloper(req, res, next) {
+    const steamId = String(req.player?.steamId || '');
+    if (!steamId || !config.developers.includes(steamId)) {
+      return sendError(res, 403, 'Developer only');
+    }
+    return next();
   }
 
   async verifySession(req, res, next) {

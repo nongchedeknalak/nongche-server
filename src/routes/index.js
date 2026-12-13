@@ -8,6 +8,9 @@ const inventoryRoutes = require('./inventory.routes');
 const immortalRoutes = require('./Immortal.routes');
 const gameRoutes = require('./game.routes');
 const gachaRoutes = require('./gacha.routes');
+const rankRoutes = require('./rank.routes');
+const curseRelicRoutes = require('./curserelic.routes');
+const announcementRoutes = require('./announcement.routes');
 
 const router = express.Router();
 
@@ -16,6 +19,9 @@ const LOOT_BOX_FILE_MAP = {
   Bullet_Gacha: 'static/pots/bullet.json',
 };
 
+router.use('/', announcementRoutes);
+router.use('/live/player/curserelic', curseRelicRoutes);
+router.use('/live/player', rankRoutes);
 router.use('/live/player', playerRoutes);
 router.use('/live/player', inventoryRoutes);
 router.use('/live', gameRoutes);

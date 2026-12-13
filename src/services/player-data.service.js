@@ -1,5 +1,7 @@
 const Player = require('@models/player.model');
+const { SAVE_FIELDS } = require('../data/save-snapshot');
 const staticJson = require('@utils/static-json.util');
+const inventoryService = require('@services/inventory.service');
 
 const DEFAULT_SKINS = {
   Hunter_Pray: 'Skin_Nymph_D_Default',
@@ -39,15 +41,42 @@ const DEFAULT_SKINS = {
 };
 
 const DEFAULT_PLAYER_CURRENCIES = {
-  coin: 250000,
-  amethyst: 0,
-  amulet: 0,
+  coin: 6000,
+  amethyst: 6000,
+  amulet: 6000,
+};
+const CURRENCY_SEED_VERSION = 1;
+
+// These catalogs are the game's own item IDs. They are loaded from the
+// Supabase-backed static-data table, then merged into each player's inventory.
+const INVENTORY_CATALOGS = {
+  Characters: 'characters',
+  Skins: 'skins',
+  Perks: 'perks',
+  Profile: 'profiles',
+  Stickers: 'stickers',
+  Heads: 'heads',
+  Backs: 'backs',
+  Bundles: 'bundles',
+  Poses: 'poses',
+  SummonEffect: 'effects',
+  Rituals: 'rituals',
 };
 
 class PlayerDataService {
   constructor() {
     this.nameCooldown = 12 * 60 * 60 * 1000;
     this.basePlayerData = null;
+    this.allItemsInventory = null;
+  }
+
+  seedInitialCurrencies(player) {
+    if (Number(player?.__currency_seed_version || 0) >= CURRENCY_SEED_VERSION) return false;
+    for (const [key, value] of Object.entries(DEFAULT_PLAYER_CURRENCIES)) {
+      if (!Number.isFinite(Number(player[key])) || Number(player[key]) === 0) player[key] = value;
+    }
+    player.__currency_seed_version = CURRENCY_SEED_VERSION;
+    return true;
   }
 
   async loadBasePlayerData() {
@@ -61,6 +90,72 @@ class PlayerDataService {
   async loadPlayerTemplate() {
     const template = await staticJson.load('static/player/PlayerTemplate.json');
     return this.parseDates(template);
+  }
+
+  async loadAllItemsInventory() {
+    if (this.allItemsInventory) return structuredClone(this.allItemsInventory);
+    const inventory = {
+      devAccount: false,
+      characters: [], items: [], itemCounts: [], skins: [], perks: [], profiles: [],
+      stickers: [], heads: [], backs: [], costumes: [], rituals: [], cosmeticconsume: [],
+      bundles: [], poses: [], effects: [], lootBoxAmount: 50, bulletAmount: 50,
+    };
+
+    for (const [catalogName, category] of Object.entries(INVENTORY_CATALOGS)) {
+      const catalog = await staticJson.load(`static/inventory/${catalogName}.json`);
+      for (const itemId of Object.keys(catalog || {})) {
+        if (!inventory[category].includes(itemId)) inventory[category].push(itemId);
+      }
+    }
+
+    for (const catalogName of ['Items', 'K_Cosmetic', 'S_Cosmetic']) {
+      const catalog = await staticJson.load(`static/inventory/${catalogName}.json`);
+      for (const itemId of Object.keys(catalog || {})) {
+        const category = catalogName === 'Items' ? 'items' : inventoryService.resolveInventoryCategory(itemId);
+        if (category === 'items') {
+          if (!inventory.items.includes(itemId)) {
+            inventory.items.push(itemId);
+            inventory.itemCounts.push(1);
+          }
+        } else if (Array.isArray(inventory[category]) && !inventory[category].includes(itemId)) {
+          inventory[category].push(itemId);
+        }
+      }
+    }
+
+    this.allItemsInventory = inventory;
+    return structuredClone(inventory);
+  }
+
+  async grantAllItemsAndSetCurrency(player) {
+    const allItems = await this.loadAllItemsInventory();
+    const inventory = player.inventory && typeof player.inventory === 'object'
+      ? player.inventory
+      : {};
+    for (const [key, value] of Object.entries(allItems)) {
+      if (key === 'items' || key === 'itemCounts') continue;
+      if (Array.isArray(value)) {
+        const current = Array.isArray(inventory[key]) ? inventory[key] : [];
+        inventory[key] = [...new Set([...current, ...value])];
+      } else if (inventory[key] === undefined) {
+        inventory[key] = value;
+      }
+    }
+    inventory.items = Array.isArray(inventory.items) ? inventory.items : [];
+    inventory.itemCounts = Array.isArray(inventory.itemCounts) ? inventory.itemCounts : [];
+    while (inventory.itemCounts.length < inventory.items.length) inventory.itemCounts.push(1);
+    inventory.itemCounts.length = inventory.items.length;
+    for (const itemId of allItems.items) {
+      const index = inventory.items.indexOf(itemId);
+      if (index < 0) {
+        inventory.items.push(itemId);
+        inventory.itemCounts.push(1);
+      } else if (!Number.isFinite(Number(inventory.itemCounts[index])) || Number(inventory.itemCounts[index]) < 1) {
+        inventory.itemCounts[index] = 1;
+      }
+    }
+    player.inventory = inventory;
+    Object.assign(player, DEFAULT_PLAYER_CURRENCIES);
   }
 
   parseDates(value) {
@@ -150,6 +245,59 @@ class PlayerDataService {
     const existingPlayer = await Player.findOne({ steamId });
 
     if (existingPlayer) {
+      // Older rows could show the starter balance in the auth response even
+      // though the 6,000 balance was never persisted. Seed zero balances once
+      // for those legacy rows; the marker prevents refilling a balance that a
+      // player later spends down to zero.
+      if (this.seedInitialCurrencies(existingPlayer)) await existingPlayer.save();
+      if (!existingPlayer.__player_template_version) {
+        const template = await this.loadPlayerTemplate();
+        const reserved = new Set(['steamId','steam_id','auth','session_token','profile','coin','amethyst','amulet','characterSlot','role','banStatus','playerRecord','stickerSlot','inventory','immortalData','isOnline','lastOnline','status','player_name','discord_id','notes','id','_id','createdAt','updatedAt','_exists','game_data',...SAVE_FIELDS]);
+        const isEmptyWhitelistShell =
+          !existingPlayer.inventory &&
+          !existingPlayer.characterSlot &&
+          !existingPlayer.stickerSlot &&
+          !existingPlayer.playerRecord &&
+          !existingPlayer.banStatus &&
+          !(Array.isArray(existingPlayer.immortalData) && existingPlayer.immortalData.length) &&
+          !Object.keys(existingPlayer.toObject()).some(key => !reserved.has(key) && key !== '__v' && !key.startsWith('__'));
+
+        // A whitelist row created by an admin is only an account shell. Seed it
+        // once from the template. A player with any persisted game state is an
+        // existing account: preserve its saved outfit/inventory and only record
+        // that the one-time migration has been evaluated.
+        if (isEmptyWhitelistShell) {
+          const { characterSlot, inventory } = this.assignDefaultSkinsToSlots(
+            structuredClone(template.characterSlot || {}),
+            structuredClone(template.inventory || {})
+          );
+          this.ensureDefaultSkinsInInventory(inventory);
+          for (const [key, value] of Object.entries(template)) {
+            if (!reserved.has(key)) existingPlayer[key] = structuredClone(value);
+          }
+          existingPlayer.characterSlot = characterSlot;
+          existingPlayer.inventory = inventory;
+          existingPlayer.profile = {
+            ...structuredClone(template.profile || {}),
+            ...(existingPlayer.profile || {}),
+            displayName: existingPlayer.profile?.displayName || steamName,
+            lastNameUpdate: existingPlayer.profile?.lastNameUpdate || new Date(),
+          };
+          Object.assign(existingPlayer, DEFAULT_PLAYER_CURRENCIES);
+          existingPlayer.__currency_seed_version = CURRENCY_SEED_VERSION;
+          existingPlayer.role = template.role || existingPlayer.role || 'survivor';
+          existingPlayer.banStatus = existingPlayer.banStatus || template.banStatus;
+          existingPlayer.playerRecord = existingPlayer.playerRecord || template.playerRecord;
+          existingPlayer.stickerSlot = existingPlayer.stickerSlot || template.stickerSlot;
+          existingPlayer.immortalData = existingPlayer.immortalData?.length
+            ? existingPlayer.immortalData
+            : (template.immortalData || []);
+        }
+        existingPlayer.__player_template_version = 1;
+        await existingPlayer.save();
+      }
+      // Existing players must not receive template data or starter grants on
+      // every login; doing so can overwrite or mask their saved state.
       return this.syncPlayerDisplayName(existingPlayer, steamName);
     }
 
@@ -164,6 +312,8 @@ class PlayerDataService {
     const newPlayer = new Player({
       steamId,
       ...template,
+      __player_template_version: 1,
+      __currency_seed_version: CURRENCY_SEED_VERSION,
       characterSlot,
       inventory,
       profile: {
@@ -175,6 +325,8 @@ class PlayerDataService {
       isOnline: true,
       lastOnline: new Date(),
     });
+
+    await this.grantAllItemsAndSetCurrency(newPlayer);
 
     await newPlayer.save();
     return newPlayer;
@@ -249,24 +401,21 @@ class PlayerDataService {
   }
 
   buildCharacterSlotResponse(player) {
-    const ownedCharacters = player.inventory?.characters || [];
-    const hunterSlots = (player.characterSlot?.hunterSlot || []).filter(
-      (slot) => slot.character === 'None' || ownedCharacters.includes(slot.character)
-    );
-    const survivorSlots = (player.characterSlot?.survivorSlot || []).filter(
-      (slot) => slot.character === 'None' || ownedCharacters.includes(slot.character)
-    );
+    const saved = player.characterSlot && typeof player.characterSlot === 'object'
+      ? structuredClone(player.characterSlot) : {};
+    const hunterSlots = Array.isArray(saved.hunterSlot) ? saved.hunterSlot : [];
+    const survivorSlots = Array.isArray(saved.survivorSlot) ? saved.survivorSlot : [];
 
+    // Equipped cosmetics are player save state. Filtering them through the
+    // inventory list here silently replaced legitimate saved outfits with the
+    // default character on every login. Keep the submitted slots intact.
     return {
+      ...saved,
       hunterSlot: hunterSlots,
       survivorSlot: survivorSlots,
-      characterhunteritem: ownedCharacters.includes(player.characterSlot?.characterhunteritem)
-        ? player.characterSlot.characterhunteritem
-        : hunterSlots[0]?.character || 'Hunter_Belle',
-      characteritem: ownedCharacters.includes(player.characterSlot?.characteritem)
-        ? player.characterSlot.characteritem
-        : survivorSlots[0]?.character || 'Survivor_Tim',
-      updatedAt: (player.characterSlot?.updatedAt || new Date()).toISOString(),
+      characterhunteritem: saved.characterhunteritem || hunterSlots[0]?.character || 'Hunter_Belle',
+      characteritem: saved.characteritem || survivorSlots[0]?.character || 'Survivor_Tim',
+      updatedAt: saved.updatedAt || new Date().toISOString(),
     };
   }
 
@@ -291,6 +440,13 @@ class PlayerDataService {
     };
     response.data.player.inventory = this.convertInventoryToLegacyFormat(player.inventory);
     response.data.player.stickerSlot = player.stickerSlot || response.data.player.stickerSlot;
+    // Include persisted client appearance/save fields in the auth snapshot so
+    // the game can restore them immediately instead of loading template state.
+    for (const key of ['PlayerSaveGame','loadout','equippedSkins','selectedCharacter','DefaultCharacter','CharacterItem','CharacterHunterItem','StickerPreset','SurvivorSlots','HunterSlots','StickerAssets','FrameImage','PlayerCharacterInfo','CurseSlots','RelicSlots']) {
+      if (player[key] !== undefined && player[key] !== null) {
+        response.data.player[key] = structuredClone(player[key]);
+      }
+    }
     response.data.player.coin = player.coin ?? DEFAULT_PLAYER_CURRENCIES.coin;
     response.data.player.amethyst = player.amethyst ?? DEFAULT_PLAYER_CURRENCIES.amethyst;
     response.data.player.amulet = player.amulet ?? DEFAULT_PLAYER_CURRENCIES.amulet;
@@ -358,3 +514,7 @@ class PlayerDataService {
 }
 
 module.exports = new PlayerDataService();
+
+
+
+
