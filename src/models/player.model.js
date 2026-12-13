@@ -64,8 +64,6 @@ const playerSchema = new mongoose.Schema(
       type: [immortalDataSchema],
       default: [],
     },
-    // Per-player collectible event progress. Kept separate from the legacy inventory schema.
-    eventProgress: { type: mongoose.Schema.Types.Mixed, default: {} },
     isOnline: { type: Boolean, default: false },
     lastOnline: { type: Date, default: Date.now },
   },

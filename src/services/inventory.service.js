@@ -206,7 +206,7 @@ class InventoryService {
     };
   }
 
-  getCharacterSlotData(player) {
+  async getCharacterSlotData(player) {
     if (!player.characterSlot) {
       return null;
     }
@@ -215,9 +215,10 @@ class InventoryService {
     const sanitizeSlots = (slots = []) =>
       slots.filter((slot) => slot.character === 'None' || ownedCharacters.includes(slot.character));
 
-    return {
-      hunterSlot: sanitizeSlots(player.characterSlot.hunterSlot),
-      survivorSlot: sanitizeSlots(player.characterSlot.survivorSlot),
+    // Persist the exact sanitized character-slot state returned to the game.
+    const responseSlots = {
+      hunterSlot: sanitizeSlots(player.characterSlot.hunterSlot || []),
+      survivorSlot: sanitizeSlots(player.characterSlot.survivorSlot || []),
       characterhunteritem: ownedCharacters.includes(player.characterSlot.characterhunteritem)
         ? player.characterSlot.characterhunteritem
         : 'Hunter_Belle',
@@ -225,6 +226,22 @@ class InventoryService {
         ? player.characterSlot.characteritem
         : 'Survivor_Tim',
     };
+
+    const currentSlots = player.characterSlot.toObject
+      ? player.characterSlot.toObject()
+      : player.characterSlot;
+
+    const nextCharacterSlot = {
+      ...currentSlots,
+      ...responseSlots,
+      updatedAt: new Date(),
+    };
+
+    player.characterSlot = nextCharacterSlot;
+    player.markModified('characterSlot');
+    await player.save();
+
+    return responseSlots;
   }
 
   collectSlotValidationErrors(player, slots = [], slotLabel, cosmeticFields) {
@@ -326,7 +343,7 @@ class InventoryService {
     }
 
     return {
-      slots: this.getCharacterSlotData(player),
+      slots: await this.getCharacterSlotData(player),
       role: player.role,
     };
   }

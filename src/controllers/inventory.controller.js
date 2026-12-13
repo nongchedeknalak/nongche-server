@@ -47,7 +47,7 @@ exports.getCharacterSlot = async (req, res) => {
       return null;
     }
 
-    const slots = inventoryService.getCharacterSlotData(player);
+    const slots = await inventoryService.getCharacterSlotData(player);
 
     if (!slots) {
       return sendError(res, 404, 'Character slot not found');
