@@ -11,6 +11,7 @@ const hitsRoutes        = require('./hits.routes');
 const immortalRoutes    = require('./Immortal.routes');
 const gameRoutes        = require('./game.routes');
 const gachaRoutes       = require('./gacha.routes');
+const matchmakingRoutes = require('./matchmaking.routes');
 const miscRoutes        = require('./misc.routes');
 const logapiRoutes      = require('./logapi.routes');
 const datasyncRoutes    = require('./datasync.routes');
@@ -26,6 +27,7 @@ router.use('/live',              gameRoutes);
 router.use('/live',              storeRoutes);
 router.use('/live',              immortalRoutes);
 router.use('/live/lootboxgo',    gachaRoutes);
+router.use('/live/player/matchmaking', matchmakingRoutes);
 router.use('/live',              miscRoutes);
 router.use('/logapi/v1',         logapiRoutes);
 // /datasync/v1/* — in-game loadout backed by MongoDB (paths are absolute).
@@ -34,14 +36,9 @@ router.use('/',                  datasyncRoutes);
 // /live/immortal/get is served by routes/Immortal.routes.js (dynamic: config + live counters)
 router.use('/live/player/curserelic/get',   staticJson.serve('static/player/curserelic.json'));
 
-const LOOT_BOX_FILE_MAP = Object.freeze({});
-
-router.get('/live/lootboxgo/api/items', (req, res) => {
-  const file = LOOT_BOX_FILE_MAP[req.query.loot_box_short_code];
-  if (!file) {
-    return res.status(404).json({ error: 'Loot box not found' });
-  }
-  return staticJson.serve(file)(req, res);
+router.get('/live/lootboxgo/api/items', (req, res, next) => {
+  if (req.query.loot_box_short_code !== 'greedy') return res.status(404).json({ error: 'Loot box not found' });
+  return staticJson.serve('static/gacha/banner_greedy.json')(req, res, next);
 });
 
 module.exports = router;

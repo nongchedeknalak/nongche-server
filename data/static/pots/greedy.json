@@ -1,5 +1,306 @@
 {
   "data": {
-    "items": []
+    "items": [
+      {
+        "short_code": "Belle_Cutter_00007",
+        "name": "Blood-drinking Dagger",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Ratri_Bracelet_00004",
+        "name": "Lunar Eclipse Bracelet",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "HRK_Bag_00005",
+        "name": "Malevolent Machine",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Item_Chaplet_Undying",
+        "name": "Undying Magnetite Chaplet",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Item_Rattan_Amethyst",
+        "name": "Amethyst Rattan",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Kamiko_Mask_00013",
+        "name": "Kekki Hannya",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "HolyWater_PaperShoot",
+        "name": "Gumdrop Twinkle",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Verona_Rapier_00001",
+        "name": "Blade of Immortality",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "HolyRice_Komebukuro",
+        "name": "Akai Komebukuro",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Syringe_00001",
+        "name": "Magic of Healing",
+        "type": "immortal",
+        "rarity": "5",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 500,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "TheRigger_Scissors_00002",
+        "name": "Crimson Blades",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "TheRigger_Scissors_00001",
+        "name": "Neon Blades",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "TheRigger_Scissors_00009",
+        "name": "Blood Wine Blades",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Belle_Cutter_00005",
+        "name": "Black Cat Cutter",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "TheRigger_Scissors_00003",
+        "name": "Branch Poison Bloom",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Skin_Belle_YellowCutterX",
+        "name": "Yellow Cutter X",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Belle_Cutter_00002",
+        "name": "Bubble Cat Cutter",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Belle_Cutter_00003",
+        "name": "Evil Topaz Cutter",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Belle_Cutter_00004",
+        "name": "Dark Parasite Cutter",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "GrimFamily_Katana_00001",
+        "name": "Bamboo Katana",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Belle_Cutter_00001",
+        "name": "Darkness Spike",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "TheRigger_Scissors_00012",
+        "name": "Dystopian Blades",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Belle_Cutter_00009",
+        "name": "Pink Prism",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "TheRigger_Scissors_00011",
+        "name": "Celestial Weapon",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      },
+      {
+        "short_code": "Charlotte_Knife_00002",
+        "name": "Lavender Sharpen",
+        "type": "weapon",
+        "rarity": "4",
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 250,
+          "type": "currency"
+        }
+      }
+    ]
   }
 }

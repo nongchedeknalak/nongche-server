@@ -8,6 +8,7 @@ const { HitEvent } = require('@models/hit-event.model');
 const { recordGameLog } = require('@services/gamelog.service');
 const authService = require('@services/auth.service');
 const immortalService = require('@services/immortal.service');
+const { IMMORTAL_SYSTEM_ENABLED } = require('@config/feature-flags');
 
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -63,7 +64,7 @@ function ingest(kind) {
           if (attacker && docs.length) {
             try {
               const player = await immortalService.findPlayer(attacker);
-              if (player) {
+              if (player && IMMORTAL_SYSTEM_ENABLED) {
                 immortalUpdated = await immortalService.addHits(player, docs);
                 if (immortalUpdated.length) {
                   console.log(

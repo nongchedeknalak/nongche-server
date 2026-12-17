@@ -4,6 +4,7 @@ const Player     = require('@models/player.model');
 const staticJson = require('@utils/static-json.util');
 const slotUtil   = require('@utils/character-slot.util');
 const immortalService = require('@services/immortal.service');
+const { IMMORTAL_SYSTEM_ENABLED } = require('@config/feature-flags');
 
 const DEFAULT_SKINS = Object.freeze({
   Hunter_Pray:          'Skin_Nymph_D_Default',
@@ -241,26 +242,15 @@ class PlayerDataService {
     // MongoDB already had hits counted. Send the same counters that
     // /immortal/player/get returns, and mirror them into the legacy inventory
     // map the game also reads for that number.
-    const immortalData = await immortalService.ensureDefaults(player);
+    const immortalData = IMMORTAL_SYSTEM_ENABLED ? await immortalService.ensureDefaults(player) : [];
     p.immortalData = immortalData;
-    p.immortal_data = immortalData; // clients using snake_case
+    p.immortal_data = immortalData;
     response.data.immortalData = immortalData;
     response.data.immortal_data = immortalData;
-    response.data.totalHits = Math.max(0, ...immortalData.flatMap((s) =>
-      (s.activity ?? []).map((a) => Number(a.skin_quest_status) || 0)));
-    const legacyInventory = p.inventory?.inventory ?? {};
-    for (const skin of immortalData) {
-      const used = (skin.activity ?? []).reduce(
-        (max, act) => Math.max(max, Number(act.skin_quest_status) || 0),
-        0
-      );
-      if (used > 0) {
-        legacyInventory[skin.skin_shortcode] = Math.max(
-          legacyInventory[skin.skin_shortcode] ?? 0,
-          used
-        );
-      }
-    }
+    response.data.totalHits = IMMORTAL_SYSTEM_ENABLED
+      ? Math.max(0, ...immortalData.flatMap((s) =>
+          (s.activity ?? []).map((a) => Number(a.skin_quest_status) || 0)))
+      : 0;
 
     p.stickerSlot          = player.stickerSlot          ?? p.stickerSlot;
     p.coin                 = player.coin                  ?? DEFAULT_CURRENCIES.coin;

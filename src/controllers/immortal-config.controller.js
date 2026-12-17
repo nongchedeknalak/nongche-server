@@ -12,6 +12,7 @@
 const staticJson = require('@utils/static-json.util');
 const authService = require('@services/auth.service');
 const immortalService = require('@services/immortal.service');
+const { IMMORTAL_SYSTEM_ENABLED } = require('@config/feature-flags');
 
 function withCount(activity, liveActivity) {
   const n = Number(liveActivity?.skin_quest_status) || 0;
@@ -30,6 +31,9 @@ function withCount(activity, liveActivity) {
 
 exports.getImmortalConfig = async (req, res) => {
   try {
+    if (!IMMORTAL_SYSTEM_ENABLED) {
+      return res.json({ status: 1, data: [], immortalData: [], immortal_data: [], totalHits: 0, disabled: true, error: null });
+    }
     const base = await staticJson.load('static/player/immortal.json');
 
     let player = null;

@@ -1,120 +1,111 @@
 'use strict';
 
-const staticJson         = require('@utils/static-json.util');
-const inventoryService   = require('@services/inventory.service');
+const staticJson = require('@utils/static-json.util');
+const inventoryService = require('@services/inventory.service');
+const Player = require('@models/player.model');
 
-const RARITY_WEIGHTS = Object.freeze({
-  '1': 70,
-  '2': 20,
-  '3':  7,
-  '4':  2,
-  '5':  1,
-});
+const FREE_GREEDY_PULLS = 100;
+const GREEDY_PULL_COST = 100;
+const GREEDY_FILE = 'static/pots/greedy.json';
 
-const TOTAL_WEIGHT = Object.values(RARITY_WEIGHTS).reduce((s, w) => s + w, 0);
-
-const LOOT_BOX_FILE_MAP = Object.freeze({});
-
-function selectRandomRarity() {
-  let rand = Math.random() * TOTAL_WEIGHT;
-  for (const [rarity, weight] of Object.entries(RARITY_WEIGHTS)) {
-    rand -= weight;
-    if (rand <= 0) return rarity;
+async function claimFirstLoginGreedyGift(player) {
+  // Atomic condition guarantees the 100 free pulls can only be granted once.
+  const updated = await Player.findOneAndUpdate(
+    { _id: player._id, greedyFreeGrantClaimed: { $ne: true } },
+    { $set: { greedyFreeGrantClaimed: true }, $inc: { greedyFreePulls: FREE_GREEDY_PULLS } },
+    { new: true }
+  );
+  if (updated) {
+    player.greedyFreeGrantClaimed = true;
+    player.greedyFreePulls = updated.greedyFreePulls;
+    return updated.greedyFreePulls;
   }
-  return '1';
+  const latest = await Player.findById(player._id).select('greedyFreePulls greedyFreeGrantClaimed');
+  player.greedyFreeGrantClaimed = latest?.greedyFreeGrantClaimed ?? true;
+  player.greedyFreePulls = latest?.greedyFreePulls ?? 0;
+  return player.greedyFreePulls;
 }
 
-function pickItemByRarity(items, rarity) {
-  const pool = items.filter((item) => String(item.rarity) === rarity);
-  const src  = pool.length > 0 ? pool : items;
-  return src[Math.floor(Math.random() * src.length)];
-}
+exports.claimFirstLoginGreedyGift = claimFirstLoginGreedyGift;
 
-const isProd = process.env.NODE_ENV === 'production';
+exports.GetGreedyStatus = async (req, res) => {
+  try {
+    const freePulls = await claimFirstLoginGreedyGift(req.player);
+    const player = await Player.findById(req.player._id).select('coin');
+    return res.json({ status: 'success', data: { free_pulls: freePulls, coin: player?.coin ?? 0, paid_pull_cost: GREEDY_PULL_COST } });
+  } catch (error) {
+    return res.status(500).json({ status: 'error', message: 'Could not load greedy pot status' });
+  }
+};
 
 exports.OpenLootBox = async (req, res) => {
   try {
     const { loot_box_short_code, amount } = req.body;
-
-    if (!loot_box_short_code) {
-      return res.status(400).json({ status: 'error', message: 'loot_box_short_code is required' });
-    }
-
-    const parsedAmount = parseInt(amount, 10);
-    if (!parsedAmount || parsedAmount < 1 || parsedAmount > 100) {
+    if (loot_box_short_code !== 'greedy') return res.status(400).json({ status: 'error', message: 'Only greedy loot box is configured' });
+    const parsedAmount = Number.parseInt(amount, 10);
+    if (!Number.isInteger(parsedAmount) || parsedAmount < 1 || parsedAmount > 100) {
       return res.status(400).json({ status: 'error', message: 'amount must be between 1 and 100' });
     }
 
-    const filePath = LOOT_BOX_FILE_MAP[loot_box_short_code];
-    if (!filePath) {
-      return res.status(400).json({ status: 'error', message: 'Invalid loot box type' });
-    }
+    const player = req.player;
+    await claimFirstLoginGreedyGift(player);
+    const current = await Player.findById(player._id).select('greedyFreePulls coin');
+    const freeUsed = Math.min(parsedAmount, current?.greedyFreePulls ?? 0);
+    const paidPulls = parsedAmount - freeUsed;
+    const coinCost = paidPulls * GREEDY_PULL_COST;
 
-    const bannerData = await staticJson.load(filePath);
-    const items = bannerData?.data?.items ?? bannerData?.items ?? [];
+    // Atomic spend: simultaneous requests cannot overspend pulls or coins.
+    const updated = await Player.findOneAndUpdate(
+      { _id: player._id, greedyFreePulls: { $gte: freeUsed }, coin: { $gte: coinCost } },
+      { $inc: { greedyFreePulls: -freeUsed, coin: -coinCost } },
+      { new: true }
+    );
+    if (!updated) return res.status(400).json({ status: 'error', message: 'Not enough free pulls or coin' });
 
-    if (items.length === 0) {
-      return res.status(500).json({ status: 'error', message: 'Banner has no items configured' });
+    const pot = await staticJson.load(GREEDY_FILE);
+    const items = pot?.data?.items ?? [];
+    if (!items.length) {
+      // Refund if the configured pot is empty.
+      await Player.updateOne({ _id: player._id }, { $inc: { greedyFreePulls: freeUsed, coin: coinCost } });
+      return res.status(500).json({ status: 'error', message: 'Greedy pot has no items configured' });
     }
 
     const lootdrops = [];
-    const player    = req.player ?? null;
-    const grantedThisPull = new Set();
-
     for (let i = 0; i < parsedAmount; i++) {
-      const rarity       = selectRandomRarity();
-      const selectedItem = pickItemByRarity(items, rarity);
-
-      const isDuplicate = player
-        ? (inventoryService.playerOwnsItem(player, selectedItem.short_code) || grantedThisPull.has(selectedItem.short_code))
-        : false;
-
-      if (!isDuplicate) grantedThisPull.add(selectedItem.short_code);
-
+      const selected = items[Math.floor(Math.random() * items.length)];
+      const duplicate = inventoryService.playerOwnsItem(player, selected.short_code) || lootdrops.some(x => x.short_code === selected.short_code);
       lootdrops.push({
-        short_code: selectedItem.short_code,
-        name:       selectedItem.name,
-        type:       selectedItem.type,
-        rarity:     selectedItem.rarity,
-        amount:     1,
-        duplicate_exchange: selectedItem.duplicate_exchange ?? {
-          enable:     true,
-          short_code: 'coin',
-          amount:     parseInt(selectedItem.rarity, 10) * 100,
-          type:       'currency',
-        },
-        is_dup: isDuplicate,
+        short_code: selected.short_code,
+        name: selected.name,
+        type: selected.type,
+        rarity: selected.rarity,
+        amount: 1,
+        duplicate_exchange: selected.duplicate_exchange,
+        is_dup: duplicate,
       });
     }
 
-    if (player) {
+    try {
       for (const drop of lootdrops) {
-        if (!drop.is_dup) {
-          await inventoryService.addItemToInventory(player, drop.short_code, 1).catch((err) => {
-          });
+        if (drop.is_dup && drop.duplicate_exchange?.enable && drop.duplicate_exchange.short_code === 'coin') {
+          await Player.updateOne({ _id: player._id }, { $inc: { coin: Number(drop.duplicate_exchange.amount) || 0 } });
+        } else if (!drop.is_dup) {
+          await inventoryService.addItemToInventory(player, drop.short_code, 1);
         }
       }
+    } catch (grantError) {
+      // Do not silently claim success if inventory persistence failed.
+      await Player.updateOne({ _id: player._id }, { $inc: { greedyFreePulls: freeUsed, coin: coinCost } });
+      throw grantError;
     }
 
-    return res.status(200).json({
-      status: 'success',
-      data: {
-        loot_box_type_str: loot_box_short_code,
-        loot_box_amount:   parsedAmount,
-        lootdrops,
-      },
-    });
+    const balance = await Player.findById(player._id).select('coin greedyFreePulls');
+    return res.status(200).json({ status: 'success', data: {
+      loot_box_type_str: 'greedy', loot_box_amount: parsedAmount, free_used: freeUsed,
+      coin_spent: coinCost, remaining_free_pulls: balance?.greedyFreePulls ?? 0,
+      coin: balance?.coin ?? 0, lootdrops,
+    } });
   } catch (error) {
-
-    if (error.code === 'ENOENT') {
-      return res.status(404).json({ status: 'error', message: 'Loot box configuration not found' });
-    }
-
-    return res.status(500).json({
-      status: 'error',
-      message: 'Failed to open loot box',
-
-      ...(isProd ? {} : { debug: error.message }),
-    });
+    return res.status(500).json({ status: 'error', message: 'Failed to open greedy pot' });
   }
 };
