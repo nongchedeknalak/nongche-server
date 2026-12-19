@@ -3,7 +3,6 @@
 const immortalService = require('@services/immortal.service');
 const { asId } = require('@utils/hits.util');
 const { sendSuccess, sendError } = require('@utils/response.util');
-const { IMMORTAL_SYSTEM_ENABLED } = require('@config/feature-flags');
 
 // The real server answers {"status":1,"data":[...],"error":null}. Extra keys
 // (immortalData / usageCounts / totalHits) are kept for client builds that
@@ -15,9 +14,6 @@ exports.getImmortalPlayer = async (req, res) => {
   try {
     const player = req.player;
     if (!player) return errorResponse(res, 401, 'Unauthorized');
-    if (!IMMORTAL_SYSTEM_ENABLED) {
-      return res.status(200).json({ status: 1, data: [], immortalData: [], usageCounts: {}, totalHits: 0, disabled: true, error: null });
-    }
 
     // Fill any missing red-item counters from the config, then return the
     // list straight from MongoDB.
@@ -42,9 +38,6 @@ exports.getImmortalPlayerMatch = async (req, res) => {
     const raw = req.body?.player_id ?? req.query?.player_id;
     const ids = [].concat(raw ?? []).map(String).filter(Boolean);
     if (ids.length === 0) return errorResponse(res, 400, 'player_id is required');
-    if (!IMMORTAL_SYSTEM_ENABLED) {
-      return sendSuccess(res, ids.map((id) => ({ player_id: id, immortal_data: [] })));
-    }
 
     const found = [];
     for (const id of ids) {
@@ -68,9 +61,6 @@ exports.getImmortalPlayerMatch = async (req, res) => {
 // player_id is optional when it does.
 exports.updateImmortalPlayer = async (req, res) => {
   try {
-    if (!IMMORTAL_SYSTEM_ENABLED) {
-      return sendSuccess(res, { disabled: true, message: 'Immortal progression is disabled; obtain red items from the Greedy Pot.' });
-    }
     const { player_id, skin_shortcode, skin_quest_status, skin_activity } = req.body ?? {};
 
     if (!skin_shortcode || skin_quest_status === undefined || skin_quest_status === null || !skin_activity) {

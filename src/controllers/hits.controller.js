@@ -3,7 +3,6 @@
 const { asId, extractHits, normalizeHits, recordHits } = require('@utils/hits.util');
 const { HitEvent } = require('@models/hit-event.model');
 const immortalService = require('@services/immortal.service');
-const { IMMORTAL_SYSTEM_ENABLED } = require('@config/feature-flags');
 const { sendSuccess, sendError } = require('@utils/response.util');
 
 // The attacker is ALWAYS the logged-in player (from the session), never from
@@ -28,7 +27,7 @@ exports.addHits = async (req, res) => {
     // here must not undo hits that were already written to MongoDB.
     let immortalUpdated = [];
     try {
-      if (IMMORTAL_SYSTEM_ENABLED) immortalUpdated = await immortalService.addHits(req.player, docs);
+      immortalUpdated = await immortalService.addHits(req.player, docs);
     } catch (err) {
       console.error('[Hits] immortal update failed:', err);
     }

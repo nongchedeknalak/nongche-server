@@ -59,9 +59,6 @@ const playerSchema = new mongoose.Schema(
       updatedAt: { type: Date, default: Date.now },
     },
     coin: { type: Number, default: 0 },
-    // Greedy pot: one-time first-account grant, never reissued on later logins.
-    greedyFreeGrantClaimed: { type: Boolean, default: false },
-    greedyFreePulls: { type: Number, default: 0, min: 0 },
     amethyst: { type: Number, default: 0 },
     amulet: { type: Number, default: 0 },
     // Canonical copy of the character slots: overwritten on every

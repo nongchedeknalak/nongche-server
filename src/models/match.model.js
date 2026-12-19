@@ -25,7 +25,7 @@ const matchSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: ['forming', 'ready', 'closed'],
-      default: 'forming',
+      default: 'ready',
       index: true,
     },
     

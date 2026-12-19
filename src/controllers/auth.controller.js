@@ -4,7 +4,6 @@ const authService       = require('@services/auth.service');
 const playerDataService = require('@services/player-data.service');
 const { verifySession } = require('@middleware/auth.middleware');
 const { sendError }     = require('@utils/response.util');
-const gachaController = require('@controllers/gacha.controller');
 
 class AuthController {
     async authenticate(req, res) {
@@ -26,8 +25,6 @@ class AuthController {
       const { steamId } = verification;
       const steamName   = await authService.getSteamPlayerName(steamId);
       const player      = await playerDataService.getOrCreatePlayerData(steamId, steamName);
-      // One-time Greedy Pot welcome gift; atomic guard prevents repeat grants.
-      await gachaController.claimFirstLoginGreedyGift(player);
 
       const banCheck = playerDataService.checkBanStatus(player);
       if (banCheck.banned) {

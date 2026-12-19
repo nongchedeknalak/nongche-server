@@ -1,31 +1,31 @@
 {
   "data" : {
     "currentCurrency" : {
-      "coin" : 950000,
-      "amethyst" : 950000,
-      "amulet" : 950000
+      "coin" : 1000,
+      "amethyst" : 1000,
+      "amulet" : 1000
     },
     "purchasing" : {
       "_id" : "0",
       "orderId" : "0",
       "userId" : "0",
-      "displayName" : "",
+      "displayName" : "Default_Gacha",
       "type_currency" : "coin",
-      "balance" : 950000,
+      "balance" : 1000,
       "status" : 0,
       "purchasingToken" : "",
       "productListingId" : "0",
       "redeemCode" : null,
       "purchasedBundleInfos" : {
-        "title" : "Test",
+        "title" : "Default_Gacha",
         "descript" : "Test",
-        "shortCode" : "Test",
+        "shortCode" : "Default_Gacha",
         "itemsInBundle" : [ {
           "amount" : 1,
-          "shortCode" : "Test"
+          "shortCode" : "Default_Gacha"
         } ],
         "currency_type" : 1,
-        "price" : 25000,
+        "price" : 2500,
         "quantity" : 1
       },
       "selectedPriceTagIndex" : 0,

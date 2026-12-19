@@ -3,7 +3,6 @@
 const inventoryService         = require('@services/inventory.service');
 const immortalService          = require('@services/immortal.service');
 const { sendError, sendSuccess } = require('@utils/response.util');
-const { IMMORTAL_SYSTEM_ENABLED } = require('@config/feature-flags');
 
 function requirePlayer(req, res) {
   if (!req.player) {
@@ -25,14 +24,14 @@ exports.getInventoryAll = async (req, res) => {
     const state = inventoryService.getInventoryState(player);
     // The customization screen may read the attack counter from the inventory
     // response instead of /authen. Mirror the MongoDB counters here too.
-    const immortalData = IMMORTAL_SYSTEM_ENABLED ? await immortalService.ensureDefaults(player) : [];
-    const usageCounts = IMMORTAL_SYSTEM_ENABLED ? immortalService.usageMap({ immortalData }) : {};
+    const immortalData = await immortalService.ensureDefaults(player);
+    const usageCounts = immortalService.usageMap({ immortalData });
     return sendSuccess(res, {
       ...state,
       immortalData,
       immortal_data: immortalData,
       usageCounts,
-      totalHits: IMMORTAL_SYSTEM_ENABLED ? immortalService.totalHits({ immortalData }) : 0,
+      totalHits: immortalService.totalHits({ immortalData }),
     });
   } catch (err) {
     return sendError(res, 500, err.message || 'Server error');
