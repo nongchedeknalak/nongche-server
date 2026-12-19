@@ -14,8 +14,8 @@ const inv = require('@services/inventory.service');
 const P = require('../data/static/store/P_List.json').data.productListing;
 const list = Object.values(P);
 assert.ok(list.length > 1000, 'shop is stocked');
-const coinProd = list.find((p) => p.priceTags[0].currencyType === 1 && p.priceTags[0].price <= 500 && !p.maxQuantityPerUser);
-const limited = list.find((p) => p.priceTags[0].currencyType === 1 && p.maxQuantityPerUser === 1);
+const coinProd = list.find((p) => p.priceTags[0]?.currencyType === 1 && p.priceTags[0]?.price > 0 && p.priceTags[0]?.price <= 500 && !p.maxQuantityPerUser);
+const limited = list.find((p) => p.priceTags[0]?.currencyType === 1 && p.maxQuantityPerUser === 1);
 
 // in-memory player store emulating the atomic ops used by the service
 const db = { _id: 'p1', coin: 1000, amethyst: 0, amulet: 0, inventory: { purchaseCounts: {} } };

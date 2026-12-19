@@ -14,11 +14,13 @@ const gachaRoutes       = require('./gacha.routes');
 const miscRoutes        = require('./misc.routes');
 const logapiRoutes      = require('./logapi.routes');
 const datasyncRoutes    = require('./datasync.routes');
+const announcementRoutes = require('./announcement.routes');
 const misc              = require('@controllers/misc.controller');
 
 const router = express.Router();
 
 router.get('/', staticImage.serve('mainmenu_banner'));
+router.use('/',                  announcementRoutes);
 router.use('/live/player',       playerRoutes);
 router.use('/live/player',       inventoryRoutes);
 router.use('/live/player',       hitsRoutes);

@@ -3,6 +3,7 @@ const staticJson = require('@utils/static-json.util');
 
 const { verifySession } = require('@middleware/auth.middleware');
 const purchase = require('@controllers/purchase.controller');
+const sell = require('@controllers/sell.controller');
 const { Taglist } = require('@controllers/store.taglist.controller');
 
 router.post('/productlisting/list', staticJson.serve('static/store/P_List.json'));
@@ -16,6 +17,9 @@ router.post([
   '/purchase', '/store/purchase', '/productlisting/purchase', '/store/productlisting/purchase',
   '/purchasing/finalize', '/purchasing/purchase', '/store/buy', '/productlisting/buy', '/item/purchase',
 ], verifySession, purchase.purchase);
+// Sell items back to the shop (new). /sell/quote tells the price without selling.
+router.post('/store/sell/quote', verifySession, sell.quote);
+router.post(['/store/sell', '/sell', '/store/item/sell', '/item/sell'], verifySession, sell.sell);
 router.all(/purchas|buy|checkout/i, purchase.logUnknown);
 
 module.exports = router;
