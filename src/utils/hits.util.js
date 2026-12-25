@@ -5,7 +5,7 @@
  *
  * Ported from the original server ("HSHO Soure Code API BY Malakor", hits.js).
  * Used by:
- *   - POST /hshs/player/hits/add        (game.js)
+ *   - POST /live/player/hits/add        (game.js)
  *   - POST /logapi/v1/add/ingame|matchlog (game.js -> logHandler)
  *
  * Every hit that is counted becomes one HitEvent row in MongoDB (see

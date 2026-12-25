@@ -19,7 +19,7 @@
  * way (mode 'auto', see the table in applyReport).
  *
  * Two ways to advance a counter:
- *   1. the game itself  -> POST /hshs/immortal/player/update (applyToDoc)
+ *   1. the game itself  -> POST /live/immortal/player/update (applyToDoc)
  *   2. the server       -> hits we counted ourselves          (addHitsToDoc)
  *
  * Everything here is pure: no fs, no MongoDB, no Express.  The config comes

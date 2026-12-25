@@ -105,6 +105,7 @@ class GameService {
     const WIN_BONUS   = 150;
     const ESCAPE_BONUS = 20; 
     const coinReward = BASE_COIN + (isWin ? WIN_BONUS : 0) + escapedCount * ESCAPE_BONUS;
+    const amethystReward = isWin ? 5 : 0;
 
     
     
@@ -114,6 +115,7 @@ class GameService {
     let latestRecord;
     const savedPlayer = await saveWithRetry(player, (doc) => {
       doc.coin = (doc.coin ?? 0) + coinReward;
+      doc.amethyst = (doc.amethyst ?? 0) + amethystReward;
 
       const record = doc.playerRecord && typeof doc.playerRecord === 'object'
         ? doc.playerRecord
@@ -132,7 +134,9 @@ class GameService {
 
     return {
       coinReward,
+      amethystReward,
       totalCoin: savedPlayer.coin,
+      totalAmethyst: savedPlayer.amethyst,
       playerRecord: latestRecord,
     };
   }

@@ -6,7 +6,7 @@ const { verifySession, optionalSession } = require('@middleware/auth.middleware'
 const Immortal = require('@controllers/immortal.controller');
 const ImmortalConfig = require('@controllers/immortal-config.controller');
 
-// mounted at /hshs
+// mounted at /live
 router.post('/immortal/player/get',      verifySession,  Immortal.getImmortalPlayer);
 router.post('/immortal/player/getmatch', Immortal.getImmortalPlayerMatch);
 // optionalSession: the game does not always send a token with this report

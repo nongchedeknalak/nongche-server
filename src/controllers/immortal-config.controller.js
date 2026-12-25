@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * /hshs/immortal/get used to be a plain static file: the game received the
+ * /live/immortal/get used to be a plain static file: the game received the
  * quest config (goal) but no progress, so the customization screen always
  * showed "จำนวนครั้งที่ใช้: 0" even though MongoDB already had hits counted.
  *

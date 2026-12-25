@@ -56,7 +56,7 @@ async function recordGameLog({ kind, steamId = null, roomId = null, payload, hit
   }
 }
 
-/** Attack totals for one player (what /hshs/player/hits/get answers). */
+/** Attack totals for one player (what /live/player/hits/get answers). */
 async function hitTotals(steamId, matchId = null) {
   const dealtFilter = { attackerId: steamId, ...(matchId ? { matchId } : {}) };
   const takenFilter = { victimId: steamId, ...(matchId ? { matchId } : {}) };

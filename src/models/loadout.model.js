@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
  * PlayerLoadout — MongoDB copy of the loadout the game is currently using.
  *
  * Written by InventoryService.updateCharacterSlot() (POST
- * /hshs/player/characterslot/edit) and by the /datasync/v1/* routes, read by
+ * /live/player/characterslot/edit) and by the /datasync/v1/* routes, read by
  * /datasync/v1/loadout/get. This is what keeps the in-game loadout and the
  * database in sync without the player having to re-equip after a match.
  */
