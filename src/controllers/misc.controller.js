@@ -1,7 +1,6 @@
 'use strict';
 
 const staticJson = require('@utils/static-json.util');
-const announcementService = require('@services/announcement.service');
 const staticImage = require('@utils/static-image.util');
 const { sendSuccess, sendError } = require('@utils/response.util');
 const { asId, extractHits, normalizeHits, recordHits, bodySteamId } = require('@utils/hits.util');
@@ -116,15 +115,9 @@ exports.getTreasureProgress = (req, res) => {
   return sendSuccess(res, { progress });
 };
 
-exports.getMailbox = async (req, res) => {
-  try {
-    // Mails are the active server announcements (see announcement.service.js).
-    const data = await announcementService.listMail(req.player);
-    return sendSuccess(res, data);
-  } catch (err) {
-    console.error('[mailbox/get]', err);
-    return sendSuccess(res, { mails: [], unreadCount: 0 });
-  }
+exports.getMailbox = (req, res) => {
+
+  return sendSuccess(res, { mails: [], unreadCount: 0 });
 };
 
 const BANNER_FILE_MAP = Object.freeze({

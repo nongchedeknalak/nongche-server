@@ -48,7 +48,7 @@ const assert = require('node:assert/strict');
   authService.extractToken = () => 'token';
   authService.verifyToken = async () => ({ steamId: fakePlayer.steamId });
 
-  // --- /live/player/hits/add ---------------------------------------------
+  // --- /hshs/player/hits/add ---------------------------------------------
   const addRes = makeRes();
   await hitsController.addHits({
     player: fakePlayer,
@@ -113,7 +113,7 @@ const assert = require('node:assert/strict');
   assert.equal(logArgs.player, fakePlayer);
   assert.equal(logArgs.hits[0].weaponId, 'unknown');
 
-  // --- route mounted at /live/player/hits/* -------------------------------
+  // --- route mounted at /hshs/player/hits/* -------------------------------
   function hasRoute(router, path) {
     for (const layer of router.stack) {
       const routes = layer.route ? [layer.route] :

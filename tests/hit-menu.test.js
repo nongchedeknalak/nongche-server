@@ -92,7 +92,7 @@ const assert = require('node:assert/strict');
   assert.equal(gm.body.data[0].player_id, ID);
   assert.equal(gm.body.data[0].immortal_data.length, 13);
 
-  // --- 5. main menu: /live/immortal/get is dynamic and shows the count ---
+  // --- 5. main menu: /hshs/immortal/get is dynamic and shows the count ---
   function routeFor(r, p) {
     for (const layer of r.stack) {
       const routes = layer.route ? [layer.route] : (layer.handle?.stack ?? []).filter((l) => l.route).map((l) => l.route);
@@ -101,7 +101,7 @@ const assert = require('node:assert/strict');
     }
     return null;
   }
-  assert.ok(routeFor(router, '/immortal/get'), '/live/immortal/get is served by the dynamic controller');
+  assert.ok(routeFor(router, '/immortal/get'), '/hshs/immortal/get is served by the dynamic controller');
   assert.ok(routeFor(router, '/immortal/player/update'));
 
   const cfgRes = makeRes();
