@@ -1,100 +1,122 @@
 'use strict';
 
-const staticJson         = require('@utils/static-json.util');
-const inventoryService   = require('@services/inventory.service');
+const staticJson       = require('@utils/static-json.util');
+const inventoryService = require('@services/inventory.service');
+const Player           = require('@models/player.model');
 
-const RARITY_WEIGHTS = Object.freeze({
-  '1': 70,
-  '2': 20,
-  '3':  7,
-  '4':  2,
-  '5':  1,
+// Name the game sends -> banner file. The real name is not confirmed yet, so
+// unknown names are printed in the server log.
+const LOOT_BOX_FILE_MAP = Object.freeze({
+  greedy:        'static/gacha/banner_greedy.json',
+  Default_Gacha: 'static/gacha/banner_greedy.json',
 });
 
-const TOTAL_WEIGHT = Object.values(RARITY_WEIGHTS).reduce((s, w) => s + w, 0);
+const CURRENCIES = Object.freeze(['coin', 'amethyst', 'amulet']);
 
-const LOOT_BOX_FILE_MAP = Object.freeze({});
-
-function selectRandomRarity() {
-  let rand = Math.random() * TOTAL_WEIGHT;
-  for (const [rarity, weight] of Object.entries(RARITY_WEIGHTS)) {
-    rand -= weight;
-    if (rand <= 0) return rarity;
+/** Picks one item; the chance of each is its "weight" in the banner file. */
+function pickItem(items) {
+  const total = items.reduce((sum, i) => sum + (i.weight ?? 1), 0);
+  let rand = Math.random() * total;
+  for (const item of items) {
+    rand -= item.weight ?? 1;
+    if (rand < 0) return item;
   }
-  return '1';
+  return items[items.length - 1];
 }
 
-function pickItemByRarity(items, rarity) {
-  const pool = items.filter((item) => String(item.rarity) === rarity);
-  const src  = pool.length > 0 ? pool : items;
-  return src[Math.floor(Math.random() * src.length)];
-}
-
-const isProd = process.env.NODE_ENV === 'production';
+const fail = (res, code, message) => res.status(code).json({ status: 'error', message });
 
 exports.OpenLootBox = async (req, res) => {
   try {
-    const { loot_box_short_code, amount } = req.body;
+    const { loot_box_short_code, amount } = req.body ?? {};
 
-    if (!loot_box_short_code) {
-      return res.status(400).json({ status: 'error', message: 'loot_box_short_code is required' });
-    }
+    if (!loot_box_short_code) return fail(res, 400, 'loot_box_short_code is required');
 
     const parsedAmount = parseInt(amount, 10);
     if (!parsedAmount || parsedAmount < 1 || parsedAmount > 100) {
-      return res.status(400).json({ status: 'error', message: 'amount must be between 1 and 100' });
+      return fail(res, 400, 'amount must be between 1 and 100');
     }
 
-    const filePath = LOOT_BOX_FILE_MAP[loot_box_short_code];
-    if (!filePath) {
-      return res.status(400).json({ status: 'error', message: 'Invalid loot box type' });
+    if (!Object.hasOwn(LOOT_BOX_FILE_MAP, loot_box_short_code)) {
+      console.log(`[greedy-pot] unknown loot_box_short_code: ${String(loot_box_short_code).slice(0, 100)}`);
+      return fail(res, 400, 'Invalid loot box type');
     }
 
-    const bannerData = await staticJson.load(filePath);
-    const items = bannerData?.data?.items ?? bannerData?.items ?? [];
+    const bannerData = await staticJson.load(LOOT_BOX_FILE_MAP[loot_box_short_code]);
+    const banner = bannerData?.data ?? bannerData ?? {};
+    const items = banner.items ?? [];
+    if (items.length === 0) return fail(res, 500, 'Banner has no items configured');
 
-    if (items.length === 0) {
-      return res.status(500).json({ status: 'error', message: 'Banner has no items configured' });
+    const currency = banner.cost?.short_code;
+    const price = Number(banner.cost?.amount);
+    if (!CURRENCIES.includes(currency) || !Number.isInteger(price) || price < 0) {
+      return fail(res, 500, 'Banner cost is not configured');
     }
+
+    const player = req.player;
+    const total = price * parsedAmount;
+
+    // Pay first, in one atomic step, so two requests cannot spend the same money.
+    const paid = await Player.findOneAndUpdate(
+      { _id: player._id, [currency]: { $gte: total } },
+      { $inc: { [currency]: -total } },
+      { returnDocument: 'after' }
+    );
+    if (!paid) return fail(res, 400, `Not enough ${currency}`);
 
     const lootdrops = [];
-    const player    = req.player ?? null;
     const grantedThisPull = new Set();
+    let refund = 0; // value of pulls that could not be delivered
+    const exchange = {}; // Pod Duang and duplicate compensation, per currency
 
     for (let i = 0; i < parsedAmount; i++) {
-      const rarity       = selectRandomRarity();
-      const selectedItem = pickItemByRarity(items, rarity);
+      const item = pickItem(items);
 
-      const isDuplicate = player
-        ? (inventoryService.playerOwnsItem(player, selectedItem.short_code) || grantedThisPull.has(selectedItem.short_code))
-        : false;
+      // Pod Duang: not stored in the inventory, it turns into coin.
+      if (item.coin > 0) {
+        exchange.coin = (exchange.coin ?? 0) + item.coin;
+        lootdrops.push({
+          short_code: item.short_code,
+          name:       item.name,
+          type:       item.type,
+          rarity:     item.rarity,
+          amount:     1,
+          is_dup:     false,
+        });
+        continue;
+      }
+      const isDuplicate = grantedThisPull.has(item.short_code) || inventoryService.playerOwnsItem(paid, item.short_code);
 
-      if (!isDuplicate) grantedThisPull.add(selectedItem.short_code);
+      if (!isDuplicate) {
+        try {
+          await inventoryService.addItemToInventory(await Player.findById(player._id), item.short_code, 1);
+          grantedThisPull.add(item.short_code);
+        } catch (err) {
+          console.error(`[greedy-pot] could not give ${item.short_code}:`, err);
+          refund += price;
+          continue;
+        }
+      }
+
+      const dup = item.duplicate_exchange;
+      if (isDuplicate && dup?.enable && CURRENCIES.includes(dup.short_code)) {
+        exchange[dup.short_code] = (exchange[dup.short_code] ?? 0) + dup.amount;
+      }
 
       lootdrops.push({
-        short_code: selectedItem.short_code,
-        name:       selectedItem.name,
-        type:       selectedItem.type,
-        rarity:     selectedItem.rarity,
+        short_code: item.short_code,
+        name:       item.name,
+        type:       item.type,
+        rarity:     item.rarity,
         amount:     1,
-        duplicate_exchange: selectedItem.duplicate_exchange ?? {
-          enable:     true,
-          short_code: 'coin',
-          amount:     parseInt(selectedItem.rarity, 10) * 100,
-          type:       'currency',
-        },
+        duplicate_exchange: dup,
         is_dup: isDuplicate,
       });
     }
 
-    if (player) {
-      for (const drop of lootdrops) {
-        if (!drop.is_dup) {
-          await inventoryService.addItemToInventory(player, drop.short_code, 1).catch((err) => {
-          });
-        }
-      }
-    }
+    const back = { ...exchange };
+    if (refund > 0) back[currency] = (back[currency] ?? 0) + refund;
+    if (Object.keys(back).length > 0) await Player.updateOne({ _id: player._id }, { $inc: back });
 
     return res.status(200).json({
       status: 'success',
@@ -105,16 +127,7 @@ exports.OpenLootBox = async (req, res) => {
       },
     });
   } catch (error) {
-
-    if (error.code === 'ENOENT') {
-      return res.status(404).json({ status: 'error', message: 'Loot box configuration not found' });
-    }
-
-    return res.status(500).json({
-      status: 'error',
-      message: 'Failed to open loot box',
-
-      ...(isProd ? {} : { debug: error.message }),
-    });
+    console.error('[greedy-pot] open failed:', error);
+    return fail(res, 500, 'Failed to open loot box');
   }
 };

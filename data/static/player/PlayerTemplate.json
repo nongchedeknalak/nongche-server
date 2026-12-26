@@ -18,7 +18,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Pray",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Nymph_D_Default",
         "cosmetic_back": "None",
@@ -46,8 +50,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -57,7 +66,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Prisoner",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Prisoner_D_Default",
         "cosmetic_back": "None",
@@ -85,8 +98,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -96,7 +114,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Belle",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Belle_D_Default",
         "cosmetic_back": "None",
@@ -124,8 +146,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -135,7 +162,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Rigger",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Rigger_D_Default",
         "cosmetic_back": "None",
@@ -163,8 +194,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -174,7 +210,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Garnet",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Garnet_D_Default",
         "cosmetic_back": "None",
@@ -202,8 +242,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -213,7 +258,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Werewolf",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Nylcan_D_Default",
         "cosmetic_back": "None",
@@ -241,8 +290,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -252,7 +306,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Chan",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Chan_D_Default",
         "cosmetic_back": "None",
@@ -280,8 +338,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -291,7 +354,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_GrannyKham",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_GrannyKham_D_Default",
         "cosmetic_back": "None",
@@ -319,8 +386,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -330,7 +402,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Saming",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Saming_D_Default",
         "cosmetic_back": "None",
@@ -358,8 +434,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -369,7 +450,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_GrimFamily",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_GrimFamily_D_Default",
         "cosmetic_back": "None",
@@ -397,8 +482,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -408,7 +498,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Verona",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Verona_D_Default",
         "cosmetic_back": "None",
@@ -436,8 +530,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -447,7 +546,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Kamiko",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Kamiko_D_Default",
         "cosmetic_back": "None",
@@ -475,8 +578,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -486,7 +594,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Charlotte",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Charlotte_D_Default",
         "cosmetic_back": "None",
@@ -514,8 +626,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -525,7 +642,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_SilenceMan",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_SilenceMan_D_Default",
         "cosmetic_back": "None",
@@ -553,8 +674,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       },
       {
         "level_data": {
@@ -564,7 +690,11 @@
           "nextLevelExp": 0
         },
         "character": "Hunter_Ratri",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Ratri_D_Default",
         "cosmetic_back": "None",
@@ -592,8 +722,13 @@
           "cosmetic_effect_dead": "None",
           "cosmetic_effect_kill": "None"
         },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_curse": "None" }
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_curse": "None"
+        }
       }
     ],
     "survivorSlot": [
@@ -605,7 +740,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Security",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_SeGuard_D_Default",
         "cosmetic_back": "None",
@@ -633,9 +772,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -645,7 +791,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Pang3P",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Pang3P_D_Default",
         "cosmetic_back": "None",
@@ -673,9 +823,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -685,7 +842,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_StudentF",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Student_D_Default",
         "cosmetic_back": "None",
@@ -713,9 +874,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -725,7 +893,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Manop",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Manop_D_Default",
         "cosmetic_back": "None",
@@ -753,9 +925,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -765,7 +944,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Jane",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Jane_D_Default",
         "cosmetic_back": "None",
@@ -793,9 +976,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -805,7 +995,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Jean",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Jean_D_Default",
         "cosmetic_back": "None",
@@ -833,9 +1027,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -845,7 +1046,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Tim",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Tim_D_Default",
         "cosmetic_back": "None",
@@ -873,9 +1078,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -885,7 +1097,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Aof",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Aof_D_Default",
         "cosmetic_back": "None",
@@ -913,9 +1129,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -925,7 +1148,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Don",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Don_D_Default",
         "cosmetic_back": "None",
@@ -953,9 +1180,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -965,7 +1199,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Vanz",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Vanz_D_Default",
         "cosmetic_back": "None",
@@ -993,9 +1231,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1005,7 +1250,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_JapanTouristF",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_TouristJap_D_Default",
         "cosmetic_back": "None",
@@ -1033,9 +1282,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1045,7 +1301,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Tida",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Tida_D_Default",
         "cosmetic_back": "None",
@@ -1073,9 +1333,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1085,7 +1352,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Zico",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Zico_D_Default",
         "cosmetic_back": "None",
@@ -1113,9 +1384,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1125,7 +1403,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Jessi",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Jessi_D_Default",
         "cosmetic_back": "None",
@@ -1153,9 +1435,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1165,7 +1454,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_ZBing",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_zBing_D_Default",
         "cosmetic_back": "None",
@@ -1193,9 +1486,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1205,7 +1505,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_TimAwake",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_TimAwake_D_Default",
         "cosmetic_back": "None",
@@ -1233,9 +1537,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1245,7 +1556,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Aisha",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Aisha_D_Default",
         "cosmetic_back": "None",
@@ -1273,9 +1588,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1285,7 +1607,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Stephen",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Stephen_D_Default",
         "cosmetic_back": "None",
@@ -1313,9 +1639,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       },
       {
         "level_data": {
@@ -1325,7 +1658,11 @@
           "nextLevelExp": 0
         },
         "character": "Survivor_Gwyneth",
-        "perkPassive": ["None", "None", "None"],
+        "perkPassive": [
+          "None",
+          "None",
+          "None"
+        ],
         "cosmetic_hat": "None",
         "cosmetic_cloth": "Skin_Gwyneth_D_Default",
         "cosmetic_back": "None",
@@ -1353,9 +1690,16 @@
           "cosmetic_emote_06": "None",
           "cosmetic_emote_07": "None"
         },
-        "cosmetic_effect": { "cosmetic_effect_dead": "None" },
-        "item": { "item_offering": "None", "item_talisman": "None" },
-        "skill": { "skill_relic": "None" }
+        "cosmetic_effect": {
+          "cosmetic_effect_dead": "None"
+        },
+        "item": {
+          "item_offering": "None",
+          "item_talisman": "None"
+        },
+        "skill": {
+          "skill_relic": "None"
+        }
       }
     ],
     "characteritem": "Survivor_Tim",
@@ -1558,16 +1902,13 @@
       "Skin_Belle_FrigidTassies",
       "Skin_Prisoner_B_Ivory",
       "Skin_Student_JollyCookie",
-      "Skin_ZbingZ_MerryHillTribeswoman",
       "Skin_Nymph_MutatedSurvivalistSniper",
-      "Skin_TouristJap_SakuraHaori",
       "Skin_Belle_GrimStreetPunk",
       "Skin_Prisoner_OrangeJumpsuit",
       "Skin_TouristJap_SleepoverCuddly",
       "Skin_SeGuard_SongkranBlue",
       "Skin_SeGuard_ToyTrooper",
       "Skin_Garnet_GetSwoleHIIT",
-      "Skin_Tim_CobraAssassin",
       "Skin_Nymph_CyberVirusInfector",
       "Skin_ZbingZ_GreenCatHoodie",
       "Skin_Aof_HazelnutStripedOvershirt",
@@ -1575,7 +1916,6 @@
       "Skin_Belle_iCUEsuit",
       "Skin_Nylcan_LightningStruckNylcan",
       "Skin_Student_ShortPeachyGal",
-      "Skin_Tim_ConfidentHillTribesman",
       "Skin_Vanz_DoubleHeartsShorts",
       "Skin_Belle_HauntedBambooSpirit",
       "Skin_Vanz_PaintedWarrior",
@@ -1583,10 +1923,8 @@
       "Skin_Aof_SpookyVillainousVampire",
       "Skin_ZbingZ_WhiteCatHoodie",
       "Skin_Jane_BunnyTankTop",
-      "Skin_Prisoner_CursedWuxiaMonk",
       "Skin_TouristJap_CyberPixel",
       "Skin_Don_EpicCyberGamer",
-      "Skin_Belle_GruesomeSailorFuku",
       "Skin_SeGuard_JollyElf",
       "Skin_Nymph_OrangePoisonDart",
       "Skin_Nymph_PurpleNymph",
@@ -1597,29 +1935,23 @@
       "Skin_Tim_RedTrimShirt",
       "Skin_Vanz_CyberByte",
       "Skin_TouristJap_GreenTeaBlouse",
-      "Skin_Jane_GroovySwimsuit",
       "Skin_Vanz_KhanomKho",
       "Skin_Nymph_NiceGodOverNymph",
-      "Skin_Prisoner_NightshadeAssassin",
       "Skin_Tim_DiscoPanic",
       "Skin_Prisoner_VictorianStiff",
       "Skin_TouristJap_WinteryCranberry",
       "Skin_Prisoner_GoldstrikeRose",
       "Skin_Nymph_SunkenTreasure",
-      "Skin_Garnet_CalamityCalls",
       "Skin_Jane_CoolCamoTankTop",
       "Skin_Don_D_Default",
       "Skin_Prisoner_HulkingHurricane",
       "Skin_Don_KnightGuy",
       "Skin_Aof_D_Default",
-      "Skin_Prisoner_Riffer",
       "Skin_Aof_SpruceOvershirt",
       "Skin_Jane_BrownTankTop",
       "Skin_Garnet_CyberVirusHijacker",
       "Skin_Nylcan_CyberVirusTrojan",
-      "Skin_ZbingZ_KittyLuverHoodie",
       "Skin_Nymph_RedNymph",
-      "Skin_ZbingZ_RiverFestivalOrchid",
       "Skin_Nymph_D_Default",
       "Skin_Nymph_SleeoverRipped",
       "Skin_Tim_SurvivalistCommander",
@@ -1633,26 +1965,15 @@
       "Skin_Vanz_WavesweptHaori",
       "Skin_Prisoner_BurntDownScout",
       "Skin_Nymph_HammerheadThreat",
-      "Skin_TouristJap_HomeRangerPink",
-      "Skin_SeGuard_MuayThaiPae",
       "Skin_Tim_CandySkullShirt",
       "Skin_Tim_RiverFestivalDahlia",
-      "Skin_Belle_SpookyAccursedNun",
       "Skin_TouristJap_SpookyLadybugImp",
       "Skin_Tim_ThaiSorcerer",
-      "Skin_Aof_TubularCroc",
-      "Skin_Belle_UnfortunateSoul",
       "Skin_Student_ChineseLittle",
-      "Skin_Student_BraveryMiko",
-      "Skin_Prisoner_GetSwoleCrossfit",
       "Skin_Aof_CyberFiber",
-      "Skin_Jane_DelightfulHillTribeswoman",
-      "Skin_Nylcan_FreneticGroomsman",
       "Skin_Aof_JollyReindeer",
-      "Skin_Aof_MuayThaiAof",
       "Skin_Student_PurestPrincess",
       "Skin_Aof_RippedBlackOvershirt",
-      "Skin_Jane_RiverFestivalHibiscus",
       "Skin_ZbingZ_SpookyPatchedDamsel",
       "Skin_Belle_CursedWuxiaMistress",
       "Skin_Garnet_Flamester",
@@ -1661,44 +1982,30 @@
       "Skin_Garnet_NefariousRonin",
       "Skin_Tim_OliveDressShirt",
       "Skin_Belle_RedDottedPhantom",
-      "Skin_Belle_SinisterKrampus",
-      "Skin_Prisoner_SunBearTeddy",
       "Skin_SeGuard_Turquoise",
       "Skin_Belle_VioletPhantom",
       "Skin_Vanz_WinTaxi",
-      "Skin_Jane_WuxiaMaster",
-      "Skin_Vanz_SwoleToning",
       "Skin_SeGuard_BulwarkHillTribesman",
       "Skin_SeGuard_DashingGroom",
-      "Skin_Zbingz_HomeRangerPurple",
       "Skin_Garnet_HoodieBlack",
       "Skin_Student_KhanomKrok",
       "Skin_Vanz_NiceGodOverOng",
       "Skin_Belle_GrislySailorFuku",
       "Skin_Nylcan_SleepoverShredded",
       "Skin_Belle_SteampunkDame",
-      "Skin_Prisoner_CuffsCollarsTeddy",
-      "Skin_ZbingZ_DiveDeepSwimsuit",
       "Skin_Belle_A_StreetGreen",
       "Skin_Garnet_GarnetRiverSpirit",
       "Skin_Garnet_Hellslinger",
-      "Skin_Jane_HomeRangerYellow",
       "Skin_Jane_JollyPresents",
-      "Skin_Nymph_KappaDesu",
       "Skin_Student_MilkyMatcha",
-      "Skin_Prisoner_ShackledGroom",
       "Skin_Nymph_PurplePoisonDart",
-      "Skin_Nymph_StarryKappaDesu",
-      "Skin_Tim_SteampunkCaptain",
       "Skin_Student_StudentPurple",
       "Skin_Student_WinterySugarplum",
       "Skin_Chan_Soldier",
       "Skin_P3P_SweetCandyCosplay",
-      "Skin_Nylcan_FlamingHotNylcan",
       "Skin_Belle_FrightfulTribeGhost",
       "Skin_Vanz_GreenStarShorts",
       "Skin_Jane_KhanomTuay",
-      "Skin_TouristJap_SereneHillTribeswoman",
       "Skin_SeGuard_SleepoverCasual",
       "Skin_Vanz_USAShorts",
       "Skin_Garnet_DelightfulCupid",
@@ -1711,33 +2018,20 @@
       "Skin_Tim_RedScotchShirt",
       "Skin_Student_ShortMintyGal",
       "Skin_Tim_D_Default",
-      "Skin_Student_SongkranRose",
       "Skin_Jane_SuperJane",
-      "Skin_SeGuard_TaipanAssassin",
-      "Skin_Jane_ChineseElegant",
-      "Skin_Student_WuxiaApprentice",
       "Skin_Manop_Black",
       "Skin_SeGuard_FancyRubyVibes",
-      "Skin_Nymph_FrozenKrampus",
       "Skin_Belle_RedPhantom",
       "Skin_PreOrder",
       "Skin_TouristJap_D_Default",
       "Skin_Aof_SleepoverStripes",
-      "Skin_Tim_SpookyAlienAbductee",
       "Skin_SeGuard_Aqua",
-      "Skin_Tim_BadBoyBlack",
       "Skin_Jane_1stYear",
-      "Skin_Vanz_JokerYakuza",
       "Skin_Aof_KhanomBabin",
       "Skin_Jane_OliveTankTop",
       "Skin_Aof_RippedJeansOvershirt",
       "Skin_SeGuard_HumbleFarmer",
-      "Skin_Tim_TubularDuck",
-      "Skin_Nymph_WeepyKappaDesu",
-      "Skin_TouristJap_WuxiaDiva",
-      "Skin_ZbingZ_SurvivalistTechnician",
       "Skin_Aof_SweetheartGroom",
-      "Skin_Nymph_VibrantForestSpook",
       "Skin_Nymph_AuratusElCope",
       "Skin_Chan_Brown",
       "Skin_Chan_White",
@@ -1745,17 +2039,14 @@
       "Skin_Belle_AquaPhantom",
       "Skin_SeGuard_Striped",
       "Skin_SeGuard_C_Muddy",
-      "Skin_SeGuard_BlackEagle",
       "Skin_Prisoner_BloodstainedTeddy",
       "Skin_Student_BlueAbstractKid",
       "Skin_Belle_VintageRoseSwimmer",
       "Skin_Vanz_Boxer",
       "Skin_Vanz_BoxerShorts",
-      "Skin_Nylcan_CallousKrampus",
       "Skin_Student_2021TournamentNipaB",
       "Skin_SeGuard_2021TournamentPae",
       "Skin_Prisoner_24601",
-      "Skin_Prisoner_DrownedAquanaut",
       "Skin_Belle_B3LL3MK1",
       "Skin_Student_HYPWynnBear",
       "Skin_Garnet_BarbWire",
@@ -1768,11 +2059,7 @@
       "Skin_Garnet_SpookyCruelCasanova",
       "Skin_Jane_BrickTankTop",
       "Skin_SeGuard_CyberFirewall",
-      "Skin_Tim_DiscoFever",
-      "Skin_Prisoner_FrigidFlurries",
       "Skin_Prisoner_GreenStripeJacket",
-      "Skin_Nymph_HemlockAssassin",
-      "Skin_Belle_ScornedLover",
       "Skin_SeGuard_Khaki",
       "Skin_TouristJap_KhanomSahlee",
       "Skin_Prisoner_D_Default",
@@ -1782,83 +2069,53 @@
       "Skin_SeGuard_TraditionalGuardsman",
       "Skin_Tim_WinteryBlueberry",
       "Skin_SeGuard_WoodsmanHunter",
-      "Skin_ZbingZ_WuxiaAssassin",
-      "Skin_Garnet_AllforAnarchy",
       "Skin_P3P_BlueMaidCosplay",
       "Skin_Manop_D_Default",
       "Skin_Manop_Engineer",
-      "Skin_Jane_SwoleZumba",
-      "Skin_Nymph_BarelyCanned",
       "Skin_Belle_BeePhantom",
       "Skin_Belle_BluePlaidPhantom",
       "Skin_TouristJap_BlueberryCinnamonBlouse",
       "Skin_Student_BrownAbstractKid",
       "Skin_Vanz_GreenCamoShorts",
       "Skin_Nymph_GreyNymph",
-      "Skin_Aof_HomeRangerBlue",
-      "Skin_Student_KraitAssassin",
-      "Skin_Don_MuayThaiDon",
       "Skin_ZbingZ_OrangeCatHoodie",
       "Skin_Nymph_OrangePollution",
       "Skin_Nymph_RainbowPoisonDart",
       "Skin_Prisoner_SleepoverJailed",
-      "Skin_TouristJap_SongkranWhite",
       "Skin_Vanz_SpookySkeletonWarrior",
       "Skin_Jane_VoidBlackEmo",
-      "Skin_ZbingZ_ZombieCatJacket",
       "Skin_Chan_Talisman",
       "Skin_Student_Prepschool",
       "Skin_Vanz_AssuredHillTribesman",
-      "Skin_Tim_BadBoyMaroon",
-      "Skin_Prisoner_BarelyStitchedTeddy",
       "Skin_Prisoner_BlackStreetJacket",
       "Skin_Belle_BloodiedBride",
       "Skin_Vanz_BlueStarShorts",
       "Skin_Tim_BlueDressShirt",
       "Skin_Tim_BrickDressShirt",
-      "Skin_Student_CheeryHillTribeswoman",
-      "Skin_Student_CutesySwimsuit",
       "Skin_Pang3P_D_Default",
       "Skin_Student_DenimPinafore",
-      "Skin_Tim_HomeRangerRed",
-      "Skin_Prisoner_HulkingTribeGhost",
       "Skin_Student_KiddyOrange",
-      "Skin_Nymph_LoveyKappaDesu",
       "Skin_Student_RedPinafore",
       "Skin_Jane_D_Default",
       "Skin_Jane_MidnightNavyEmo",
       "Skin_Vanz_SleepoverColorful",
       "Skin_Don_TurquoiseButtonUp",
-      "Skin_Vanz_ViperAssassin",
       "Skin_P3P_SpicyCandyCosplay",
       "Skin_Tim_2021TournamentTim",
-      "Skin_ZbingZ_AdderAssassin",
       "Skin_Garnet_AzaleaAssassin",
-      "Skin_Prisoner_BestFriendTeddy",
       "Skin_Prisoner_BlueBaseballJacket",
       "Skin_Prisoner_BluePrisoner",
       "Skin_ZbingZ_ChillTouristDay",
-      "Skin_Prisoner_ExtraMacho",
-      "Skin_SeGuard_ModestFarmer",
       "Skin_Nymph_OceanNymph",
-      "Skin_Belle_RubyRiverSpirit",
-      "Skin_Jane_SleepoverSilky",
       "Skin_Belle_StripedCreamPhantom",
       "Skin_Student_StudentRed",
-      "Skin_Jane_SurvivalistLieutenant",
-      "Skin_Garnet_TheMask",
       "Skin_Vanz_USA",
-      "Skin_Prisoner_BoundDemon",
-      "Skin_Aof_WuxiaSage",
-      "Skin_SeGuard_SwolePlyo",
       "Skin_Aof_AofBoy",
       "Skin_Belle_D_Default",
-      "Skin_Jane_BlackSchoolGirl",
       "Skin_Jane_BlackStripedChicTop",
       "Skin_Belle_BloodOrangeOverall",
       "Skin_Nymph_BluePoisonDart",
       "Skin_Nymph_BluePollution",
-      "Skin_TouristJap_BubblegumCottoncandy",
       "Skin_Student_NipaGirl",
       "Skin_Vanz_PurpleStarShorts",
       "Skin_Nymph_RedSpotted",
@@ -1867,10 +2124,8 @@
       "Skin_Vanz_D_Default",
       "Skin_Nymph_RedPoisonDart",
       "Skin_Prisoner_S_Teddy",
-      "Skin_Jane_TraumaNurse",
       "Skin_Nylcan_UndyingNylcan",
       "Skin_Student_StudentGreen",
-      "Skin_Student_SurvivalistDrifter",
       "Skin_SeGuard_ChineseFierce",
       "Skin_TouristJap_WhiteCreamBlouse",
       "Skin_Aof_WinteryCurrants",
@@ -1880,21 +2135,16 @@
       "Skin_Belle_PhantomAnimalBleed",
       "Skin_Belle_BloodBlueOverall",
       "Skin_Jane_BlueTigerStreetSkirt",
-      "Skin_Nymph_BlushyKappaDesu",
       "Skin_Tim_ClassyGroom",
       "Skin_Nymph_CursedWuxiaMourner",
       "Skin_Prisoner_CyberVirusLogger",
       "Skin_Garnet_FastAndFierce",
       "Skin_Garnet_HoodieRed",
-      "Skin_Jane_MambaAssassin",
       "Skin_Student_MorningGlory",
       "Skin_Belle_MustardPhantom",
       "Skin_Prisoner_PlagueRaven",
       "Skin_SeGuard_D_Default",
       "Skin_zBing_D_Default",
-      "Skin_Aof_SurvivalistVeteran",
-      "Skin_ZbingZ_ChineseCrane",
-      "Skin_TouristJap_ChineseFresh",
       "Skin_Belle_VintageSlateSwimmer",
       "Skin_SeGuard_WinteryChocolate",
       "Skin_Vanz_WinteryGumdrop",
@@ -1902,7 +2152,6 @@
       "Skin_Prisoner_VictorianCadaver",
       "Skin_SeGuard_VirtuousMan",
       "Skin_Prisoner_WhitePrisoner",
-      "Skin_ZbingZ_zbingzCyberBlue",
       "Skin_Chan_Yellow",
       "Skin_TouristJap_CherryMatchaBlouse",
       "Skin_Garnet_D_Default",
@@ -1915,13 +2164,10 @@
       "Skin_Vanz_HeartShorts",
       "Skin_Student_KiddyBlue",
       "Skin_Prisoner_SongkranBerry",
-      "Skin_SeGuard_SurvivalistCombatant",
-      "Skin_TouristJap_SurvivalistMedic",
       "Skin_Tim_CoolStone",
       "Skin_Rigger_WinterScent",
       "Skin_Rigger_TheWiseHeir",
       "Skin_P3P_BananaMilk",
-      "Skin_Tim_MuayThaiTim",
       "Skin_Tim_SleepoverLuxury",
       "Skin_Tim_AdornedScoutMaster",
       "Skin_Jessi_Fire",
@@ -1938,7 +2184,6 @@
       "Skin_TheRigger_BlueKicks",
       "Skin_GrannyKham_Jasmine",
       "Skin_P3P_PinkyMilky",
-      "Skin_P3P_BubbleGirl",
       "Skin_P3P_Cherry",
       "Skin_Student_CubScoutMedic",
       "Skin_Mewmew_SexyCardio",
@@ -1947,53 +2192,40 @@
       "Skin_Student_HomeRangerWhite",
       "Skin_ZbingZ_JollyBells",
       "Skin_TouristJap_JollyMistletoe",
-      "Skin_Vanz_MuayThaiOng",
       "Skin_Tim_NiceGodOverTim",
       "Skin_Prisoner_RedRainJacket",
       "Skin_Vanz_RedStarShorts",
       "Skin_Belle_SongkranYellow",
       "Skin_Student_SpookyStainedSpirit",
-      "Skin_SeGuard_TubularFlamingo",
       "Skin_Prisoner_RedBomb",
       "Skin_GrannyKham_D_Default",
       "Skin_P3P_Blueberry",
       "Skin_P3P_Kiwi",
-      "Skin_P3P_lively",
       "Skin_Jessi_NightC",
       "Skin_P3P_StarMewmew",
       "Skin_Student_FairytaleBridesmaid",
       "Skin_TouristJap_OpulentBride",
       "Skin_Student_CuteScout",
       "Skin_Vanz_RowdyBoyScout",
-      "Skin_ZbingZ_CombatReadyScout",
       "Skin_Student_CyberProxy",
       "Skin_Vanz_JollyWreath",
       "Skin_ZbingZ_WinteryLatte",
-      "Skin_SeGuard_WuxiaTradesman",
       "Skin_Chan_D_Default",
       "Skin_Garnet_Burnt",
-      "Skin_Garnet_CursedWuxiaDuelist",
       "Skin_Rigger_D_Default",
       "Skin_Belle_DelightedUnseelie",
-      "Skin_Prisoner_DistraughtPandaTeddy",
-      "Skin_Prisoner_GoryFright",
       "Skin_Prisoner_B_Green",
       "Skin_Aof_NiceGodOverAof",
       "Skin_Student_D_Default",
       "Skin_Jane_SpookyGallowsVictim",
       "Skin_Student_StudentNavy",
       "Skin_Student_StudentGrey",
-      "Skin_TouristJap_SukumizuSwimsuit",
-      "Skin_Aof_YouthfulHillTribesman",
-      "Skin_Aof_SwoleCardio",
       "Skin_Manop_Kind",
       "Skin_Chan_Plowman",
-      "Skin_TouristJap_SwoleTabata",
       "Skin_Jessi_DJFreez",
       "Skin_P3P_SexyVibe",
       "Skin_P3P_BebeBlue",
       "Skin_P3P_Original",
-      "Skin_Nylcan_Grandma",
       "Skin_P3P_BlueStarCosplay",
       "Skin_GrannyKham_Agapanthus",
       "Skin_Jessi_LaLune",
@@ -2001,34 +2233,26 @@
       "Skin_Jane_SuperStreetSkirt",
       "Skin_ZbingZ_CyberSwitch",
       "Skin_Belle_CyberVirusOrigin",
-      "Skin_Belle_GwisininPink",
       "Skin_SeGuard_RighteousMan",
       "Skin_TouristJap_SeaSaltBlouse",
       "Skin_Nylcan_UnfetteredNylcan",
-      "Skin_Nymph_DrownedSorrow",
       "Skin_Tim_VioletDressShirt",
       "Skin_GrannyKham_Aster",
       "Skin_Rigger_LoveMom",
       "Skin_Manop_BeCool",
       "Skin_Jessi_D_Default",
-      "Skin_P3P_Yanzi",
       "Skin_GrannyKham_Canna",
       "Skin_TouristJap_MarineGirlScout",
-      "Skin_ZbingZ_LavishBride",
-      "Skin_TouristJap_CalmMiko",
       "Skin_TouristJap_ChocoCherryBlouse",
       "Skin_Jane_CreamKnitSweater",
       "Skin_Jane_CyberBridge",
       "Skin_Student_DawnPeach",
-      "Skin_Vanz_HomeRangerGreen",
       "Skin_SeGuard_AquaGuard",
       "Skin_Student_MilkyCoffee",
       "Skin_Jane_PurpleTankTop",
       "Skin_Prisoner_B_Sky",
       "Skin_ZbingZ_SleepoverKitty",
-      "Skin_Tim_SuperBuff",
       "Skin_Tim_ThaiShaman",
-      "Skin_Vanz_TubularUnicorn",
       "Skin_Prisoner_VictorianCorpse",
       "Skin_SeGuard_WorkingBlueTShirt",
       "Skin_Belle_GetSwolePilates",
@@ -2043,9 +2267,7 @@
       "Skin_Tim_BrownSugarTShirts",
       "Skin_Rigger_GetSwoleDefender",
       "Skin_Chan_Ravana",
-      "Skin_Tim_SwoleCore",
       "Skin_Vanz_BrownStarShorts",
-      "Skin_ZbingZ_HarajukuKitty",
       "Skin_Garnet_HumanSkin",
       "Skin_Belle_MadameBelle",
       "Skin_Vanz_RiverFestivalAmaranth",
@@ -2061,7 +2283,6 @@
       "Skin_P3P_Fruity",
       "Skin_P3P_Choco",
       "Skin_P3P_Strawberry",
-      "Skin_Jane_VogueBride",
       "Skin_SeGuard_Security",
       "Skin_Aof_EagerScoutTrainer",
       "Skin_Nymph_OceanMonarch",
@@ -2069,40 +2290,26 @@
       "Skin_Jane_TrustedScoutLeader",
       "Skin_Jessi_Rainbow",
       "Skin_GrannyKham_Hag",
-      "Skin_Vanz_ChinesePowerful",
-      "Skin_Prisoner_EnchainedTengu",
       "Skin_GrannyKham_Hyacinth",
-      "Skin_Nymph_GetSwoleAerobic",
-      "Skin_Student_SwoleCircuit",
-      "Skin_Vanz_ClearSkiesHaori",
       "Skin_Tim_CyberHub",
-      "Skin_Nymph_FearsomeTribeGhost",
-      "Skin_TouristJap_KuroiKunoichi",
       "Skin_Garnet_SleepoverSpiked",
-      "Skin_Prisoner_ThievingKrampus",
       "Skin_SeGuard_WhiteSafetyTShirt",
-      "Skin_Vanz_WuxiaHunter",
       "Skin_Chan_Commander",
-      "Skin_P3P_SexyCardio",
       "Skin_SeGuard_Summerwalker",
       "Skin_Belle_CollegeG",
       "Skin_P3P_SummerLime",
       "Skin_P3P_WhiteMalt",
-      "Skin_Rigger_NaughtyBoy",
       "Skin_P3P_SweetLilac",
       "Skin_P3P_CottonCandy",
       "Skin_P3P_SexyGlam",
       "Skin_SeGuard_AirDropScout",
       "Skin_Vanz_BigAmuletBoss",
-      "Skin_Tim_WuxiaTraveler",
       "Skin_Jessi_ClassyJ",
       "Skin_Aisha_Pumpkin",
       "Skin_Student_CTM",
       "Skin_Belle_YankeeGirl",
       "Skin_Ratri_SteelB",
       "Skin_Kamiko_VioletPeony",
-      "Skin_Nymph_IonicBrassworkConstruct",
-      "Skin_Rigger_BrassworkConstructLord",
       "Skin_Ratri_CrimsonS",
       "Skin_Kamiko_BlackRose",
       "Skin_Aisha_WitchesBrew",
@@ -2112,14 +2319,12 @@
       "Skin_TheRigger_TopazH",
       "Skin_Manop_ChacoalT",
       "Skin_Manop_CottonT",
-      "Skin_Prisoner_AnbaricBrassworkConstruct",
       "Skin_Saming_RTiger",
       "Skin_Aisha_SleepingBeauty",
       "Skin_Aisha_D_Default",
       "Skin_Nymph_Chthonic",
       "Skin_Nymph_RipTide",
       "Skin_Tim_HSHOHoodie",
-      "Skin_HRK_BurnPatient",
       "Skin_Tida_GoldenC",
       "Skin_Ratri_Sodalite",
       "Skin_Kamiko_CodGray",
@@ -2130,10 +2335,8 @@
       "Skin_Saming_Primal",
       "Skin_Tim_TAT",
       "Skin_Tida_D_Default",
-      "Skin_Ratri_Classic",
       "Skin_Kamiko_Seifuku",
       "Skin_Tida_Nesoenas",
-      "Skin_TouristJap_BrassworkArtificer",
       "Skin_Saming_Tribe",
       "Skin_Aisha_PunkCosmo",
       "Skin_Saming_D_Default",
@@ -2142,13 +2345,10 @@
       "Skin_Tida_GoldenL",
       "Skin_Ratri_Violet",
       "Skin_Jessi_Mauve",
-      "Skin_SeGuard_BrassworkNeophyte",
       "Skin_Ratri_D_Default",
       "Skin_Tida_Lanna",
       "Skin_TimAwake_D_Default",
       "Skin_TimAwake_LeatherVest",
-      "Skin_P3P_BrassworkAmplifier",
-      "Skin_HRK_ChemicBrassworkConstruct",
       "Skin_Jessi_Majestic",
       "Skin_GrannyKham_Bloody",
       "Skin_Tida_ScarletM",
@@ -2163,21 +2363,13 @@
       "Skin_Kamiko_LuxorGold",
       "Skin_TheRigger_TwilightBoy",
       "Skin_Chan_ZirconRaja",
-      "Skin_TimAwake_Techwear",
-      "Skin_Vanz_BrassworkCutpurse",
-      "Skin_Belle_PhoticBrassworkConstruct",
       "Skin_Kamiko_Samurai",
-      "Skin_Saming_Mayan",
       "Skin_Saming_BlackFelidae",
       "Skin_Kamiko_D_Default",
       "Skin_Ratri_CTM",
       "Skin_GrannyKham_Devil",
-      "Skin_Tim_BrassworkJourneyman",
-      "Skin_Student_BrassworkCadet",
-      "Skin_ZbingZ_BrassworkIntelligencer",
       "Skin_Belle_Killbill",
       "Skin_Saming_WhiteTiger",
-      "Skin_Tim_GoldenChineseShaman",
       "Skin_Jessi_UnicornJ",
       "Skin_Manop_RedHotT",
       "Skin_Manop_SeaWavesT",
@@ -2189,9 +2381,6 @@
       "Skin_Verona_D_Default",
       "Skin_Manop_FormalManop",
       "Skin_Student_LMellow",
-      "Skin_Student_TinyJean",
-      "Skin_TouristJap_HypYuri",
-      "Skin_Rigger_BadBones",
       "Skin_Jane_Cargo",
       "Skin_Verona_Draqueenla",
       "Skin_TimAwake_Pastor",
@@ -2203,22 +2392,11 @@
       "Skin_Prisoner_MadScientist",
       "Skin_Ratri_Sampot",
       "Skin_TimAwake_Scientist",
-      "Skin_Belle_HSHLandClown",
-      "Skin_Jane_HSHLandJane",
-      "Skin_Nylcan_HSHLandMascot",
-      "Skin_HRK_HSHLandParkgoer",
-      "Skin_SeGuard_HSHLandPae",
-      "Skin_Student_HSHLandNipa",
-      "Skin_Tim_HSHLandTim",
-      "Skin_TouristJap_HSHLandYuri",
-      "Skin_Vanz_HSHLandOng",
-      "Skin_ZbingZ_HSHLandZBing",
       "Skin_Aof_HSHLandAof",
       "Skin_Student_RedBib",
       "Skin_Zico_Green",
       "Skin_Zico_GreenBX",
       "Skin_Zico_Aikido",
-      "Skin_Zico_Karate",
       "Skin_Zico_KarateRyu",
       "Skin_Zico_Gray",
       "Skin_Zico_SilverBullet",
@@ -2247,21 +2425,7 @@
       "Skin_Jane_Tisho",
       "Skin_Student_Tisho",
       "Skin_Verona_HotNurse",
-      "Skin_Belle_MadScientist",
-      "Skin_Don_MadScientist",
-      "Skin_Garnet_MadScientist",
-      "Skin_Jane_MadScientist",
       "Skin_Nylcan_MadScientist",
-      "Skin_Nymph_MadScientist",
-      "Skin_Vanz_MadScientist",
-      "Skin_Verona_MadScientist",
-      "Skin_SeGuard_MadScientist",
-      "Skin_Tim_MadScientist",
-      "Skin_Student_MadScientist",
-      "Skin_TouristJap_MadScientist",
-      "Skin_ZbingZ_MadScientist",
-      "Skin_Pang3P_MadScientist",
-      "Skin_Aof_MadScientist",
       "Skin_Ratri_Tournament2023",
       "Skin_Manop_Tournament2023",
       "Skin_Jessi_Jessi_Tournament2023",
@@ -2272,11 +2436,6 @@
       "Skin_Rigger_DevotedBoy",
       "Skin_Rigger_ColdBoy",
       "Skin_Chan_ImmortalB",
-      "Skin_Chan_IndigoA",
-      "Skin_Tida_ThaiBabyBlue",
-      "Skin_Belle_AutumnFairy",
-      "Skin_TouristJap_MahouShoujo",
-      "Skin_Belle_RedHotSwimsuit",
       "Skin_Verona_LoliDress",
       "Skin_Verona_Swan",
       "Skin_Verona_WildRose",
@@ -2290,16 +2449,13 @@
       "Skin_Saming_HalfWhiteTiger",
       "Skin_Tida_Spunperl",
       "Skin_Ratri_Srimpi",
-      "Skin_Tida_NorthernLocal",
       "Skin_Tida_ThaiBaan",
       "Skin_Tida_ThaiSilk",
       "Skin_Zico_BJJ",
       "Skin_P3P_AirSky",
       "Skin_Tida_ThaiNorthern",
       "Skin_Jane_ElephantPants",
-      "Skin_P3P_ElephantPants",
       "Skin_Student_ElephantPants",
-      "Skin_ZbingZ_ElephantPants",
       "Skin_Ratri_Goi",
       "Skin_TouristJap_Camelian",
       "Skin_Kamiko_Magician",
@@ -2312,24 +2468,12 @@
       "Skin_Chan_ThaiArmor",
       "Skin_Garnet_FallenPrince",
       "Skin_ZbingZ_VillageThief",
-      "Skin_Jane_VillageMaiden",
-      "Skin_Nymph_DarkSorceress",
-      "Skin_Prisoner_Unchained",
-      "Skin_Aof_VillageHunter",
-      "Skin_SeGuard_VillageWatch",
-      "Skin_Student_VillageSeer",
-      "Skin_Tim_VillageChief",
-      "Skin_TouristJap_VillageGirl",
-      "Skin_Vanz_VillageThug",
-      "Skin_Belle_BloodseekingKnight",
       "Skin_Jane_ThaiStudent",
       "Skin_Tida_ThaiStudent",
-      "Skin_TouristJap_ThaiStudent",
       "Skin_Stephen_D_Default",
       "Skin_Stephen_CasualBlack",
       "Skin_Stephen_Hygeine",
       "Skin_Stephen_Cadet",
-      "Skin_Stephen_Magician",
       "Skin_Stephen_Darkcoat",
       "Skin_Student_JapaneseUniform",
       "Skin_Kamiko_Beauty_Student",
@@ -2337,7 +2481,6 @@
       "Skin_Verona_Student",
       "Skin_Tim_Student",
       "Skin_Manop_Student",
-      "Skin_P3P_Student",
       "Skin_ZbingZ_Student",
       "Skin_Vanz_Student",
       "Skin_Charlotte_D_Default",
@@ -2347,29 +2490,13 @@
       "Skin_Zico_Lifeguard",
       "Skin_Tim_Top10Highlight",
       "Skin_Manop_BoyScout",
-      "Skin_HRK_ChineseFantasy",
-      "Skin_Kamiko_Beauty_ChineseFantasy",
-      "Skin_TheRigger_SnowPrince",
       "Skin_P3P_Pajamas",
       "Skin_Nymph_Chinese",
       "Skin_Verona_Chinese",
       "Skin_Belle_Chinese",
-      "Skin_Belle_PichalPeri",
-      "Skin_Aof_Regent",
-      "Skin_Don_BlackOrlov",
-      "Skin_HRK_Ahriman",
-      "Skin_Jane_KohINoor",
-      "Skin_Nylcan_Chamrosh",
-      "Skin_Nymph_Bakhtak",
-      "Skin_Prisoner_Daeva",
-      "Skin_SeGuard_Excelsior",
-      "Skin_Student_Sancy",
-      "Skin_Jessi_Manuchehr",
-      "Skin_Vanz_Cullina",
       "Skin_Charlotte_AppleBlossom",
       "Skin_Charlotte_Sorceress",
       "Skin_Aof_Butler",
-      "Skin_Aisha_Maid",
       "Skin_Manop_DragonMascot",
       "Skin_Tim_TavernierBlue",
       "Skin_TouristJap_DaryaINoor",

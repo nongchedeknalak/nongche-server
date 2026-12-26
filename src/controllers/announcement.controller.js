@@ -42,6 +42,16 @@ exports.mailRead = async (req, res) => {
   }
 };
 
+exports.mailDelete = async (req, res) => {
+  try {
+    const b = req.body ?? {};
+    const data = await service.deleteMail(req.player, b.mailId ?? b.id ?? b._id ?? b.announcementId);
+    return res.json({ status: 1, data, error: null });
+  } catch (err) {
+    return fail(res, err, 'mailbox/delete');
+  }
+};
+
 exports.mailClaimAll = async (req, res) => {
   try {
     const { mails } = await service.listMail(req.player);

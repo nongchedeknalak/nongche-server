@@ -13,6 +13,7 @@ const MAX_ITEM_AMOUNT = 999;
 const MAX_ITEMS = 20;
 const SHORTCODE_RE = /^[A-Za-z0-9_\-]{1,100}$/;
 const ID_RE = /^[a-f0-9]{24}$/i;
+const STEAM_ID_RE = /^7656\d{13}$/;
 
 class AnnouncementError extends Error {
   constructor(statusCode, message) {
@@ -39,9 +40,13 @@ function hasRewards(r) {
 }
 
 class AnnouncementService {
-  _activeFilter(now = new Date()) {
+  // Without a steamId only the mails for everyone match. Old documents have no
+  // targetSteamId field at all, which null also matches.
+  _activeFilter(steamId = '') {
+    const now = new Date();
     return {
       active: true,
+      targetSteamId: { $in: steamId ? ['', null, String(steamId)] : ['', null] },
       $and: [
         { $or: [{ startsAt: null }, { startsAt: { $lte: now } }] },
         { $or: [{ endsAt: null }, { endsAt: { $gt: now } }] },
@@ -81,7 +86,13 @@ class AnnouncementService {
     if (startsAt && endsAt && endsAt <= startsAt) throw new AnnouncementError(400, 'endsAt must be after startsAt');
     const rewards = this.normalizeRewards(input.rewards);
     const maxClaims = toInt(input.maxClaims, 'maxClaims', 1_000_000_000);
+    const targetSteamId = String(input.targetSteamId ?? '').trim();
+    if (targetSteamId) {
+      if (!STEAM_ID_RE.test(targetSteamId)) throw new AnnouncementError(400, 'SteamID must be 17 digits starting with 7656');
+      if (!(await Player.exists({ steamId: targetSteamId }))) throw new AnnouncementError(404, 'No player with this SteamID');
+    }
     return Announcement.create({
+      targetSteamId,
       title, message, type, active: input.active !== false, startsAt, endsAt, rewards, maxClaims, createdBy: String(createdBy).slice(0, 60),
     });
   }
@@ -136,15 +147,16 @@ class AnnouncementService {
    * included (title/subject, message/content/body, isRead/read, ...).
    */
   async listMail(player) {
-    const docs = await Announcement.find(this._activeFilter()).sort({ createdAt: -1 }).limit(50).lean();
+    const docs = await Announcement.find(this._activeFilter(player.steamId)).sort({ createdAt: -1 }).limit(50).lean();
     if (!docs.length) return { mails: [], unreadCount: 0 };
     const ids = docs.map((d) => d._id);
     const claims = await AnnouncementClaim.find({ playerId: player._id, announcementId: { $in: ids } }).lean();
     const reads = await AnnouncementRead.find({ playerId: player._id, announcementId: { $in: ids } }).lean();
     const claimed = new Set(claims.map((c) => String(c.announcementId)));
     const read = new Set(reads.map((c) => String(c.announcementId)));
+    const deleted = new Set(reads.filter((r) => r.deletedAt).map((r) => String(r.announcementId)));
     let unread = 0;
-    const mails = docs.map((d) => {
+    const mails = docs.filter((d) => !deleted.has(String(d._id))).map((d) => {
       const f = this.format(d, claimed.has(String(d._id)));
       const isRead = read.has(f.id) || f.claimed;
       if (!isRead) unread += 1;
@@ -169,9 +181,29 @@ class AnnouncementService {
     return { mails, unreadCount: unread };
   }
 
+  /** Hides a mail for this player only. A reward that can still be claimed blocks it. */
+  async deleteMail(player, id) {
+    if (!ID_RE.test(String(id ?? ''))) throw new AnnouncementError(400, 'mailId is required');
+    // no expiry filter here: the player may remove a mail that just expired
+    const { targetSteamId } = this._activeFilter(player.steamId);
+    const a = await Announcement.findOne({ _id: id, targetSteamId }).lean();
+    if (!a) throw new AnnouncementError(404, 'Mail not found');
+    const expired = !!a.endsAt && new Date(a.endsAt) <= new Date();
+    if (hasRewards(a.rewards) && !expired && !this._exhausted(a)) {
+      const claims = await AnnouncementClaim.find({ playerId: player._id, announcementId: { $in: [a._id] } }).lean();
+      if (!claims.length) throw new AnnouncementError(409, 'Claim the reward before deleting this mail');
+    }
+    await AnnouncementRead.updateOne(
+      { announcementId: a._id, playerId: player._id },
+      { $set: { deletedAt: new Date() } },
+      { upsert: true }
+    );
+    return { mailId: String(a._id), deleted: true };
+  }
+
   async markRead(player, id) {
     if (!ID_RE.test(String(id ?? ''))) throw new AnnouncementError(400, 'mailId is required');
-    const a = await Announcement.findOne({ _id: id, ...this._activeFilter() }).lean();
+    const a = await Announcement.findOne({ _id: id, ...this._activeFilter(player.steamId) }).lean();
     if (!a) throw new AnnouncementError(404, 'Mail not found or expired');
     try {
       await AnnouncementRead.create({ announcementId: a._id, playerId: player._id });
@@ -183,7 +215,7 @@ class AnnouncementService {
 
   async claim(player, id) {
     if (!ID_RE.test(String(id ?? ''))) throw new AnnouncementError(400, 'announcementId is required');
-    const a = await Announcement.findOne({ _id: id, ...this._activeFilter() }).lean();
+    const a = await Announcement.findOne({ _id: id, ...this._activeFilter(player.steamId) }).lean();
     if (!a) throw new AnnouncementError(404, 'Announcement not found or expired');
     if (!hasRewards(a.rewards)) throw new AnnouncementError(400, 'This announcement has no reward');
 

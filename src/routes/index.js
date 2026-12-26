@@ -36,7 +36,10 @@ router.use('/',                  datasyncRoutes);
 // /live/immortal/get is served by routes/Immortal.routes.js (dynamic: config + live counters)
 router.use('/live/player/curserelic/get',   staticJson.serve('static/player/curserelic.json'));
 
-const LOOT_BOX_FILE_MAP = Object.freeze({});
+const LOOT_BOX_FILE_MAP = Object.freeze({
+  greedy:        'static/pots/greedy.json',
+  Default_Gacha: 'static/pots/greedy.json',
+});
 
 router.get('/live/lootboxgo/api/items', (req, res) => {
   const file = LOOT_BOX_FILE_MAP[req.query.loot_box_short_code];

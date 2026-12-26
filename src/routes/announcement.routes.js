@@ -12,6 +12,7 @@ router.post('/live/announcement/claim', verifySession, ctrl.claim);
 router.post(['/live/mailbox/claim', '/live/mailbox/receive', '/live/mailbox/reward/claim'], verifySession, ctrl.claim);
 router.post('/live/mailbox/claimall', verifySession, ctrl.mailClaimAll);
 router.post(['/live/mailbox/read', '/live/mailbox/open', '/live/mailbox/mark'], verifySession, ctrl.mailRead);
+router.post(['/live/mailbox/delete', '/live/mailbox/remove'], verifySession, ctrl.mailDelete);
 router.all(/^\/live\/mailbox\/(?!get)/, ctrl.mailProbe); // anything else the client calls shows up in the log
 
 // Admin side
@@ -38,6 +39,7 @@ button.del{background:#b33;margin:0;padding:4px 10px} .card{border:1px solid #33
 <label>รหัสแอดมิน (ADMIN_KEY)</label><input id="key" type="password" autocomplete="off">
 <button id="load">โหลดรายการ</button>
 <h2 style="font-size:16px;margin-top:24px">สร้างประกาศใหม่</h2>
+<label>ส่งถึง SteamID (เว้นว่าง = ส่งทุกคน)</label><input id="target" maxlength="17" inputmode="numeric">
 <label>หัวข้อ</label><input id="title" maxlength="120">
 <label>ข้อความ</label><textarea id="message" rows="4" maxlength="4000"></textarea>
 <div class="row2"><div><label>ประเภท</label><select id="type"><option>info</option><option>event</option><option>reward</option><option>warning</option><option>maintenance</option></select></div>
@@ -67,7 +69,7 @@ async function load(){
       const r=a.rewards||{}; const parts=[]; if(r.coin)parts.push('coin '+r.coin); if(r.amethyst)parts.push('amethyst '+r.amethyst); if(r.amulet)parts.push('amulet '+r.amulet);
       for(const i of (r.items||[])) parts.push(i.shortCode+' x'+i.amount);
       const m=document.createElement('div'); m.className='muted';
-      m.textContent=(parts.length?'รางวัล: '+parts.join(', ')+' | ':'')+'รับแล้ว '+(a.claimedCount||0)+(a.maxClaims?'/'+a.maxClaims:'')+' คน'+(a.endsAt?' | หมดเวลา '+new Date(a.endsAt).toLocaleString():''); c.appendChild(m);
+      m.textContent='ถึง: '+(a.targetSteamId||'ทุกคน')+' | '+(parts.length?'รางวัล: '+parts.join(', ')+' | ':'')+'รับแล้ว '+(a.claimedCount||0)+(a.maxClaims?'/'+a.maxClaims:'')+' คน'+(a.endsAt?' | หมดเวลา '+new Date(a.endsAt).toLocaleString():''); c.appendChild(m);
       const b=document.createElement('button'); b.className='del'; b.textContent='ลบ';
       b.onclick=async()=>{ if(!confirm('ลบประกาศนี้?'))return; try{await api('delete',{id:a._id}); load()}catch(e){say(e.message,1)} }; c.appendChild(b);
       box.appendChild(c);
@@ -78,7 +80,7 @@ async function load(){
 $('load').onclick=load;
 $('create').onclick=async()=>{
   const items=$('items').value.split('\\n').map(s=>s.trim()).filter(Boolean).map(l=>{const [c,n]=l.split(',');return{shortCode:(c||'').trim(),amount:Number((n||'1').trim())}});
-  const body={title:$('title').value,message:$('message').value,type:$('type').value,maxClaims:Number($('maxClaims').value||0),
+  const body={targetSteamId:$('target').value.trim(),title:$('title').value,message:$('message').value,type:$('type').value,maxClaims:Number($('maxClaims').value||0),
     startsAt:$('startsAt').value?new Date($('startsAt').value).toISOString():null,endsAt:$('endsAt').value?new Date($('endsAt').value).toISOString():null,
     rewards:{coin:Number($('coin').value||0),amethyst:Number($('amethyst').value||0),amulet:Number($('amulet').value||0),items}};
   try{await api('create',body); say('สร้างแล้ว'); load()}catch(e){say(e.message,1)}

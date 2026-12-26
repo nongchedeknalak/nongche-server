@@ -25,6 +25,8 @@ const announcementSchema = new mongoose.Schema(
     maxClaims: { type: Number, default: 0 },
     claimedCount: { type: Number, default: 0 },
     createdBy: { type: String, default: 'admin' },
+    // Empty = sent to everyone. A SteamID64 = private mail for that player only.
+    targetSteamId: { type: String, default: '' },
   },
   { timestamps: true }
 );

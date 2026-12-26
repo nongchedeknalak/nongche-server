@@ -5,8 +5,3095 @@
     "name": "Greedy Gacha",
     "start_at": "2024-01-01T00:00:00.000Z",
     "end_at": "2099-12-31T23:59:59.000Z",
-    "cost": { "short_code": "coin", "amount": 100 },
-    "items": []
+    "cost": {
+      "short_code": "coin",
+      "amount": 1500
+    },
+    "items": [
+      {
+        "short_code": "Skin_Jane_GroovySwimsuit",
+        "name": "Groovy Swimsuit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_HomeRangerPink",
+        "name": "Home Ranger Pink",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_HomeRangerYellow",
+        "name": "Home Ranger Yellow",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_SongkranRose",
+        "name": "Songkran Rose Fun",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_TubularCroc",
+        "name": "Tubular Croc",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Zbingz_HomeRangerPurple",
+        "name": "Home Ranger Purple",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_RiverFestivalHibiscus",
+        "name": "River Festival Hibiscus",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_DiveDeepSwimsuit",
+        "name": "Dive Deep Swimsuit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_RiverFestivalOrchid",
+        "name": "River Festival Orchid",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_NightshadeAssassin",
+        "name": "Nightshade Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_SakuraHaori",
+        "name": "Sakura Haori",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_ShackledGroom",
+        "name": "Shackled Groom",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_SteampunkCaptain",
+        "name": "Steampunk Captain",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_TaipanAssassin",
+        "name": "Taipan Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_UnfortunateSoul",
+        "name": "Unfortunate Soul",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_ConfidentHillTribesman",
+        "name": "Confident Hill Tribesman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_KittyLuverHoodie",
+        "name": "Kitty Luver Hoodie",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nylcan_FlamingHotNylcan",
+        "name": "Flaming Hot Nylcan",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nylcan_FreneticGroomsman",
+        "name": "Frenetic Groomsman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_CursedWuxiaMonk",
+        "name": "Cursed Wuxia Monk",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_SereneHillTribeswoman",
+        "name": "Serene Hill Tribeswoman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_Riffer",
+        "name": "Skin_Prisoner_Riffer",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_MerryHillTribeswoman",
+        "name": "Merry Hill Tribeswoman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_SinisterKrampus",
+        "name": "Sinister Krampus",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_SpookyAccursedNun",
+        "name": "Spooky Accursed Nun",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_CuffsCollarsTeddy",
+        "name": "Cuffs & Collars Teddy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_KappaDesu",
+        "name": "Kappa Desu",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_ChineseElegant",
+        "name": "Vintage Chinese Elegant Beauty",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Garnet_CalamityCalls",
+        "name": "Calamity Calls",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_CobraAssassin",
+        "name": "Cobra Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_DelightfulHillTribeswoman",
+        "name": "Delightful Hill Tribeswoman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_FrozenKrampus",
+        "name": "Frozen Krampus",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_GruesomeSailorFuku",
+        "name": "Gruesome Sailor Fuku",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_WuxiaSage",
+        "name": "Wuxia Sage",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_BadBoyMaroon",
+        "name": "Bad Boy Maroon",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nylcan_CallousKrampus",
+        "name": "Callous Krampus",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_DrownedAquanaut",
+        "name": "Drowned Aquanaut",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_SleepoverSilky",
+        "name": "Sleepover Silky",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_WuxiaAssassin",
+        "name": "Wuxia Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_BadBoyBlack",
+        "name": "Bad Boy Black",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_BlackEagle",
+        "name": "Black Eagle",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_TubularDuck",
+        "name": "Tubular Duck",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_ExtraMacho",
+        "name": "Extra Macho",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_GoryFright",
+        "name": "Gory Fright",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_HemlockAssassin",
+        "name": "Hemlock Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_GwisininPink",
+        "name": "Gwisin in Pink",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_ModestFarmer",
+        "name": "Modest Farmer",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_SurvivalistLieutenant",
+        "name": "Survivalist Lieutenant",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Garnet_TheMask",
+        "name": "The Mask",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_WuxiaTradesman",
+        "name": "Wuxia Tradesman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_ViperAssassin",
+        "name": "Viper Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_ZombieCatJacket",
+        "name": "Zombie Cat Jacket",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_SurvivalistDrifter",
+        "name": "Survivalist Drifter",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_VibrantForestSpook",
+        "name": "Vibrant Forest Spook",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_HomeRangerRed",
+        "name": "Home Ranger Red",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_HulkingTribeGhost",
+        "name": "Hulking Tribe Ghost",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_BlackSchoolGirl",
+        "name": "Black School Girl",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_SongkranWhite",
+        "name": "Songkran White Fun",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_SurvivalistVeteran",
+        "name": "Survivalist Veteran",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_FearsomeTribeGhost",
+        "name": "Fearsome Tribe Ghost",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_TraumaNurse",
+        "name": "Trauma Nurse",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_ScornedLover",
+        "name": "Vintage Chinese Scorned Lover",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_zbingzCyberBlue",
+        "name": "zbing z Cyber Blue",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_ClearSkiesHaori",
+        "name": "Clear Skies Haori",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_KuroiKunoichi",
+        "name": "Kuroi Kunoichi",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_SurvivalistTechnician",
+        "name": "Survivalist Technician",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_BarelyCanned",
+        "name": "Barely Canned",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_BubblegumCottoncandy",
+        "name": "Bubblegum Cottoncandy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_CheeryHillTribeswoman",
+        "name": "Cheery Hill Tribeswoman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_FrigidFlurries",
+        "name": "Frigid Flurries",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_JokerYakuza",
+        "name": "Joker Yakuza",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_MambaAssassin",
+        "name": "Mamba Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_CalmMiko",
+        "name": "Calm Miko",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_HarajukuKitty",
+        "name": "Harajuku Kitty",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_AdderAssassin",
+        "name": "Adder Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_DiscoFever",
+        "name": "Disco Fever",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_HomeRangerBlue",
+        "name": "Home Ranger Blue",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_KraitAssassin",
+        "name": "Krait Assassin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Garnet_CursedWuxiaDuelist",
+        "name": "Cursed Wuxia Duelist",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_CutesySwimsuit",
+        "name": "Cutesy Swimsuit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_HomeRangerGreen",
+        "name": "Home Ranger Green",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_BoundDemon",
+        "name": "Vintage Chinese Bound Demon",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_RubyRiverSpirit",
+        "name": "Ruby River Spirit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_ChineseCrane",
+        "name": "Vintage Chinese Crane Maiden",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_ChineseFresh",
+        "name": "Vintage Chinese Fresh Blossom",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_CombatReadyScout",
+        "name": "Combat Ready Scout",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_P3P_lively",
+        "name": "Lively Mewmew",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_SpookyAlienAbductee",
+        "name": "Spooky Alien Abductee",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_BarelyStitchedTeddy",
+        "name": "Barely Stitched Teddy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_SurvivalistCombatant",
+        "name": "Survivalist Combatant",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_TubularUnicorn",
+        "name": "Tubular Unicorn",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_VogueBride",
+        "name": "Vogue Bride",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_P3P_Yanzi",
+        "name": "Black Yanzi",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_SwoleToning",
+        "name": "Vanz_SwoleToning",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_BlushyKappaDesu",
+        "name": "Blushy Kappa Desu",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_SukumizuSwimsuit",
+        "name": "Sukumizu Swimsuit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_WuxiaMaster",
+        "name": "Wuxia Master",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_MuayThaiTim",
+        "name": "Muay Thai Tim",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_SwoleZumba",
+        "name": "Jane_SwoleZumba",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_WuxiaApprentice",
+        "name": "Wuxia Apprentice",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_MuayThaiAof",
+        "name": "Muay Thai Aof",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_WuxiaDiva",
+        "name": "Wuxia Diva",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_GetSwoleAerobic",
+        "name": "Nymph_GetSwoleAerobic",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_MuayThaiPae",
+        "name": "Muay Thai Pae",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_StarryKappaDesu",
+        "name": "Starry Kappa Desu",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Garnet_AllforAnarchy",
+        "name": "All for Anarchy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_WeepyKappaDesu",
+        "name": "Weepy Kappa Desu",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_SwoleCircuit",
+        "name": "Student_SwoleCircuit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_MuayThaiOng",
+        "name": "Muay Thai Ong",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_SuperBuff",
+        "name": "Super Buff",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_TubularFlamingo",
+        "name": "Tubular Flamingo",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_DrownedSorrow",
+        "name": "Vintage Chinese Drowned Sorrow",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_ChinesePowerful",
+        "name": "Vintage Chinese Powerful Triad",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_LavishBride",
+        "name": "Lavish Bride",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_WuxiaTraveler",
+        "name": "Wuxia Traveler",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_P3P_BubbleGirl",
+        "name": "Bubble Girl",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_SunBearTeddy",
+        "name": "Sun Bear Teddy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_SwolePlyo",
+        "name": "SeGuard_SwolePlyo",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_LoveyKappaDesu",
+        "name": "Lovey Kappa Desu",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_SurvivalistMedic",
+        "name": "Survivalist Medic",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_YouthfulHillTribesman",
+        "name": "Youthful Hill Tribesman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_P3P_SexyCardio",
+        "name": "Sexy Cardio",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Don_MuayThaiDon",
+        "name": "Muay Thai Don",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_ThievingKrampus",
+        "name": "Thieving Krampus",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_EnchainedTengu",
+        "name": "Enchained Tengu",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_BraveryMiko",
+        "name": "Bravery Miko",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_GetSwoleCrossfit",
+        "name": "Prisoner_GetSwoleCrossfit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_BestFriendTeddy",
+        "name": "Best Friend Teddy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_SwoleCore",
+        "name": "Tim_SwoleCore",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_DistraughtPandaTeddy",
+        "name": "Distraught Panda Teddy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_SwoleCardio",
+        "name": "Aof_SwoleCardio",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Saming_Mayan",
+        "name": "Tepeyollotl",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_BrassworkIntelligencer",
+        "name": "Brasswork Intelligencer",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_WuxiaHunter",
+        "name": "Wuxia Hunter",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Ratri_Classic",
+        "name": "Ratri Classic",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Rigger_NaughtyBoy",
+        "name": "Skin_Rigger_NaughtyBoy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nylcan_Grandma",
+        "name": "Skin_Nylcan_Grandma",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_P3P_BrassworkAmplifier",
+        "name": "Brasswork Amplifier",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_SwoleTabata",
+        "name": "TouristJap_SwoleTabata",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_HRK_BurnPatient",
+        "name": "Skin_HRK_BurnPatient",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_HRK_ChemicBrassworkConstruct",
+        "name": "Chemic Brasswork Construct",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TimAwake_Techwear",
+        "name": "Casual Techwear",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_TinyJean",
+        "name": "Mini Fruity Dungaree",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Rigger_BadBones",
+        "name": "Bad Bones",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_HypYuri",
+        "name": "Sporty Sky Blue Set",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Zico_Karate",
+        "name": "Fiery Karategi",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_MadScientist",
+        "name": "Test Subject Zbingz",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Pang3P_MadScientist",
+        "name": "Test Subject Mewmew",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_MadScientist",
+        "name": "Test Subject Aof",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_GoldenChineseShaman",
+        "name": "Golden Chinese Shaman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_PhoticBrassworkConstruct",
+        "name": "Photic Brasswork Construct",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_IonicBrassworkConstruct",
+        "name": "Ionic Brasswork Construct",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_AnbaricBrassworkConstruct",
+        "name": "Anbaric Brasswork Construct",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_BrassworkNeophyte",
+        "name": "Brasswork Neophyte",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_BrassworkCadet",
+        "name": "Brasswork Cadet",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Rigger_BrassworkConstructLord",
+        "name": "Brasswork Construct Lord",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_BrassworkJourneyman",
+        "name": "Brasswork Journeyman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_BrassworkArtificer",
+        "name": "Brasswork Artificer",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_BrassworkCutpurse",
+        "name": "Brasswork Cutpurse",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Chan_IndigoA",
+        "name": "Indigo Ancestor",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tida_ThaiBabyBlue",
+        "name": "Forget-Me-Not Bride",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_RedHotSwimsuit",
+        "name": "Skin_Belle_RedHotSwimsuit",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_MahouShoujo",
+        "name": "Skin_TouristJap_MahouShoujo",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_AutumnFairy",
+        "name": "Skin_Belle_AutumnFairy",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tida_NorthernLocal",
+        "name": "Northeastern",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_P3P_ElephantPants",
+        "name": "Emerald Chang",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_ElephantPants",
+        "name": "Dahlia Chang",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_ThaiStudent",
+        "name": "Serene Schoolgirl",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Stephen_Magician",
+        "name": "The Ringmaster",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_P3P_Student",
+        "name": "Cherished Schoolgirl",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_HRK_ChineseFantasy",
+        "name": "Oshitsu No Asashin",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Kamiko_Beauty_ChineseFantasy",
+        "name": "Umi No Otome",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TheRigger_SnowPrince",
+        "name": "Yuki No Oji",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aisha_Maid",
+        "name": "Skin_Aisha_Maid",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Verona_MadScientist",
+        "name": "Dr. Verona",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_MadScientist",
+        "name": "Test Subject Pae",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_MadScientist",
+        "name": "Test Subject Tim",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_MadScientist",
+        "name": "Test Subject Nipa",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_MadScientist",
+        "name": "Test Subject Yuri",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_VillageMaiden",
+        "name": "Village Maiden Jane",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_DarkSorceress",
+        "name": "Dark Sorceress",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_Unchained",
+        "name": "Unchained",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_VillageHunter",
+        "name": "Village Hunter Aof",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_VillageWatch",
+        "name": "Village Watch Pae",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_VillageSeer",
+        "name": "Village Seer Nipa",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_VillageChief",
+        "name": "Village Chief Tim",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_VillageGirl",
+        "name": "Village Girl Yuri",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_VillageThug",
+        "name": "Village Thug Ong",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_BloodseekingKnight",
+        "name": "Bloodseeking Knight",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_PichalPeri",
+        "name": "Pichal Peri",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Aof_Regent",
+        "name": "The Regent",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Don_BlackOrlov",
+        "name": "The Black Orlov",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_HRK_Ahriman",
+        "name": "Ahriman",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_KohINoor",
+        "name": "The Koh-I-Noor",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nylcan_Chamrosh",
+        "name": "Chamrosh",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_Bakhtak",
+        "name": "Bakhtak",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Prisoner_Daeva",
+        "name": "Daeva",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_Excelsior",
+        "name": "The Excelsior",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_Sancy",
+        "name": "The Sancy Diamonds",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jessi_Manuchehr",
+        "name": "The Manuchehr",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_Cullina",
+        "name": "The Cullinan",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_HSHLandClown",
+        "name": "HSH Land Clown",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_HSHLandJane",
+        "name": "HSH Land Jane",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nylcan_HSHLandMascot",
+        "name": "HSH Land Mascot",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_HRK_HSHLandParkgoer",
+        "name": "HSH Land Parkgoer",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_SeGuard_HSHLandPae",
+        "name": "HSH Land Pae",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Student_HSHLandNipa",
+        "name": "HSH Land Nipa",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Tim_HSHLandTim",
+        "name": "HSH Land Tim",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_TouristJap_HSHLandYuri",
+        "name": "HSH Land Yuri",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_HSHLandOng",
+        "name": "HSH Land Ong",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_ZbingZ_HSHLandZBing",
+        "name": "HSH Land ZBing",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Belle_MadScientist",
+        "name": "Dr. Belle",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Don_MadScientist",
+        "name": "Test Subject Don",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Garnet_MadScientist",
+        "name": "Dr. Heart",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Jane_MadScientist",
+        "name": "Test Subject Jane",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Nymph_MadScientist",
+        "name": "Dr. Nymph",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Skin_Vanz_MadScientist",
+        "name": "Test Subject Ong",
+        "type": "skin",
+        "rarity": "5",
+        "amount": 1,
+        "duplicate_exchange": {
+          "enable": true,
+          "short_code": "coin",
+          "amount": 750,
+          "type": "currency"
+        },
+        "weight": 0.02304147465437788
+      },
+      {
+        "short_code": "Bullet_Coin_rare1",
+        "name": "Bullet Coin (1)",
+        "type": "bullet_coin",
+        "rarity": "1",
+        "amount": 1,
+        "coin": 100,
+        "weight": 40
+      },
+      {
+        "short_code": "Bullet_Coin_rare2",
+        "name": "Bullet Coin (2)",
+        "type": "bullet_coin",
+        "rarity": "2",
+        "amount": 1,
+        "coin": 200,
+        "weight": 25
+      },
+      {
+        "short_code": "Bullet_Coin_rare3",
+        "name": "Bullet Coin (3)",
+        "type": "bullet_coin",
+        "rarity": "3",
+        "amount": 1,
+        "coin": 300,
+        "weight": 15
+      },
+      {
+        "short_code": "Bullet_Coin_rare4",
+        "name": "Bullet Coin (4)",
+        "type": "bullet_coin",
+        "rarity": "4",
+        "amount": 1,
+        "coin": 400,
+        "weight": 10
+      },
+      {
+        "short_code": "Bullet_Coin_rare5",
+        "name": "Bullet Coin (5)",
+        "type": "bullet_coin",
+        "rarity": "5",
+        "amount": 1,
+        "coin": 500,
+        "weight": 5
+      }
+    ]
   },
   "error": null
 }
