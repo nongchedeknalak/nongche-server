@@ -36,7 +36,7 @@ app.use((err, _req, res, _next) => {
 });
 
 function printBanner() {
-  const text = 'A P I   B Y   M A L A K O R';
+  const text = 'A P I   B Y   HOME SWEET HOME NIGHTMARE';
   const width = text.length + 6;
   const top = '+' + '-'.repeat(width) + '+';
   const empty = '|' + ' '.repeat(width) + '|';
