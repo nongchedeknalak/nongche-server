@@ -1,120 +1,77 @@
 'use strict';
 
-const staticJson         = require('@utils/static-json.util');
-const inventoryService   = require('@services/inventory.service');
+const staticJson = require('@utils/static-json.util');
+const inventoryService = require('@services/inventory.service');
+const Player = require('@models/player.model');
 
-const RARITY_WEIGHTS = Object.freeze({
-  '1': 70,
-  '2': 20,
-  '3':  7,
-  '4':  2,
-  '5':  1,
-});
+const POT_FILE = 'static/pots/greedy.json';
+const COST = 15;
+const MAX_DRAWS = 60;
+const MAX_PER_REQUEST = 30;
 
-const TOTAL_WEIGHT = Object.values(RARITY_WEIGHTS).reduce((s, w) => s + w, 0);
-
-const LOOT_BOX_FILE_MAP = Object.freeze({});
-
-function selectRandomRarity() {
-  let rand = Math.random() * TOTAL_WEIGHT;
-  for (const [rarity, weight] of Object.entries(RARITY_WEIGHTS)) {
-    rand -= weight;
-    if (rand <= 0) return rarity;
-  }
-  return '1';
-}
-
-function pickItemByRarity(items, rarity) {
-  const pool = items.filter((item) => String(item.rarity) === rarity);
-  const src  = pool.length > 0 ? pool : items;
-  return src[Math.floor(Math.random() * src.length)];
-}
-
-const isProd = process.env.NODE_ENV === 'production';
+class GachaError extends Error { constructor(statusCode, message) { super(message); this.statusCode = statusCode; } }
 
 exports.OpenLootBox = async (req, res) => {
   try {
-    const { loot_box_short_code, amount } = req.body;
+    const player = req.player;
+    if (!player) throw new GachaError(401, 'Login required');
+    const code = String(req.body?.loot_box_short_code ?? '');
+    if (code !== 'greedy') throw new GachaError(400, 'Invalid loot box type');
+    const amount = Number(req.body?.amount ?? 1);
+    if (!Number.isInteger(amount) || amount < 1 || amount > MAX_PER_REQUEST) throw new GachaError(400, `amount must be between 1 and ${MAX_PER_REQUEST}`);
 
-    if (!loot_box_short_code) {
-      return res.status(400).json({ status: 'error', message: 'loot_box_short_code is required' });
-    }
+    const fresh = await Player.findById(player._id);
+    if (!fresh) throw new GachaError(404, 'Player not found');
+    const inv = fresh.inventory ?? {};
+    const used = Number(inv.greedyPotUsed) || 0;
+    if (used + amount > MAX_DRAWS) throw new GachaError(409, `Greedy Pot limit is ${MAX_DRAWS} draws per player`);
 
-    const parsedAmount = parseInt(amount, 10);
-    if (!parsedAmount || parsedAmount < 1 || parsedAmount > 100) {
-      return res.status(400).json({ status: 'error', message: 'amount must be between 1 and 100' });
-    }
+    const tickets = Number(inv.greedyPotTickets) || 0;
+    const ticketUse = Math.min(tickets, amount);
+    const coinUse = amount - ticketUse;
+    if ((fresh.coin ?? 0) < coinUse * COST) throw new GachaError(402, `Not enough coin. Need ${coinUse * COST} coin or buy draw packs in the shop`);
 
-    const filePath = LOOT_BOX_FILE_MAP[loot_box_short_code];
-    if (!filePath) {
-      return res.status(400).json({ status: 'error', message: 'Invalid loot box type' });
-    }
+    const config = await staticJson.load(POT_FILE);
+    const items = config?.data?.items ?? [];
+    if (!items.length) throw new GachaError(503, 'Greedy Pot reward pool is empty; configure legendary skins first');
 
-    const bannerData = await staticJson.load(filePath);
-    const items = bannerData?.data?.items ?? bannerData?.items ?? [];
-
-    if (items.length === 0) {
-      return res.status(500).json({ status: 'error', message: 'Banner has no items configured' });
-    }
+    // Reserve tickets, coin and per-player draw cap atomically to prevent double-spend.
+    const filter = {
+      _id: fresh._id,
+      coin: { $gte: coinUse * COST },
+      $or: [
+        { 'inventory.greedyPotUsed': { $exists: false } },
+        { 'inventory.greedyPotUsed': { $lte: MAX_DRAWS - amount } },
+      ],
+    };
+    if (ticketUse) filter['inventory.greedyPotTickets'] = { $gte: ticketUse };
+    const reserved = await Player.findOneAndUpdate(filter, { $inc: { coin: -(coinUse * COST), 'inventory.greedyPotTickets': -ticketUse, 'inventory.greedyPotUsed': amount } }, { new: true });
+    if (!reserved) throw new GachaError(409, 'Balance, tickets or draw limit changed; try again');
 
     const lootdrops = [];
-    const player    = req.player ?? null;
-    const grantedThisPull = new Set();
-
-    for (let i = 0; i < parsedAmount; i++) {
-      const rarity       = selectRandomRarity();
-      const selectedItem = pickItemByRarity(items, rarity);
-
-      const isDuplicate = player
-        ? (inventoryService.playerOwnsItem(player, selectedItem.short_code) || grantedThisPull.has(selectedItem.short_code))
-        : false;
-
-      if (!isDuplicate) grantedThisPull.add(selectedItem.short_code);
-
-      lootdrops.push({
-        short_code: selectedItem.short_code,
-        name:       selectedItem.name,
-        type:       selectedItem.type,
-        rarity:     selectedItem.rarity,
-        amount:     1,
-        duplicate_exchange: selectedItem.duplicate_exchange ?? {
-          enable:     true,
-          short_code: 'coin',
-          amount:     parseInt(selectedItem.rarity, 10) * 100,
-          type:       'currency',
-        },
-        is_dup: isDuplicate,
-      });
-    }
-
-    if (player) {
-      for (const drop of lootdrops) {
-        if (!drop.is_dup) {
-          await inventoryService.addItemToInventory(player, drop.short_code, 1).catch((err) => {
-          });
+    try {
+      for (let i = 0; i < amount; i++) {
+        const item = items[Math.floor(Math.random() * items.length)];
+        const duplicate = inventoryService.playerOwnsItem(reserved, item.short_code);
+        if (duplicate) {
+          const refund = Number(item.duplicate_exchange?.amount) || 500;
+          await Player.updateOne({ _id: reserved._id }, { $inc: { coin: refund } });
+          lootdrops.push({ ...item, amount: 1, is_dup: true, duplicate_exchange: { enable: true, short_code: 'coin', amount: refund, type: 'currency' } });
+        } else {
+          await inventoryService.addItemToInventory(await Player.findById(reserved._id), item.short_code, 1);
+          lootdrops.push({ ...item, amount: 1, is_dup: false });
         }
       }
+    } catch (err) {
+      // The spend reservation is rolled back if delivery fails.
+      await Player.updateOne({ _id: reserved._id }, { $inc: { coin: coinUse * COST, 'inventory.greedyPotTickets': ticketUse, 'inventory.greedyPotUsed': -amount } });
+      throw err;
     }
-
-    return res.status(200).json({
-      status: 'success',
-      data: {
-        loot_box_type_str: loot_box_short_code,
-        loot_box_amount:   parsedAmount,
-        lootdrops,
-      },
-    });
+    const final = await Player.findById(reserved._id).lean();
+    return res.json({ status: 'success', data: { loot_box_type_str: 'greedy', loot_box_amount: amount, lootdrops, currentCurrency: { coin: final.coin ?? 0 }, remainingDraws: Math.max(0, MAX_DRAWS - (final.inventory?.greedyPotUsed ?? 0)), remainingTickets: final.inventory?.greedyPotTickets ?? 0 } });
   } catch (error) {
-
-    if (error.code === 'ENOENT') {
-      return res.status(404).json({ status: 'error', message: 'Loot box configuration not found' });
-    }
-
-    return res.status(500).json({
-      status: 'error',
-      message: 'Failed to open loot box',
-
-      ...(isProd ? {} : { debug: error.message }),
-    });
+    const status = error.statusCode ?? 500;
+    if (status === 500) console.error('[gacha:greedy]', error);
+    return res.status(status).json({ status: 'error', message: status === 500 ? 'Failed to open loot box' : error.message });
   }
 };

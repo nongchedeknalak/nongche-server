@@ -291,6 +291,14 @@ class InventoryService {
   }
 
   async addItemToInventory(player, itemId, quantity = 1) {
+    if (itemId === 'Greedy_Pot_Ticket') {
+      await saveWithRetry(player, (doc) => {
+        doc.inventory = doc.inventory ?? {};
+        doc.inventory.greedyPotTickets = (Number(doc.inventory.greedyPotTickets) || 0) + quantity;
+        doc.markModified('inventory');
+      });
+      return { success: true, itemId, quantity };
+    }
     if (!itemId || typeof itemId !== 'string') {
       throw new Error('itemId must be a non-empty string');
     }
