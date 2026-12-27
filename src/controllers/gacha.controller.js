@@ -15,9 +15,12 @@ exports.OpenLootBox = async (req, res) => {
   try {
     const player = req.player;
     if (!player) throw new GachaError(401, 'Login required');
-    const code = String(req.body?.loot_box_short_code ?? '');
-    if (code !== 'greedy') throw new GachaError(400, 'Invalid loot box type');
-    const amount = Number(req.body?.amount ?? 1);
+    const body = req.body ?? {};
+    const code = String(body.loot_box_short_code ?? body.lootBoxShortCode ?? body.short_code ?? body.shortCode ?? '');
+    console.log(`[gacha] open code="${code}" body=${JSON.stringify(body).slice(0, 200)}`);
+    // The client may send the pot under another spelling (Greedy, greedy_pot, ...)
+    if (!/greedy/i.test(code)) throw new GachaError(400, 'Invalid loot box type');
+    const amount = Number(body.amount ?? body.quantity ?? 1);
     if (!Number.isInteger(amount) || amount < 1 || amount > MAX_PER_REQUEST) throw new GachaError(400, `amount must be between 1 and ${MAX_PER_REQUEST}`);
 
     const fresh = await Player.findById(player._id);
