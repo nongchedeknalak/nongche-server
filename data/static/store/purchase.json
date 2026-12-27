@@ -1,32 +1,33 @@
 {
+  "_note": "Example only. The server builds the real response in src/services/purchase.service.js; nothing reads this file.",
   "data": {
-    "currentCurrency": {
-      "coin": 0,
-      "amethyst": 0,
-      "amulet": 0
-    },
+    "currentCurrency": { "coin": 2500, "amethyst": 0, "amulet": 0 },
     "purchasing": {
-      "_id": "<generated>",
-      "orderId": "<generated>",
+      "_id": "1798000000000",
+      "orderId": "1798000000000",
+      "userId": "<playerId>",
+      "displayName": "<name>",
       "type_currency": "coin",
-      "status": 1,
+      "balance": 2500,
+      "status": 0,
+      "purchasingToken": "",
+      "productListingId": "6f0000000000000000000015",
+      "redeemCode": null,
       "purchasedBundleInfos": {
         "title": "Greedy Pot - 15 Draws",
+        "descript": "Greedy Pot - 15 Draws",
         "shortCode": "Greedy_Pot_15",
-        "itemsInBundle": [
-          {
-            "amount": 15,
-            "shortCode": "Greedy_Pot_Ticket"
-          }
-        ],
+        "itemsInBundle": [ { "amount": 15, "shortCode": "Greedy_Pot_Ticket" } ],
         "currency_type": 1,
         "price": 2500,
         "quantity": 1
-      }
+      },
+      "selectedPriceTagIndex": 0,
+      "isDiscount": false,
+      "remark": "from finalize purchasing"
     },
-    "itemAddResult": {
-      "Greedy_Pot_Ticket": 15
-    }
+    "purchasingLog": { "status": 1, "productListingId": "6f0000000000000000000015" },
+    "itemAddResult": { "Greedy_Pot_Ticket": 15 }
   },
   "status": 200,
   "mime": "application/json"
