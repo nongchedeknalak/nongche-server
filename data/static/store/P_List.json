@@ -72561,6 +72561,74 @@
         },
         "createdAt": "2024-10-03T17:46:16+07:00",
         "updatedAt": "2024-10-03T19:08:56+07:00"
+      },
+      {
+        "_id": "6f0000000000000000000015",
+        "title": "Greedy Pot - 15 Draws",
+        "description": "Greedy Pot - 15 Draws",
+        "shortCode": "Greedy_Pot_15",
+        "steamProductId": null,
+        "imageURL": "",
+        "tags": [
+          "bundle",
+          "gacha",
+          "greedy"
+        ],
+        "isActive": true,
+        "itemsInBundle": [
+          {
+            "amount": 15,
+            "shortCode": "Greedy_Pot_Ticket"
+          }
+        ],
+        "maxQuantityPerUser": 0,
+        "priceTags": [
+          {
+            "currencyType": 1,
+            "price": 2500
+          }
+        ],
+        "discountPriceTags": [],
+        "listingPolicy": {
+          "type": 1,
+          "startAt": "2026-12-27T00:00:00+07:00"
+        },
+        "discountPolicy": {},
+        "createdAt": "2026-12-27T00:00:00+07:00"
+      },
+      {
+        "_id": "6f0000000000000000000030",
+        "title": "Greedy Pot - 30 Draws",
+        "description": "Greedy Pot - 30 Draws",
+        "shortCode": "Greedy_Pot_30",
+        "steamProductId": null,
+        "imageURL": "",
+        "tags": [
+          "bundle",
+          "gacha",
+          "greedy"
+        ],
+        "isActive": true,
+        "itemsInBundle": [
+          {
+            "amount": 30,
+            "shortCode": "Greedy_Pot_Ticket"
+          }
+        ],
+        "maxQuantityPerUser": 0,
+        "priceTags": [
+          {
+            "currencyType": 1,
+            "price": 5000
+          }
+        ],
+        "discountPriceTags": [],
+        "listingPolicy": {
+          "type": 1,
+          "startAt": "2026-12-27T00:00:00+07:00"
+        },
+        "discountPolicy": {},
+        "createdAt": "2026-12-27T00:00:00+07:00"
       }
     ]
   },
