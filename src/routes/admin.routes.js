@@ -23,21 +23,74 @@ router.get('/admin/api/summary', async (_req,res) => {
   res.json({players, logs, hits, online, db: require('mongoose').connection.name});
 });
 router.get('/admin/api/players', async (req,res) => {
-  const q = String(req.query.q || '').trim();
-  const filter = q ? {$or:[{steamId:{$regex:q.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&'),$options:'i'}},{'profile.displayName':{$regex:q.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&'),$options:'i'}}]} : {};
-  const rows = await Player.find(filter).select('steamId profile coin amethyst amulet role banStatus isOnline lastOnline updatedAt').sort({updatedAt:-1}).limit(100).lean();
+  const q = String(req.query.q || '').trim().slice(0,120);
+  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const filter = q ? {$or:[{steamId:{$regex:safe,$options:'i'}},{'profile.displayName':{$regex:safe,$options:'i'}}]} : {};
+  const rows = await Player.find(filter).select('-session_token').sort({updatedAt:-1}).lean();
   res.json({players:rows});
 });
+router.get('/admin/api/players/:steamId', async (req,res) => {
+  const player = await Player.findOne({steamId:req.params.steamId}).select('-session_token').lean();
+  if (!player) return res.status(404).json({error:'Player not found'});
+  res.json({player});
+});
 router.patch('/admin/api/players/:steamId', async (req,res) => {
-  const allowed = ['coin','amethyst','amulet','role','banStatus'];
+  const body = req.body || {};
   const update = {};
-  for (const key of allowed) if (Object.prototype.hasOwnProperty.call(req.body || {}, key)) update[key] = req.body[key];
+  for (const key of ['coin','amethyst','amulet']) {
+    if (Object.prototype.hasOwnProperty.call(body,key)) {
+      const value = Number(body[key]);
+      if (!Number.isSafeInteger(value) || value < 0) return res.status(400).json({error:`${key} must be a non-negative integer`});
+      update[key] = value;
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(body,'role')) {
+    if (!['survivor','hunter','admin'].includes(body.role)) return res.status(400).json({error:'Invalid role'});
+    update.role = body.role;
+  }
+  if (Object.prototype.hasOwnProperty.call(body,'displayName')) {
+    const name = String(body.displayName).trim();
+    if (!name || name.length > 32) return res.status(400).json({error:'Display name must be 1-32 characters'});
+    update['profile.displayName'] = name;
+    update['profile.updatedAt'] = new Date();
+    update['profile.adminNameOverride'] = true;
+  }
+  for (const key of ['characterSlot','inventory','playerRecord','stickerSlot','characterLevels']) {
+    if (Object.prototype.hasOwnProperty.call(body,key)) {
+      if (body[key] === null || typeof body[key] !== 'object' || Array.isArray(body[key])) return res.status(400).json({error:`${key} must be a JSON object`});
+      update[key] = body[key];
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(body,'banStatus')) {
+    const b = body.banStatus || {};
+    update.banStatus = {
+      permanentBanned: Boolean(b.permanentBanned),
+      bannedUntil: b.bannedUntil || null,
+      banMessageCode: Number.isFinite(Number(b.banMessageCode)) ? Number(b.banMessageCode) : 1,
+      reason: String(b.reason || '').slice(0,500),
+      updatedAt: new Date()
+    };
+  }
   if (!Object.keys(update).length) return res.status(400).json({error:'No editable fields supplied'});
-  for (const key of ['coin','amethyst','amulet']) if (key in update && (!Number.isSafeInteger(update[key]) || update[key] < 0)) return res.status(400).json({error:`${key} must be a non-negative integer`});
-  if ('role' in update && !['survivor','hunter','admin'].includes(update.role)) return res.status(400).json({error:'Invalid role'});
-  const player = await Player.findOneAndUpdate({steamId:req.params.steamId},{$set:update},{new:true,runValidators:true}).select('steamId profile coin amethyst amulet role banStatus');
+  const player = await Player.findOneAndUpdate({steamId:req.params.steamId},{$set:update},{new:true,runValidators:true}).select('-session_token').lean();
   if (!player) return res.status(404).json({error:'Player not found'});
   console.log(`[ADMIN] player updated steamId=${req.params.steamId} fields=${Object.keys(update).join(',')}`);
+  res.json({player});
+});
+router.post('/admin/api/players/:steamId/ban', async (req,res) => {
+  const reason = String(req.body?.reason || 'Banned by administrator').slice(0,500);
+  const until = req.body?.bannedUntil ? new Date(req.body.bannedUntil) : null;
+  if (until && Number.isNaN(until.getTime())) return res.status(400).json({error:'Invalid bannedUntil date'});
+  const banStatus = {permanentBanned: !until, bannedUntil: until, banMessageCode: Number(req.body?.banMessageCode)||1, reason, updatedAt:new Date()};
+  const player = await Player.findOneAndUpdate({steamId:req.params.steamId},{$set:{banStatus}},{new:true}).select('-session_token').lean();
+  if (!player) return res.status(404).json({error:'Player not found'});
+  console.log(`[ADMIN] player banned steamId=${req.params.steamId}`);
+  res.json({player});
+});
+router.delete('/admin/api/players/:steamId/ban', async (req,res) => {
+  const player = await Player.findOneAndUpdate({steamId:req.params.steamId},{$set:{banStatus:{permanentBanned:false,bannedUntil:null,banMessageCode:1,reason:'',updatedAt:new Date()}}},{new:true}).select('-session_token').lean();
+  if (!player) return res.status(404).json({error:'Player not found'});
+  console.log(`[ADMIN] player unbanned steamId=${req.params.steamId}`);
   res.json({player});
 });
 router.get('/admin/api/logs', async (req,res) => {

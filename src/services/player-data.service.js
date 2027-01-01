@@ -151,6 +151,7 @@ class PlayerDataService {
 
   async _syncDisplayName(player, steamName) {
     if (
+      !player.profile.adminNameOverride &&
       player.profile.displayName !== steamName &&
       this._canUpdateName(player.profile.lastNameUpdate)
     ) {

@@ -56,6 +56,7 @@ const playerSchema = new mongoose.Schema(
       display: { type: String, default: 'Profile_Default' },
       displayName: { type: String, default: '' },
       lastNameUpdate: { type: Date, default: null },
+      adminNameOverride: { type: Boolean, default: false },
       updatedAt: { type: Date, default: Date.now },
     },
     coin: { type: Number, default: 0 },
