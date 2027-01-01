@@ -8,7 +8,8 @@ const router = require('express').Router();
 const Player = require('@models/player.model');
 const redeemService = require('@services/redeem.service');
 const { requireAdminKey } = require('@controllers/announcement.controller');
-const { verifySession } = require('@middleware/auth.middleware');
+const { verifySession, optionalSession } = require('@middleware/auth.middleware');
+const immortalService = require('@services/immortal.service');
 
 const handle = (fn) => async (req, res) => {
   try {
@@ -36,6 +37,18 @@ router.post('/redeem/api', limit, handle(async (req) => {
   return redeemService.redeem(player, req.body?.code);
 }));
 router.post('/live/redeem', verifySession, limit, handle((req) => redeemService.redeem(req.player, req.body?.code)));
+
+// The code box inside the game: { code, player_id, display_name, game_type }
+router.post('/live/ogilvy/activate', limit, optionalSession, handle(async (req) => {
+  const player = req.player ?? (await immortalService.findPlayer(req.body?.player_id));
+  if (!player) throw new redeemService.RedeemError(404, 'ไม่พบผู้เล่น');
+  try {
+    return await redeemService.redeem(player, req.body?.code);
+  } catch (err) {
+    console.log(`[redeem] in-game refused (${req.body?.code}): ${err.message}`);
+    throw err;
+  }
+}));
 
 router.post('/admin/redeem/create', requireAdminKey, handle((req) => redeemService.create(req.body)));
 router.post('/admin/redeem/list', requireAdminKey, handle(() => redeemService.list()));
