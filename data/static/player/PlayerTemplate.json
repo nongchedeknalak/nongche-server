@@ -3636,7 +3636,8 @@
       "HolyRice_Komebukuro",
       "Item_EnergyDrink_Potion",
       "Syringe_00001",
-      "Item_EnergyDrink_BubbleTea"
+      "Item_EnergyDrink_BubbleTea",
+      "Item_Rattan_Chistmas"
     ],
     "bundles": [],
     "poses": [],
@@ -3755,6 +3756,17 @@
       "activity": [
         {
           "skin_activity": "Immortal_Syringe",
+          "goal": 1,
+          "skin_quest_status": 0
+        }
+      ]
+    }
+    {
+      "skin_shortcode": "Item_Rattan_Chrismas",
+      "isActive": true,
+      "activity": [
+        {
+          "skin_activity": "Immortal_RattanStun",
           "goal": 1,
           "skin_quest_status": 0
         }
