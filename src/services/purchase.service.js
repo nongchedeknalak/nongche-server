@@ -24,7 +24,16 @@ class PurchaseService {
     const file = await staticJson.load('static/store/P_List.json');
     const list = Object.values(file?.data?.productListing ?? {});
     const key = String(ref);
-    return list.find((p) => p._id === key || p.shortCode === key) ?? null;
+    const byId = list.find((p) => p._id === key);
+    if (byId) return byId;
+
+    // Packs that exist only on a store shelf (S_List.json), e.g. XMASGREEDYPOTSPECIAL
+    const stores = await staticJson.load('static/store/S_List.json').catch(() => null);
+    for (const store of stores?.data?.store ?? []) {
+      const onShelf = (store.productListingOnShelfWithTitle ?? []).find((p) => p._id === key);
+      if (onShelf) return onShelf;
+    }
+    return list.find((p) => p.shortCode === key) ?? null;
   }
 
   /** Pull the fields out of whatever shape the client posts. */

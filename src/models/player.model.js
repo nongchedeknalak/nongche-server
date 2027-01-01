@@ -70,6 +70,9 @@ const playerSchema = new mongoose.Schema(
     banStatus: { type: mongoose.Schema.Types.Mixed },
     playerRecord: { type: mongoose.Schema.Types.Mixed },
     stickerSlot: { type: mongoose.Schema.Types.Mixed },
+    // Total EXP per character ({ Hunter_Belle: 1500 }) and last counted match.
+    characterLevels: { type: mongoose.Schema.Types.Mixed },
+    lastMatchAt: { type: Date, default: null },
     inventory: { type: mongoose.Schema.Types.Mixed },
     immortalData: {
       type: [immortalDataSchema],

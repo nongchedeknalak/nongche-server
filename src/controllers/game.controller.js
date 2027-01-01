@@ -1,6 +1,7 @@
 'use strict';
 
 const gameService          = require('@services/game.service');
+const matchProgress        = require('@services/match-progress.service');
 const { sendError, sendSuccess } = require('@utils/response.util');
 
 exports.checkVersion = async (req, res) => {
@@ -85,6 +86,7 @@ exports.endGameResult = async (req, res) => {
       return sendError(res, statusCode, rewardError.message || 'Internal server error');
     }
 
+    await matchProgress.safeAward(player.steamId, null, 'endgameresult');
     return sendSuccess(res, result);
   } catch (error) {
     return sendError(res, 500, 'Internal server error');

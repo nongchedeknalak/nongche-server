@@ -9,6 +9,7 @@ const { HitEvent } = require('@models/hit-event.model');
 const { recordGameLog } = require('@services/gamelog.service');
 const authService = require('@services/auth.service');
 const immortalService = require('@services/immortal.service');
+const matchProgress = require('@services/match-progress.service');
 
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -82,6 +83,7 @@ function ingest(kind) {
       }
 
       await recordGameLog({ kind, steamId: tokenId ?? attackerId, roomId, payload: body, hitsRecorded });
+      if (kind === 'matchlog') await matchProgress.awardFromMatchLog(body);
       return sendSuccess(res, { logged: true, hitsRecorded, immortalUpdated });
     } catch (err) {
       // The game client should not see an error popup for a log call, so

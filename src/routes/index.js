@@ -16,6 +16,8 @@ const logapiRoutes      = require('./logapi.routes');
 const datasyncRoutes    = require('./datasync.routes');
 const announcementRoutes = require('./announcement.routes');
 const broadcastRoutes   = require('./broadcast.routes');
+const gmRoutes          = require('./gm.routes');
+const redeemRoutes      = require('./redeem.routes');
 const misc              = require('@controllers/misc.controller');
 
 const router = express.Router();
@@ -23,6 +25,8 @@ const router = express.Router();
 router.get('/', staticImage.serve('mainmenu_banner'));
 router.use('/',                  announcementRoutes);
 router.use('/',                  broadcastRoutes);
+router.use('/',                  gmRoutes);
+router.use('/',                  redeemRoutes);
 router.use('/live/player',       playerRoutes);
 router.use('/live/player',       inventoryRoutes);
 router.use('/live/player',       hitsRoutes);
@@ -38,7 +42,10 @@ router.use('/',                  datasyncRoutes);
 // /live/immortal/get is served by routes/Immortal.routes.js (dynamic: config + live counters)
 router.use('/live/player/curserelic/get',   staticJson.serve('static/player/curserelic.json'));
 
-const LOOT_BOX_FILE_MAP = Object.freeze({});
+const LOOT_BOX_FILE_MAP = Object.freeze({
+  greedy:        'static/gacha/banner_greedy.json',
+  Default_Gacha: 'static/gacha/banner_greedy.json',
+});
 
 router.get('/live/lootboxgo/api/items', (req, res) => {
   const file = LOOT_BOX_FILE_MAP[req.query.loot_box_short_code];

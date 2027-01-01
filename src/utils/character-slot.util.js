@@ -20,6 +20,8 @@
  * verbatim by /characterslot/get, /characterslot/edit and /authen.
  */
 
+const levelUtil = require('./level.util');
+
 const SLOT_ARRAY_KEYS = ['hunterSlot', 'survivorSlot'];
 const SLOT_MAP_KEYS = ['hunterslot', 'survivorslot'];
 const SLOT_KEYS = [...SLOT_ARRAY_KEYS, ...SLOT_MAP_KEYS];
@@ -217,6 +219,9 @@ function normalizeSlotData(player, source) {
   if (typeof out.characteritem !== 'string' || !out.characteritem) {
     out.characteritem = survivorFirst ?? 'Survivor_Tim';
   }
+
+  // Level and talisman count belong to the server, not to the game's payload.
+  for (const slot of allSlots(out)) levelUtil.applyToSlot(player, slot);
 
   out.updatedAt = isoStamp(src.updatedAt);
   return out;

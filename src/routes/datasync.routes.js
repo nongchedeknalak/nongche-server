@@ -14,6 +14,7 @@ const {
   getLoadout,
   formatLoadout,
 } = require('@services/loadout.service');
+const { safeAward } = require('@services/match-progress.service');
 
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
@@ -58,6 +59,7 @@ router.post(
       doc = await getLoadout(gsid);
     }
 
+    await safeAward(gsid, null, 'match/end');
     return sendSuccess(res, formatLoadout(doc));
   })
 );
