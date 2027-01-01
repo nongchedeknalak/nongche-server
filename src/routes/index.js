@@ -19,8 +19,10 @@ const broadcastRoutes   = require('./broadcast.routes');
 const gmRoutes          = require('./gm.routes');
 const redeemRoutes      = require('./redeem.routes');
 const misc              = require('@controllers/misc.controller');
+const adminRoutes       = require('./admin.routes');
 
 const router = express.Router();
+router.use('/', adminRoutes);
 
 // Shows in cmd which pot / inventory calls the game really makes.
 router.use(['/live/lootboxgo', '/live/player/inventory'], (req, _res, next) => {
