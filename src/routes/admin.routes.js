@@ -55,7 +55,22 @@ router.post('/admin/api/login', async (req, res) => {
   const user = await AdminUser.findOne({ username }).select('+passwordHash');
   const valid = !!user && user.isActive && await verifyPassword(password, user.passwordHash);
   if (!valid) {
-    await AdminSession.create({ adminId: user?._id || new mongoose.Types.ObjectId(), username: username || 'unknown', ip: clientIp(req), userAgent: String(req.headers['user-agent'] || '').slice(0, 300), event: 'failed_login', endedAt: new Date() });
+    // AdminSession.tokenId is required and unique; failed attempts need their own ID too.
+    // Keep audit logging best-effort so a logging/database validation issue does not
+    // turn an ordinary invalid password into an opaque HTTP 500.
+    try {
+      await AdminSession.create({
+        adminId: user?._id || new mongoose.Types.ObjectId(),
+        username: username || 'unknown',
+        tokenId: crypto.randomUUID(),
+        ip: clientIp(req),
+        userAgent: String(req.headers['user-agent'] || '').slice(0, 300),
+        event: 'failed_login',
+        endedAt: new Date()
+      });
+    } catch (logError) {
+      console.error('[Admin] Failed to record failed login:', logError);
+    }
     return res.status(401).json({ error: 'Username หรือ Password ไม่ถูกต้อง' });
   }
   const tokenId = crypto.randomUUID();
