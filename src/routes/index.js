@@ -22,6 +22,12 @@ const misc              = require('@controllers/misc.controller');
 
 const router = express.Router();
 
+// Shows in cmd which pot / inventory calls the game really makes.
+router.use(['/live/lootboxgo', '/live/player/inventory'], (req, _res, next) => {
+  console.log(`[req] ${req.method} ${req.originalUrl}`);
+  next();
+});
+
 router.get('/', staticImage.serve('mainmenu_banner'));
 router.use('/',                  announcementRoutes);
 router.use('/',                  broadcastRoutes);

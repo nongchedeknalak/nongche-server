@@ -56,7 +56,11 @@
         "weight": 5
       }
     ],
-    "max_draws_per_player": 999999
+    "max_draws_per_player": 999999,
+    "guarantee": {
+      "every": 10,
+      "short_code": "Bullet_Coin_rare5"
+    }
   },
   "error": null
 }

@@ -46,6 +46,10 @@
         "coin": 500,
         "weight": 5
       }
-    ]
+    ],
+    "guarantee": {
+      "every": 10,
+      "short_code": "Bullet_Coin_rare5"
+    }
   }
 }

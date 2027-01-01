@@ -57,16 +57,24 @@ exports.OpenLootBox = async (req, res) => {
       filter[`inventory.itemCounts.${slot}`] = { $gte: itemUse };
       spend[`inventory.itemCounts.${slot}`] = -itemUse;
     }
-    const drawn = Array.from({ length: amount }, () => pickItem(items));
-    const coin = drawn.reduce((sum, item) => sum + (Number(item.coin) || 0), 0);
-    spend.coin = coin; // Pod Duang turns into coin
-    const final = await Player.findOneAndUpdate(filter, { $inc: spend }, { new: true });
+    let final = await Player.findOneAndUpdate(filter, { $inc: spend }, { new: true });
     if (!final) throw new GachaError(409, 'Pot count changed; try again');
+
+    // Guarantee: every Nth pot a player ever opens gives the guaranteed reward.
+    const guarantee = config?.data?.guarantee ?? config?.guarantee ?? {};
+    const best = items.find((i) => i.short_code === guarantee.short_code);
+    const every = Number(guarantee.every) || 0;
+    const openedBefore = (Number(final.inventory?.greedyPotUsed) || 0) - amount;
+    const drawn = Array.from({ length: amount }, (_, i) =>
+      (best && every > 0 && (openedBefore + i + 1) % every === 0 ? best : pickItem(items)));
+    const coin = drawn.reduce((sum, item) => sum + (Number(item.coin) || 0), 0);
+    final = await Player.findOneAndUpdate({ _id: fresh._id }, { $inc: { coin } }, { new: true }); // Pod Duang turns into coin
 
     const lootdrops = drawn.map(({ short_code, name, type, rarity }) => ({ short_code, name, type, rarity, amount: 1, is_dup: false }));
     const left = (slot >= 0 ? Number(final.inventory?.itemCounts?.[slot]) || 0 : 0) + (Number(final.inventory?.greedyPotTickets) || 0);
-    console.log(`[gacha] ${final.steamId} opened ${amount}, coin +${coin}, pots left ${left}`);
-    return res.json({ status: 'success', data: { loot_box_type_str: code, loot_box_amount: amount, lootdrops, currentCurrency: { coin: final.coin ?? 0 }, remainingPots: left } });
+    const untilGuarantee = every > 0 ? every - ((openedBefore + amount) % every) : null;
+    console.log(`[gacha] ${final.steamId} opened ${amount}, coin +${coin}, pots left ${left}, guarantee in ${untilGuarantee}`);
+    return res.json({ status: 'success', data: { loot_box_type_str: code, loot_box_amount: amount, lootdrops, currentCurrency: { coin: final.coin ?? 0 }, remainingPots: left, inventory: { Default_Gacha: left }, untilGuarantee } });
   } catch (error) {
     const status = error.statusCode ?? 500;
     if (status === 500) console.error('[gacha:greedy]', error);

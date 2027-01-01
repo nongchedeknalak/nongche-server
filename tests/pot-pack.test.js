@@ -55,6 +55,10 @@ const server = app.listen(0, async () => {
     assert.ok(open.body.data.lootdrops.every((d) => d.short_code.startsWith('Bullet_Coin_rare')));
     const inventory = require('@services/inventory.service');
     assert.equal(inventory.getInventoryState(db).lootBoxAmount, 51);
+    assert.equal(open.body.data.lootdrops[9].short_code, 'Bullet_Coin_rare5', '10th pot is guaranteed');
+    assert.equal(open.body.data.untilGuarantee, 10);
+    const all = await post('/live/player/inventory/getAll', {});
+    assert.equal(all.body.data.inventory.Default_Gacha, 51);
     for (let i = 0; i < 2; i++) await post('/live/lootboxgo/api/open', { loot_box_short_code: 'Default_Gacha', amount: 25 });
     assert.equal(count(), 1);
     const coinBefore = db.coin;

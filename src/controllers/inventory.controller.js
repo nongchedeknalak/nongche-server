@@ -2,6 +2,7 @@
 
 const inventoryService         = require('@services/inventory.service');
 const immortalService          = require('@services/immortal.service');
+const playerDataService        = require('@services/player-data.service');
 const { sendError, sendSuccess } = require('@utils/response.util');
 
 function requirePlayer(req, res) {
@@ -28,6 +29,15 @@ exports.getInventoryAll = async (req, res) => {
     const usageCounts = immortalService.usageMap({ immortalData });
     return sendSuccess(res, {
       ...state,
+      // Same "code: count" map that /authen sends, so menus can refresh pot counts.
+      inventory: {
+        ...playerDataService._convertInventoryToLegacy(player.inventory).inventory,
+        Default_Gacha: state.lootBoxAmount,
+        Bullet_Gacha: state.bulletAmount,
+        Coin: state.coin,
+        Amethyst: state.amethyst,
+        Amulet: state.amulet,
+      },
       immortalData,
       immortal_data: immortalData,
       usageCounts,
