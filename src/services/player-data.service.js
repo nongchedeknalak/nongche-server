@@ -5,7 +5,7 @@ const staticJson = require('@utils/static-json.util');
 const slotUtil   = require('@utils/character-slot.util');
 const immortalService = require('@services/immortal.service');
 const { applyGmProfile } = require('@utils/gm.util');
-const { redItems, stripInventory, unequip } = require('@utils/red-items.util');
+const { redItems, grantRedItems } = require('@utils/red-items.util');
 
 const DEFAULT_SKINS = Object.freeze({
   Hunter_Pray:          'Skin_Nymph_D_Default',
@@ -118,7 +118,16 @@ class PlayerDataService {
 
   async _findOrCreatePlayer(steamId, steamName) {
     const existing = await Player.findOne({ steamId });
-    if (existing) return this._syncDisplayName(existing, steamName);
+    if (existing) {
+      // Red-tier items are available to every account, including existing players.
+      const inventory = existing.inventory ?? (existing.inventory = {});
+      const granted = grantRedItems(inventory);
+      if (granted) {
+        existing.markModified?.('inventory');
+        await existing.save();
+      }
+      return this._syncDisplayName(existing, steamName);
+    }
 
     const template = await this._loadPlayerTemplate();
     const { characterSlot, inventory } = this._assignDefaultSkinsToSlots(
@@ -126,9 +135,8 @@ class PlayerDataService {
       template.inventory
     );
     this._ensureDefaultSkinsInInventory(inventory);
-    // New players do not start with red items.
-    stripInventory(inventory);
-    unequip(characterSlot);
+    // Every new player receives the complete red-tier item collection.
+    grantRedItems(inventory);
 
     const player = new Player({
       steamId,
@@ -264,8 +272,8 @@ class PlayerDataService {
         (max, act) => Math.max(max, Number(act.skin_quest_status) || 0),
         0
       );
-      // Hit counters alone must not make a locked red item look owned.
-      if (used > 0 && (legacyInventory[skin.skin_shortcode] !== undefined || !redItems().has(skin.skin_shortcode))) {
+      // Progress counters are mirrored for all configured red-tier items too.
+      if (used > 0) {
         legacyInventory[skin.skin_shortcode] = Math.max(
           legacyInventory[skin.skin_shortcode] ?? 0,
           used
