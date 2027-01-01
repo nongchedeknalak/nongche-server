@@ -51,7 +51,15 @@ const server = app.listen(0, async () => {
     const open = await post('/live/lootboxgo/api/open', { loot_box_short_code: 'Default_Gacha', amount: 10 });
     assert.equal(open.status, 200);
     assert.equal(count(), 51, 'opening uses bought pots');
-    assert.equal(db.coin, 50000, 'no coin charged while pots remain');
+    assert.ok(db.coin >= 51000 && db.coin <= 55000, 'Pod Duang adds coin');
+    assert.ok(open.body.data.lootdrops.every((d) => d.short_code.startsWith('Bullet_Coin_rare')));
+    const inventory = require('@services/inventory.service');
+    assert.equal(inventory.getInventoryState(db).lootBoxAmount, 51);
+    for (let i = 0; i < 2; i++) await post('/live/lootboxgo/api/open', { loot_box_short_code: 'Default_Gacha', amount: 25 });
+    assert.equal(count(), 1);
+    const coinBefore = db.coin;
+    assert.equal((await post('/live/lootboxgo/api/open', { loot_box_short_code: 'greedy', amount: 2 })).status, 402, 'no coin fallback');
+    assert.equal(db.coin, coinBefore);
     console.log('pot pack tests ok');
   } catch (err) {
     console.error(err); process.exitCode = 1;

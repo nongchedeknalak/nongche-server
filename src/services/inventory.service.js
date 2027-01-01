@@ -85,9 +85,17 @@ const SURVIVOR_COSMETIC_FIELDS = ['cosmetic_hat', 'cosmetic_cloth', 'cosmetic_ba
 
 class InventoryService {
     getInventoryState(player) {
+    const inv = player.inventory ?? {};
+    const count = (id) => {
+      const i = Array.isArray(inv.items) ? inv.items.indexOf(id) : -1;
+      return i < 0 ? 0 : Number(inv.itemCounts?.[i]) || 0;
+    };
     return {
       ...INVENTORY_DEFAULTS,
-      ...(player.inventory ?? {}),
+      ...inv,
+      // Pot counters shown by the game follow what is really in the bag.
+      lootBoxAmount: count('Default_Gacha') + (Number(inv.greedyPotTickets) || 0),
+      bulletAmount:  count('Bullet_Gacha'),
       coin:      player.coin      ?? 0,
       amethyst:  player.amethyst  ?? 0,
       amulet:    player.amulet    ?? 0,

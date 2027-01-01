@@ -5,6 +5,7 @@ const staticJson = require('@utils/static-json.util');
 const slotUtil   = require('@utils/character-slot.util');
 const immortalService = require('@services/immortal.service');
 const { applyGmProfile } = require('@utils/gm.util');
+const { redItems, stripInventory, unequip } = require('@utils/red-items.util');
 
 const DEFAULT_SKINS = Object.freeze({
   Hunter_Pray:          'Skin_Nymph_D_Default',
@@ -125,6 +126,9 @@ class PlayerDataService {
       template.inventory
     );
     this._ensureDefaultSkinsInInventory(inventory);
+    // New players do not start with red items.
+    stripInventory(inventory);
+    unequip(characterSlot);
 
     const player = new Player({
       steamId,
@@ -260,7 +264,8 @@ class PlayerDataService {
         (max, act) => Math.max(max, Number(act.skin_quest_status) || 0),
         0
       );
-      if (used > 0) {
+      // Hit counters alone must not make a locked red item look owned.
+      if (used > 0 && (legacyInventory[skin.skin_shortcode] !== undefined || !redItems().has(skin.skin_shortcode))) {
         legacyInventory[skin.skin_shortcode] = Math.max(
           legacyInventory[skin.skin_shortcode] ?? 0,
           used
@@ -282,6 +287,9 @@ class PlayerDataService {
     owned.Coin     = p.coin;
     owned.Amethyst = p.amethyst;
     owned.Amulet   = p.amulet;
+    // Send 0 explicitly so the game does not keep showing an old pot count.
+    owned.Default_Gacha ??= 0;
+    owned.Bullet_Gacha  ??= 0;
     console.log(`[authen] ${player.steamId} coin=${p.coin} amethyst=${p.amethyst} amulet=${p.amulet}`);
     p.auth[0].authAt       = new Date().toISOString();
     p.auth[0].extId        = player.steamId;
