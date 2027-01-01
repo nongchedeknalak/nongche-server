@@ -277,6 +277,12 @@ class PlayerDataService {
     p.playerRecordHunter   = player.playerRecordHunter    ?? p.playerRecordHunter;
     p.playerRecordSurvivor = player.playerRecordSurvivor  ?? p.playerRecordSurvivor;
     p.curseRelic           = player.curseRelic            ?? p.curseRelic;
+    // Some menus read currencies as items in the inventory map (I_List codes).
+    const owned = (p.inventory.inventory ??= {});
+    owned.Coin     = p.coin;
+    owned.Amethyst = p.amethyst;
+    owned.Amulet   = p.amulet;
+    console.log(`[authen] ${player.steamId} coin=${p.coin} amethyst=${p.amethyst} amulet=${p.amulet}`);
     p.auth[0].authAt       = new Date().toISOString();
     p.auth[0].extId        = player.steamId;
     p.isOnline             = true;
