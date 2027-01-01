@@ -4,9 +4,7 @@ const Player     = require('@models/player.model');
 const staticJson = require('@utils/static-json.util');
 const slotUtil   = require('@utils/character-slot.util');
 const immortalService = require('@services/immortal.service');
-
-// Granted to existing accounts at login when missing (cosmeticconsume category).
-const BONUS_ITEMS = Object.freeze(['Item_Rattan_Chrismas']);
+const { applyGmProfile } = require('@utils/gm.util');
 
 const DEFAULT_SKINS = Object.freeze({
   Hunter_Pray:          'Skin_Nymph_D_Default',
@@ -113,11 +111,13 @@ class PlayerDataService {
   }
 
   async getOrCreatePlayerData(steamId, steamName) {
+    const player = await this._findOrCreatePlayer(steamId, steamName);
+    return applyGmProfile(player);
+  }
+
+  async _findOrCreatePlayer(steamId, steamName) {
     const existing = await Player.findOne({ steamId });
-    if (existing) {
-      await this._grantBonusItems(existing);
-      return this._syncDisplayName(existing, steamName);
-    }
+    if (existing) return this._syncDisplayName(existing, steamName);
 
     const template = await this._loadPlayerTemplate();
     const { characterSlot, inventory } = this._assignDefaultSkinsToSlots(
@@ -143,23 +143,6 @@ class PlayerDataService {
 
     await player.save();
     return player;
-  }
-
-  /**
-   * Items every player must have. PlayerTemplate only reaches NEW accounts, so
-   * accounts created earlier get anything missing from BONUS_ITEMS at login.
-   */
-  async _grantBonusItems(player) {
-    try {
-      const have = new Set(player.inventory?.cosmeticconsume ?? []);
-      const missing = BONUS_ITEMS.filter((id) => !have.has(id));
-      if (!missing.length) return;
-      await Player.updateOne({ _id: player._id }, { $addToSet: { 'inventory.cosmeticconsume': { $each: missing } } });
-      if (player.inventory?.cosmeticconsume) player.inventory.cosmeticconsume.push(...missing);
-      console.log(`[bonus] granted ${missing.join(',')} to ${player.steamId}`);
-    } catch (err) {
-      console.error('[bonus] grant failed', err.message);
-    }
   }
 
   async _syncDisplayName(player, steamName) {
