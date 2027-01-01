@@ -48,5 +48,15 @@ inv.addItemToInventory = async (_d, id, n) => { db.got = db.got || {}; db.got[id
     await svc.purchase(db, { productListingId: limited._id });
     await assert.rejects(svc.purchase(db, { productListingId: limited._id }), { statusCode: 409 });
   }
+  // currency packs credit the balance; owned items are not charged again
+  db.coin = 1000; db.inventory.skins = [];
+  Player.updateOne = async (_f, u) => { for (const [k, v] of Object.entries(u.$inc ?? {})) db[k] += v; };
+  const before = db.coin;
+  await svc.purchase(db, { shortCode: 'Bullet_Coin_rare3' });
+  assert.equal(db.coin, before - 300 + 300);
+  await assert.rejects(svc.purchase(db, { shortCode: 'Bundle_BulletToToken' }), { statusCode: 404 });
+  db.inventory.skins = ['Skin_Tida_GoldenL']; db.amethyst = 10000;
+  await assert.rejects(svc.purchase(db, { shortCode: 'Skin_Tida_GoldenL' }), { statusCode: 409 });
+  assert.equal(db.amethyst, 10000);
   console.log('purchase tests ok');
 })();

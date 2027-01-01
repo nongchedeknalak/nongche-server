@@ -18,6 +18,8 @@ app.use('/', routes);
 app.use('/', Health);
 
 app.use((req, res) => {
+  // shows which path the game calls when the server does not have it
+  console.log(`[404] ${req.method} ${req.originalUrl} body keys: ${Object.keys(req.body ?? {}).join(',')}`);
   res.status(404).json({
     status: 0,
     data: null,
