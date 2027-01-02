@@ -2491,7 +2491,8 @@
       "PP_Survivor_HandsOfGreed",
       "PP_Hunter_DevilIntervention",
       "PP_Hunter_SmashRitualAura",
-      "PP_Hunter_DecreaseRitualProgress"
+      "PP_Hunter_DecreaseRitualProgress",
+      "PP_Survivor_HolyGift": 1
     ],
     "profiles": [
       "Profile_HeroFunFun_09",
