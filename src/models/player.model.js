@@ -74,6 +74,9 @@ const playerSchema = new mongoose.Schema(
     // Total EXP per character ({ Hunter_Belle: 1500 }) and last counted match.
     characterLevels: { type: mongoose.Schema.Types.Mixed },
     lastMatchAt: { type: Date, default: null },
+    lastMatchSource: { type: String, default: null },
+    // Durability already used per relic ({ Relic_Pang3P: 3 }).
+    relicWear: { type: mongoose.Schema.Types.Mixed },
     inventory: { type: mongoose.Schema.Types.Mixed },
     immortalData: {
       type: [immortalDataSchema],

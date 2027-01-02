@@ -1,6 +1,7 @@
 'use strict';
 
 const immortalService = require('@services/immortal.service');
+const matchProgress = require('@services/match-progress.service');
 const { asId } = require('@utils/hits.util');
 const { sendSuccess, sendError } = require('@utils/response.util');
 
@@ -46,7 +47,10 @@ exports.getImmortalPlayerMatch = async (req, res) => {
     }
     if (found.length === 0) return errorResponse(res, 404, 'Player not found');
 
-    return sendSuccess(res, await immortalService.matchEntries(found));
+    const entries = await immortalService.matchEntries(found);
+    // The game calls this when a match is set up: count the match now.
+    for (const p of found) await matchProgress.safeAward(p.steamId, null, 'getmatch');
+    return sendSuccess(res, entries);
   } catch (err) {
     console.error('[Immortal] getmatch failed:', err);
     return errorResponse(res, 500, 'Internal server error');

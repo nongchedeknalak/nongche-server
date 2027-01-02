@@ -2,5 +2,7 @@
   "expPerMatch": 500,
   "expPerLevel": 1000,
   "maxLevel": 50,
-  "minMinutesBetweenMatches": 3
+  "minMinutesBetweenMatches": 5,
+  "relicDurability": 20,
+  "relicWearPerMatch": 1
 }

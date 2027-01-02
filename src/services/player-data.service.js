@@ -5,6 +5,7 @@ const staticJson = require('@utils/static-json.util');
 const slotUtil   = require('@utils/character-slot.util');
 const immortalService = require('@services/immortal.service');
 const { applyGmProfile } = require('@utils/gm.util');
+const levelUtil       = require('@utils/level.util');
 const { redItems, stripInventory, unequip } = require('@utils/red-items.util');
 
 const DEFAULT_SKINS = Object.freeze({
@@ -282,7 +283,9 @@ class PlayerDataService {
     p.playerRecord         = player.playerRecord          ?? p.playerRecord;
     p.playerRecordHunter   = player.playerRecordHunter    ?? p.playerRecordHunter;
     p.playerRecordSurvivor = player.playerRecordSurvivor  ?? p.playerRecordSurvivor;
-    p.curseRelic           = player.curseRelic            ?? p.curseRelic;
+    p.curseRelic           = levelUtil.relicList(player, p.curseRelic);
+    // Account level follows the matches played (set after any template value).
+    p.playerStat           = { ...p.playerStat, ...levelUtil.accountStat(player) };
     // Some menus read currencies as items in the inventory map (I_List codes).
     const owned = (p.inventory.inventory ??= {});
     owned.Coin     = p.coin;
