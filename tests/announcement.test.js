@@ -102,6 +102,10 @@ const chain = (v) => { const p = Promise.resolve(v); p.sort = () => p; p.limit =
   assert.equal(mGift.title, 'แจกของ'); assert.equal(mGift.content, 'รับเลย');
   assert.equal(mGift.hasReward, true); assert.ok(mGift.attachments.some((a) => a.shortCode === 'Skin_Gift_A'));
   const mPlain = box.mails.find((m) => m.id === plain._id);
+  assert.equal(mGift.type, 'getItem'); assert.equal(mGift.isClaim, false);
+  assert.equal(mGift.payload.message.find((x) => x.lang === 'th').title, 'แจกของ');
+  assert.ok(mGift.payload.items.some((i) => i.itemCode === 'Skin_Gift_A' && i.amount > 0));
+  assert.equal(mPlain.type, 'message'); assert.equal('items' in mPlain.payload, false);
   assert.equal(mPlain.isRead, false); assert.equal(mPlain.hasReward, false);
   const unreadBefore = box.unreadCount;
   await svc.markRead(players.p2, plain._id); await svc.markRead(players.p2, plain._id); // twice is fine

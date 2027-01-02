@@ -32,13 +32,35 @@ exports.claim = async (req, res) => {
 
 // Mailbox actions (mail id == announcement id). Names the game really uses are
 // not confirmed, so the routes accept several aliases and log unknown ones.
+// Every mailbox action answers with the fresh list, because the game rebuilds
+// the screen from data.player.mailbox.
+async function withMailbox(player, extra = {}) {
+  const { mails, unreadCount } = await service.listMail(player);
+  return { ...extra, unreadCount, mails, player: { mailbox: mails } };
+}
+
+// The request field names are not confirmed yet, so the body is logged.
+const mailIdOf = (req) => {
+  const b = req.body ?? {};
+  console.log(`[mailbox-probe] ${req.method} ${req.originalUrl} body: ${JSON.stringify(b, (k, v) => (/token|ticket/i.test(k) ? undefined : v)).slice(0, 300)}`);
+  return b.mailId ?? b.MailID ?? b.mailID ?? b.id ?? b._id ?? b.announcementId;
+};
+
 exports.mailRead = async (req, res) => {
   try {
-    const b = req.body ?? {};
-    const data = await service.markRead(req.player, b.mailId ?? b.id ?? b._id ?? b.announcementId);
-    return res.json({ status: 1, data, error: null });
+    const data = await service.markRead(req.player, mailIdOf(req));
+    return res.json({ status: 1, data: await withMailbox(req.player, data), error: null });
   } catch (err) {
     return fail(res, err, 'mailbox/read');
+  }
+};
+
+exports.mailClaim = async (req, res) => {
+  try {
+    const data = await service.claim(req.player, mailIdOf(req));
+    return res.json({ status: 1, data: await withMailbox(req.player, data), error: null });
+  } catch (err) {
+    return fail(res, err, 'mailbox/claim');
   }
 };
 
@@ -50,7 +72,7 @@ exports.mailClaimAll = async (req, res) => {
       try { results.push({ mailId: m.id, ...(await service.claim(req.player, m.id)) }); }
       catch (e) { results.push({ mailId: m.id, error: e.message }); }
     }
-    return res.json({ status: 1, data: { results }, error: null });
+    return res.json({ status: 1, data: await withMailbox(req.player, { results }), error: null });
   } catch (err) {
     return fail(res, err, 'mailbox/claimall');
   }

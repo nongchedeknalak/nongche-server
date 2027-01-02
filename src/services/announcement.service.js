@@ -132,8 +132,12 @@ class AnnouncementService {
 
   /**
    * The same announcements, shaped as in-game mails for /live/mailbox/get.
-   * The real client field names are NOT confirmed, so every common alias is
-   * included (title/subject, message/content/body, isRead/read, ...).
+   * Field names read from the game's Widget_Mailbox_Object / _Popup:
+   *   _id, type ('message' | 'getItem'), isRead, isClaim, updatedAt,
+   *   payload.message[] { lang, title, description }
+   *   payload.items[]   { itemCode, amount }   (only on mails with rewards)
+   * The other aliases are kept because the list screen (Widget_Mailbox) is not
+   * checked yet.
    */
   async listMail(player) {
     const docs = await Announcement.find(this._activeFilter()).sort({ createdAt: -1 }).limit(50).lean();
@@ -154,11 +158,19 @@ class AnnouncementService {
             ...f.rewards.items.map((i) => ({ type: 'item', shortCode: i.shortCode, amount: i.amount })),
           ]
         : [];
+      const payload = {
+        message: ['th', 'en', 'zh', 'id', 'kr'].map((lang) => ({ lang, title: f.title, description: f.message })),
+      };
+      if (attachments.length) {
+        const codes = { coin: 'Coin', amethyst: 'Amethyst', amulet: 'Amulet' };
+        payload.items = attachments.map((a) => ({ itemCode: codes[a.shortCode] ?? a.shortCode, amount: a.amount }));
+      }
       return {
         _id: f.id, id: f.id, mailId: f.id,
+        payload, isClaim: f.claimed,
         title: f.title, subject: f.title,
         message: f.message, content: f.message, body: f.message,
-        sender: 'SERVER', type: f.type,
+        sender: 'SERVER', type: attachments.length ? 'getItem' : 'message', category: f.type,
         isRead, read: isRead,
         hasReward: !!f.rewards, hasAttachment: !!f.rewards,
         isClaimed: f.claimed, claimed: f.claimed, isClaimable: f.claimable,

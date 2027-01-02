@@ -8,7 +8,21 @@ const router = require('express').Router();
 const Player = require('@models/player.model');
 const redeemService = require('@services/redeem.service');
 const { requireAdminKey } = require('@controllers/announcement.controller');
-const { verifySession } = require('@middleware/auth.middleware');
+const { verifySession, optionalSession } = require('@middleware/auth.middleware');
+const immortalService = require('@services/immortal.service');
+const repairService = require('@services/repair.service');
+
+// พิมพ์ REPAIR ในช่องใส่โค้ดของเกม = จ่ายพดด้วงซ่อมเครื่องรางทั้งหมด (ใช้ซ้ำได้)
+async function redeemOrRepair(player, rawCode) {
+  if (String(rawCode ?? '').trim().toUpperCase() !== 'REPAIR') return redeemService.redeem(player, rawCode);
+  try {
+    const result = await repairService.repairAll(player._id);
+    return { code: 'REPAIR', granted: { coin: 0, amethyst: 0, amulet: 0, items: [] }, ...result };
+  } catch (err) {
+    if (err instanceof repairService.RepairError) throw new redeemService.RedeemError(err.status, err.message);
+    throw err;
+  }
+}
 
 const handle = (fn) => async (req, res) => {
   try {
@@ -35,7 +49,19 @@ router.post('/redeem/api', limit, handle(async (req) => {
   if (!player) throw new redeemService.RedeemError(404, 'ไม่พบผู้เล่น ใส่ SteamID 17 หลัก และต้องเคยเข้าเกมแล้ว');
   return redeemService.redeem(player, req.body?.code);
 }));
-router.post('/live/redeem', verifySession, limit, handle((req) => redeemService.redeem(req.player, req.body?.code)));
+router.post('/live/redeem', verifySession, limit, handle((req) => redeemOrRepair(req.player, req.body?.code)));
+
+// The code box inside the game: { code, player_id, display_name, game_type }
+router.post('/live/ogilvy/activate', limit, optionalSession, handle(async (req) => {
+  const player = req.player ?? (await immortalService.findPlayer(req.body?.player_id));
+  if (!player) throw new redeemService.RedeemError(404, 'ไม่พบผู้เล่น');
+  try {
+    return await redeemOrRepair(player, req.body?.code);
+  } catch (err) {
+    console.log(`[redeem] in-game refused (${req.body?.code}): ${err.message}`);
+    throw err;
+  }
+}));
 
 router.post('/admin/redeem/create', requireAdminKey, handle((req) => redeemService.create(req.body)));
 router.post('/admin/redeem/list', requireAdminKey, handle(() => redeemService.list()));

@@ -122,10 +122,12 @@ exports.getMailbox = async (req, res) => {
   try {
     // Mails are the active server announcements (see announcement.service.js).
     const data = await announcementService.listMail(req.player);
-    return sendSuccess(res, data);
+    // The game (Widget_Mailbox) reads the list from data.player.mailbox.
+    console.log(`[mailbox/get] ${req.player.steamId} mails=${data.mails.length}`);
+    return sendSuccess(res, { ...data, player: { mailbox: data.mails } });
   } catch (err) {
     console.error('[mailbox/get]', err);
-    return sendSuccess(res, { mails: [], unreadCount: 0 });
+    return sendSuccess(res, { mails: [], unreadCount: 0, player: { mailbox: [] } });
   }
 };
 

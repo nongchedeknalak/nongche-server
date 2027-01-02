@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const config = require('@config');
 const Player = require('@models/player.model');
 const { GameLog, HitEvent } = require('@models/hit-event.model');
+const repairService = require('@services/repair.service');
 
 function requireAdmin(req, res, next) {
   const expected = String(config.adminKey || '');
@@ -92,6 +93,37 @@ router.delete('/admin/api/players/:steamId/ban', async (req,res) => {
   if (!player) return res.status(404).json({error:'Player not found'});
   console.log(`[ADMIN] player unbanned steamId=${req.params.steamId}`);
   res.json({player});
+});
+router.post('/admin/api/players/:steamId/repair', async (req,res) => {
+  const found = await Player.findOne({steamId:req.params.steamId}).select('_id').lean();
+  if (!found) return res.status(404).json({error:'Player not found'});
+  try {
+    res.json(await repairService.repairAll(found._id, {free:true}));
+  } catch (err) {
+    if (!(err instanceof repairService.RepairError)) console.error('[ADMIN] repair', err);
+    res.status(err.status ?? 500).json({error: err.status ? err.message : 'Internal error'});
+  }
+});
+// ยอดนับหิตของผู้เล่นคนเดียว (แสดงในหน้า Players)
+router.get('/admin/api/players/:steamId/hitsummary', async (req,res) => {
+  try {
+    const steamId = String(req.params.steamId);
+    const weapons = await HitEvent.aggregate([
+      { $match: { attackerId: steamId } },
+      { $group: { _id: '$weaponId', hits: { $sum: 1 }, damage: { $sum: '$damage' } } },
+      { $sort: { hits: -1 } },
+    ]);
+    const taken = await HitEvent.countDocuments({ victimId: steamId });
+    res.json({
+      hits: weapons.reduce((n, w) => n + w.hits, 0),
+      damage: weapons.reduce((n, w) => n + w.damage, 0),
+      taken,
+      weapons: weapons.map((w) => ({ weaponId: w._id, hits: w.hits, damage: w.damage })),
+    });
+  } catch (err) {
+    console.error('[ADMIN] hitsummary', err);
+    res.status(500).json({error:'Internal error'});
+  }
 });
 router.get('/admin/api/logs', async (req,res) => {
   const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit,10)||50));

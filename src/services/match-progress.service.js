@@ -1,11 +1,14 @@
 'use strict';
 
-// What happens to a player after one match: the character used gains EXP and
-// the equipped talisman / offering is used up (1 piece each).
+// What happens to a player for one match: the character used gains EXP, the
+// equipped relic loses durability and the talisman / offering is used up.
 const Player = require('@models/player.model');
 const slotUtil = require('@utils/character-slot.util');
 const levelUtil = require('@utils/level.util');
 const { saveWithRetry } = require('@utils/save-retry.util');
+
+const START_SOURCE = 'getmatch';
+const LONGEST_MATCH_MINUTES = 40;
 
 function slotsOf(characterSlot, role) {
   const group = characterSlot?.[`${role}Slot`] ?? characterSlot?.[`${role}slot`] ?? [];
@@ -20,19 +23,33 @@ function pickCharacter(player, report) {
   return { role, character: named ?? selected ?? (role === 'hunter' ? 'Hunter_Belle' : 'Survivor_Tim') };
 }
 
+/** One match is reported several times (start and end): count it once. */
+function notCountedYet(source, now) {
+  const ago = (minutes) => new Date(now.getTime() - minutes * 60_000);
+  const recent = ago(levelUtil.rules().minMinutesBetweenMatches);
+  if (source === START_SOURCE) return [{ lastMatchAt: null }, { lastMatchAt: { $lte: recent } }];
+  return [
+    { lastMatchAt: null },
+    { lastMatchSource: { $ne: START_SOURCE }, lastMatchAt: { $lte: recent } },
+    // this match was already counted when it started
+    { lastMatchSource: START_SOURCE, lastMatchAt: { $lte: ago(LONGEST_MATCH_MINUTES) } },
+  ];
+}
+
 async function awardMatch(steamId, report = null, source = 'match') {
   if (!steamId) return null;
-  const { expPerMatch, minMinutesBetweenMatches } = levelUtil.rules();
+  const { expPerMatch, relicWearPerMatch } = levelUtil.rules();
   const now = new Date();
-  const before = new Date(now.getTime() - minMinutesBetweenMatches * 60_000);
 
-  // The game can report one match several times: only the first one counts.
   const player = await Player.findOneAndUpdate(
-    { steamId: String(steamId), $or: [{ lastMatchAt: null }, { lastMatchAt: { $lte: before } }] },
-    { $set: { lastMatchAt: now } },
+    { steamId: String(steamId), $or: notCountedYet(source, now) },
+    { $set: { lastMatchAt: now, lastMatchSource: source } },
     { new: true }
   );
-  if (!player) return null;
+  if (!player) {
+    console.log(`[match] ${steamId} (${source}) not counted: this match was already counted, or no such player`);
+    return null;
+  }
 
   let result;
   await saveWithRetry(player, (doc) => {
@@ -44,8 +61,20 @@ async function awardMatch(steamId, report = null, source = 'match') {
 
     const used = [];
     const slot = slotsOf(doc.characterSlot, role).find((s) => s?.character === character);
+
+    // relic (เครื่องราง): one point of durability per match
+    const relic = role === 'hunter' ? slot?.skill?.skill_curse : slot?.skill?.skill_relic;
+    if (relic && relic !== 'None') {
+      doc.relicWear = { ...(doc.relicWear ?? {}) };
+      doc.relicWear[relic] = (Number(doc.relicWear[relic]) || 0) + relicWearPerMatch;
+      doc.markModified('relicWear');
+      used.push(`${relic} durability=${levelUtil.durabilityLeft(doc, relic)}`);
+    }
+
+    // talisman / offering: one piece per match
     const inv = doc.inventory;
     if (slot?.item && Array.isArray(inv?.items)) {
+      let changed = false;
       for (const field of ['item_offering', 'item_talisman']) {
         const id = slot.item[field];
         const index = id && id !== 'None' ? inv.items.indexOf(id) : -1;
@@ -56,9 +85,10 @@ async function awardMatch(steamId, report = null, source = 'match') {
           inv.items.splice(index, 1);
           inv.itemCounts.splice(index, 1);
         }
-        used.push({ id, left });
+        changed = true;
+        used.push(`${id} left=${left}`);
       }
-      if (used.length) doc.markModified('inventory');
+      if (changed) doc.markModified('inventory');
     }
 
     if (doc.characterSlot) {
@@ -70,7 +100,7 @@ async function awardMatch(steamId, report = null, source = 'match') {
 
   console.log(
     `[match] ${steamId} (${source}) ${result.character} exp=${result.level.totalExp} level=${result.level.level}` +
-    (result.used.length ? ` used ${result.used.map((u) => `${u.id} left=${u.left}`).join(', ')}` : '')
+    (result.used.length ? ` | ${result.used.join(', ')}` : ' | no relic / talisman equipped')
   );
   return result;
 }

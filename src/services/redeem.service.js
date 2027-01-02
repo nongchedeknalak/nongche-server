@@ -42,6 +42,8 @@ async function create(input = {}) {
   const code = normalize(input.code);
   if (!CODE_RE.test(code)) throw new RedeemError(400, 'โค้ดต้องเป็น A-Z 0-9 _ - ยาว 4-32 ตัว');
 
+  if (code === 'REPAIR') throw new RedeemError(400, 'REPAIR เป็นโค้ดของระบบซ่อม ใช้ชื่ออื่น');
+
   const rewards = {};
   for (const f of ['coin', 'amethyst', 'amulet']) rewards[f] = whole(input[f], f, MAX_CURRENCY);
 

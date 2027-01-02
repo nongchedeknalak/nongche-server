@@ -9,7 +9,7 @@ router.all('/live/announcement/get', optionalSession, ctrl.getActive);
 router.post('/live/announcement/claim', verifySession, ctrl.claim);
 
 // Same thing through the mailbox (/live/mailbox/get itself is in misc.routes.js)
-router.post(['/live/mailbox/claim', '/live/mailbox/receive', '/live/mailbox/reward/claim'], verifySession, ctrl.claim);
+router.post(['/live/mailbox/claim', '/live/mailbox/receive', '/live/mailbox/reward/claim'], verifySession, ctrl.mailClaim);
 router.post('/live/mailbox/claimall', verifySession, ctrl.mailClaimAll);
 router.post(['/live/mailbox/read', '/live/mailbox/open', '/live/mailbox/mark'], verifySession, ctrl.mailRead);
 router.all(/^\/live\/mailbox\/(?!get)/, ctrl.mailProbe); // anything else the client calls shows up in the log
