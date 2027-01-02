@@ -1,7 +1,7 @@
 {
-  "name": "hsho-malakorapi",
+  "name": "hsho-nongcheapi",
   "version": "1.0.0",
-  "description": "★ By Malakor ★",
+  "description": "By Nongche",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
