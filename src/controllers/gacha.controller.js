@@ -74,7 +74,7 @@ exports.OpenLootBox = async (req, res) => {
     const left = (slot >= 0 ? Number(final.inventory?.itemCounts?.[slot]) || 0 : 0) + (Number(final.inventory?.greedyPotTickets) || 0);
     const untilGuarantee = every > 0 ? every - ((openedBefore + amount) % every) : null;
     console.log(`[gacha] ${final.steamId} opened ${amount}, coin +${coin}, pots left ${left}, guarantee in ${untilGuarantee}`);
-    return res.json({ status: 'success', data: { loot_box_type_str: code, loot_box_amount: amount, lootdrops, currentCurrency: { coin: final.coin ?? 0 }, remainingPots: left, inventory: { Default_Gacha: left }, untilGuarantee } });
+    return res.json({ status: 'success', data: { loot_box_type_str: code, loot_box_amount: amount, lootdrops, currentCurrency: { coin: final.coin ?? 0, amethyst: final.amethyst ?? 0, amulet: final.amulet ?? 0 }, remainingPots: left, inventory: { Default_Gacha: left }, untilGuarantee } });
   } catch (error) {
     const status = error.statusCode ?? 500;
     if (status === 500) console.error('[gacha:greedy]', error);
