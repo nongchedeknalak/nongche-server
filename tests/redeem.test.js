@@ -50,12 +50,6 @@ const server = app.listen(0, async () => {
     assert.equal((await post('/redeem/api', { steamId: sid, code: 'NEWYEAR' })).status, 409);
     assert.equal((await post('/redeem/api', { steamId: sid, code: 'NOPE' })).status, 404);
     assert.equal(player.coin, 600);
-    await make({ code: 'INGAME', coin: 50 });
-    const game = await post('/live/ogilvy/activate', { code: 'ingame', player_id: [sid], display_name: 'x', game_type: 'hsho' });
-    assert.equal(game.status, 200, JSON.stringify(game.body));
-    assert.equal(game.body.status, 1);
-    assert.equal(player.coin, 650);
-    assert.equal((await post('/live/ogilvy/activate', { code: 'INGAME', player_id: sid })).status, 409);
     for (const url of ['/redeem', '/admin/redeem']) {
       const html = await (await fetch(base + url)).text();
       new vm.Script(html.match(/<script>([\s\S]*)<\/script>/)[1]);

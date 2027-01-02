@@ -19,18 +19,8 @@ const broadcastRoutes   = require('./broadcast.routes');
 const gmRoutes          = require('./gm.routes');
 const redeemRoutes      = require('./redeem.routes');
 const misc              = require('@controllers/misc.controller');
-const adminRoutes       = require('./admin.routes');
-const levelUtil         = require('@utils/level.util');
-const { optionalSession } = require('@middleware/auth.middleware');
 
 const router = express.Router();
-router.use('/', adminRoutes);
-
-// Shows in cmd which calls the game really makes.
-router.use(['/live', '/datasync', '/logapi/v1/add/matchlog'], (req, _res, next) => {
-  console.log(`[req] ${new Date().toLocaleTimeString('th-TH')} ${req.method} ${req.originalUrl}`);
-  next();
-});
 
 router.get('/', staticImage.serve('mainmenu_banner'));
 router.use('/',                  announcementRoutes);
@@ -50,15 +40,7 @@ router.use('/logapi/v1',         logapiRoutes);
 router.use('/',                  datasyncRoutes);
 
 // /live/immortal/get is served by routes/Immortal.routes.js (dynamic: config + live counters)
-router.use('/live/player/curserelic/get', optionalSession, async (req, res, next) => {
-  try {
-    const file = await staticJson.load('static/player/curserelic.json');
-    if (!req.player) return res.json(file);
-    return res.json({ ...file, data: { ...file.data, curseRelic: levelUtil.relicList(req.player, file.data?.curseRelic) } });
-  } catch (err) {
-    return next(err);
-  }
-});
+router.use('/live/player/curserelic/get',   staticJson.serve('static/player/curserelic.json'));
 
 const LOOT_BOX_FILE_MAP = Object.freeze({
   greedy:        'static/gacha/banner_greedy.json',
